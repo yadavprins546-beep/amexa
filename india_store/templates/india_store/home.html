@@ -1,4 +1,4 @@
-
+{% load static %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -25,8 +25,8 @@ footer{margin-top:32px;background:#191b31;color:#d9deec}.footmain{padding:40px 0
 /* Marketplace v2: compact, app-first shopping surface */
 .tabs{padding:5px;border:1px solid #283858;border-radius:17px;background:#0d1930;box-shadow:0 9px 18px #0b112222}.tab{min-width:112px;justify-content:center;border:1px solid #2c3d5e;border-radius:11px;background:#14223b;color:#e8edfb}.tab:hover{background:#1d2e4d;color:white}.tab.active{border-color:transparent;background:linear-gradient(110deg,#258bff,#7247ff)}
 .quick-shop{padding:11px 0 4px;background:white;border-bottom:1px solid #e8eaf3}.quickhead{display:flex;align-items:center;justify-content:space-between;margin:0 0 9px}.quickhead strong{font-size:11px;letter-spacing:-.02em}.quickhead span{font-size:9px;color:#7b8398}.quickcats{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;padding-bottom:9px}.quickcat{min-width:0;text-align:center}.quickphoto{display:block;width:62px;aspect-ratio:1;margin:auto;border:2px solid white;border-radius:50%;background-image:url('assets/byxom-category-sprite.png');background-size:400% 200%;box-shadow:0 4px 12px #25325526;transition:transform .22s var(--ease),box-shadow .22s}.quickcat:hover .quickphoto{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 15px #25325532}.q1{background-position:0 0}.q2{background-position:33.333% 0}.q3{background-position:66.666% 0}.q4{background-position:100% 0}.q5{background-position:0 100%}.q6{background-position:33.333% 100%}.q7{background-position:66.666% 100%}.q8{background-position:100% 100%}.quickcat b{display:block;overflow:hidden;margin-top:5px;text-overflow:ellipsis;white-space:nowrap;font-size:8px;font-weight:750}.quickcat small{display:block;margin-top:2px;color:#8d94a5;font-size:7px}
-.mini-promos{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:11px;padding:13px 0 0}.mini-promo{position:relative;min-height:94px;overflow:hidden;padding:14px 15px;border-radius:16px;color:white;isolation:isolate}.mini-promo-hit{position:absolute;inset:0;z-index:3;border-radius:inherit}.mini-promo-hit:focus-visible{outline:3px solid #fff;outline-offset:-5px}.mini-promo:after{content:"";position:absolute;z-index:-1;right:-28px;bottom:-58px;width:135px;height:135px;border:1px solid #ffffff55;border-radius:50%;box-shadow:0 0 0 20px #ffffff0d,0 0 0 45px #ffffff09}.mini-promo h3{margin:4px 0 3px;font-size:16px;line-height:1;letter-spacing:-.05em}.mini-promo p{margin:0;color:#ffffffc9;font-size:8px}.mini-promo .mini-label{font-size:7px;font-weight:820;letter-spacing:.12em;text-transform:uppercase}.mini-promo.fest{background:linear-gradient(120deg,#3c1a5e,#a2384d)}.mini-promo.maha{background:linear-gradient(120deg,#185bb4,#733bd6)}.mini-promo.daily{background:linear-gradient(120deg,#137266,#3b9b79)}.mini-promo .disc{position:absolute;right:14px;top:17px;width:49px;height:49px;display:grid;place-items:center;border-radius:50%;background:#ffc857;color:#4d3210;font-size:10px;font-weight:900;text-align:center;line-height:1;transform:rotate(9deg);box-shadow:0 7px 15px #161a3b29}.mini-promo .disc small{display:block;font-size:6px;letter-spacing:.07em}
-.hero{min-height:350px;height:clamp(330px,31vw,390px)}.slide{min-height:350px;height:100%}.dots,.arrows{display:none}.hero .cta{display:inline-flex}.hero .copy p{margin-bottom:0}.slide.festive{background-image:linear-gradient(90deg,#200d35ef 0%,#42133bc4 41%,#40133025 73%),url('assets/byxom-diwali-hero.png');background-position:center;background-size:cover}.slide.festive .visual{display:none}.slide.festive .copy{width:55%}.hero:before{content:"AUTO PLAY";position:absolute;z-index:6;right:18px;top:17px;padding:6px 8px;border:1px solid #ffffff42;border-radius:30px;color:#ffffffc7;background:#1014322b;font-size:7px;font-weight:800;letter-spacing:.12em;backdrop-filter:blur(8px)}
+.mini-promos{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:11px;padding:13px 0 0}.mini-promo{position:relative;min-height:94px;overflow:hidden;padding:14px 15px;border-radius:16px;color:white;isolation:isolate}.mini-promo:after{content:"";position:absolute;z-index:-1;right:-28px;bottom:-58px;width:135px;height:135px;border:1px solid #ffffff55;border-radius:50%;box-shadow:0 0 0 20px #ffffff0d,0 0 0 45px #ffffff09}.mini-promo h3{margin:4px 0 3px;font-size:16px;line-height:1;letter-spacing:-.05em}.mini-promo p{margin:0;color:#ffffffc9;font-size:8px}.mini-promo .mini-label{font-size:7px;font-weight:820;letter-spacing:.12em;text-transform:uppercase}.mini-promo.fest{background:linear-gradient(120deg,#3c1a5e,#a2384d)}.mini-promo.maha{background:linear-gradient(120deg,#185bb4,#733bd6)}.mini-promo.daily{background:linear-gradient(120deg,#137266,#3b9b79)}.mini-promo .disc{position:absolute;right:14px;top:17px;width:49px;height:49px;display:grid;place-items:center;border-radius:50%;background:#ffc857;color:#4d3210;font-size:10px;font-weight:900;text-align:center;line-height:1;transform:rotate(9deg);box-shadow:0 7px 15px #161a3b29}.mini-promo .disc small{display:block;font-size:6px;letter-spacing:.07em}
+.hero{min-height:350px;height:clamp(330px,31vw,390px)}.slide{min-height:350px;height:100%}.dots,.arrows{display:none}.hero .cta{display:none}.hero .copy p{margin-bottom:0}.slide.festive{background-image:linear-gradient(90deg,#200d35ef 0%,#42133bc4 41%,#40133025 73%),url('assets/byxom-diwali-hero.png');background-position:center;background-size:cover}.slide.festive .visual{display:none}.slide.festive .copy{width:55%}.hero:before{content:"AUTO PLAY";position:absolute;z-index:6;right:18px;top:17px;padding:6px 8px;border:1px solid #ffffff42;border-radius:30px;color:#ffffffc7;background:#1014322b;font-size:7px;font-weight:800;letter-spacing:.12em;backdrop-filter:blur(8px)}
 .perks{gap:10px;padding:10px;border:0;border-radius:20px;background:transparent;box-shadow:none}.perk{min-height:74px;justify-content:flex-start;padding:12px;border:1px solid #e4e8f4;border-radius:15px;background:white;box-shadow:0 6px 16px #222b4e08}.perk+.perk:before{display:none}.perk:first-child{background:linear-gradient(135deg,#eef5ff,#fff)}.perk:nth-child(2){background:linear-gradient(135deg,#fff6e6,#fff)}.perk:nth-child(3){background:linear-gradient(135deg,#e9fbf5,#fff)}.perk:nth-child(4){background:linear-gradient(135deg,#f1edff,#fff)}.perk strong{font-size:9px}.perk small{font-size:7px}
 .dealclock{display:flex;align-items:center;gap:7px;margin-top:12px;color:#fff}.dealclock>span:first-child{font-size:8px;font-weight:750;color:#fff3c8;text-transform:uppercase;letter-spacing:.1em}.clockboxes{display:flex;gap:4px}.clockbox{min-width:25px;padding:5px 4px;border:1px solid #ffffff44;border-radius:7px;background:#1c133940;font-size:9px;font-weight:900;text-align:center;backdrop-filter:blur(4px)}.clockbox i{display:block;margin-top:2px;color:#ffffffae;font-size:5px;font-style:normal;letter-spacing:.04em}.product .ptag.sale-tag{border:0;color:#fff;background:linear-gradient(110deg,#ef4055,#bc2f88);box-shadow:0 3px 10px #ef405536}.product .ptag.sale-tag.gold{background:linear-gradient(110deg,#ee971b,#d85d25)}.product .ptag.sale-tag.blue{background:linear-gradient(110deg,#258bff,#6c4df0)}.product .off{padding:3px 5px;border-radius:5px;background:#eaf8f3}.product .price:before{content:"Deal ";font-size:6px;letter-spacing:.06em;color:#19a27f;text-transform:uppercase;vertical-align:2px}
 .footbrand .about-title{margin:17px 0 7px;color:white;font-size:11px}.footbrand .about-title+p{margin-top:0}.footer-promise{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.footer-promise span{padding:5px 7px;border:1px solid #ffffff18;border-radius:7px;background:#ffffff0a;color:#c4ccdf;font-size:7px}.hero:before{display:none}
@@ -37,514 +37,456 @@ footer{margin-top:32px;background:#191b31;color:#d9deec}.footmain{padding:40px 0
 @media(max-width:740px){.tabs{gap:3px;overflow:hidden}.tab{min-width:calc((100vw - 42px)/4);gap:3px;padding:8px 3px;font-size:7px}.tab svg{width:13px;height:13px}}
 @media(max-width:400px){.wrap{width:calc(100% - 24px)}.tagline{font-size:7px}.action{min-width:30px}.hero,.slide{min-height:272px;height:272px}.slide{padding-inline:17px}.copy{width:73%}.copy h1,.copy h2{font-size:33px}.copy p{max-width:205px;font-size:9px}.visual{right:-22%;opacity:.8}.categories{gap:6px}.cat{min-height:100px}.caticon{width:44px;height:44px}.cat strong{font-size:7px}.products{grid-auto-columns:53%}.picture{height:125px}.campaigncopy{max-width:75%}.campaign h2{font-size:24px}.seal{width:62px;right:3%;font-size:8px}.seal small{font-size:5px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
-/* BYXOM premium category cards */
-#categories .categories{
-  grid-template-columns:repeat(auto-fit,minmax(115px,1fr));
-  gap:16px;
-}
-#categories .cat{
-  min-height:165px;
-  padding:18px 10px;
-  border:1px solid #e7ebf3;
-  border-radius:22px;
-  background:linear-gradient(160deg,#ffffff,#f8faff);
-  box-shadow:0 8px 24px rgba(24,38,77,.07);
-  transition:transform .25s,box-shadow .25s;
-}
-#categories .cat:hover{
-  transform:translateY(-5px);
-  box-shadow:0 16px 32px rgba(24,38,77,.13);
-}
-#categories .caticon{
-  width:56px;
-  height:56px;
-  border-radius:24px;
-  margin:0 auto 13px;
-  background:linear-gradient(135deg,#e0f7ed,#dce8ff);
-  box-shadow:inset 0 1px 4px #ffffffaa;
-}
-#categories .caticon img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  border-radius:inherit;
-}
-#categories .cat strong{
-  font-size:12px;
-  font-weight:800;
-  line-height:1.4;
-}
-#categories .cat small{
-  font-size:10px;
-  line-height:1.4;
-}
-@media(max-width:600px){
-  #categories .categories{
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:10px;
-  }
-  #categories .cat{
-    min-height:132px;
-    padding:12px 6px;
-    border-radius:17px;
-  }
-  #categories .caticon{
-    width:56px;
-    height:56px;
-    border-radius:19px;
-  }
-  #categories .cat strong{font-size:10px}
-  #categories .cat small{display:none}
-}
-
-
-/* BYXOM original responsive icon sizes */
-#categories .caticon { width:56px; height:56px; }
-@media(max-width:600px) {
-  #categories .caticon { width:48px; height:48px; }
-}
-@media(max-width:400px) {
-  #categories .caticon { width:44px; height:44px; }
-}
-
-
-/* BYXOM-LOCALFAST-HEADER-STYLE-V1 */
-.top { display:none !important; }
-
-.head {
-  color:#e8eefb !important;
-  background:linear-gradient(112deg,#031820 0%,#071020 52%,#10051e 100%) !important;
-  border-bottom:1px solid #22314b !important;
-  box-shadow:0 10px 28px #03091730;
-}
-.headrow {
-  min-height:96px !important;
-  grid-template-columns:190px minmax(0,1fr) auto !important;
-  gap:14px !important;
-}
-.brand .mark {
-  width:52px !important;
-  height:52px !important;
-  border-radius:17px !important;
-  box-shadow:0 8px 22px #1988ff35;
-}
-.brand .word { color:#fff !important; font-size:25px !important; }
-.brand .tagline { color:#aab6cc !important; }
-
-.tabs {
-  display:flex !important;
-  align-items:center;
-  justify-content:stretch !important;
-  gap:5px !important;
-  width:100%;
-  padding:6px !important;
-  border:1px solid #283858 !important;
-  border-radius:17px !important;
-  background:#0b162a !important;
-  box-shadow:0 9px 18px #03091740;
-}
-.tabs .tab {
-  flex:1 1 0;
-  min-width:0 !important;
-  justify-content:center !important;
-  gap:7px !important;
-  padding:13px 9px !important;
-  border:1px solid #2b3b58 !important;
-  border-radius:11px !important;
-  color:#e7ecfa !important;
-  background:#111f35 !important;
-  font-size:11px !important;
-  font-weight:800 !important;
-  white-space:nowrap;
-}
-.tabs .tab svg { width:17px !important; height:17px; }
-.tabs .tab:hover {
-  background:#1a2a46 !important;
-  transform:translateY(-1px);
-}
-.tabs .tab.active {
-  color:#fff !important;
-  border-color:transparent !important;
-  background:linear-gradient(110deg,#258bff,#6840ff) !important;
-  box-shadow:0 7px 18px #486bff3d;
-}
-
-.actions { align-items:center; gap:7px !important; }
-.actions .action {
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  min-width:46px;
-  height:48px;
-  padding:0 10px;
-  border:1px solid #26334c;
-  border-radius:16px;
-  color:#f0f4ff !important;
-  background:#0b1428 !important;
-  text-decoration:none;
-}
-.actions .action:hover {
-  border-color:#465878;
-  background:#15223c !important;
-}
-.actions .action svg { width:19px; height:19px; }
-.actions .action .badge {
-  top:-5px !important;
-  right:-4px !important;
-  border:2px solid #101326 !important;
-  background:#f33165 !important;
-}
-.actions .action.coins {
-  min-width:112px;
-  gap:8px;
-  padding:5px 9px;
-  border:1px solid #69552b !important;
-  color:#ffe7a0 !important;
-  background:#101629 !important;
-}
-.actions .action.coins svg {
-  width:30px;
-  height:30px;
-  flex-shrink:0;
-  color:#ffc936 !important;
-  padding:3px;
-  border-radius:50%;
-  background:linear-gradient(145deg,#ffe68a,#d89718);
-}
-.actions .action.coins .wallet-label {
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  gap:3px;
-  margin:0;
-  line-height:1.05;
-  white-space:nowrap;
-}
-.actions .action.coins .wallet-label b {
-  color:#fff2bf;
-  font-size:9px;
-  font-weight:950;
-}
-.actions .action.coins .wallet-label span {
-  color:#d7bd70;
-  font-size:7px;
-  font-weight:800;
-}
-.actions .action[aria-label="Notifications"] {
-  background:#0c1529 !important;
-}
-
-@media(max-width:1050px) and (min-width:741px) {
-  .headrow {
-    grid-template-columns:155px minmax(0,1fr) auto !important;
-    gap:7px !important;
-  }
-  .brand .mark { width:43px !important; height:43px !important; }
-  .brand .word { font-size:21px !important; }
-  .tabs .tab { padding:11px 5px !important; font-size:9px !important; gap:4px !important; }
-  .actions { gap:3px !important; }
-  .actions .action { min-width:37px; padding:0 6px; }
-  .actions .action.coins { min-width:96px; }
-}
-
-@media(max-width:740px) {
-  .headrow {
-    min-height:72px !important;
-    display:flex !important;
-    justify-content:space-between !important;
-    gap:7px !important;
-  }
-  .brand { gap:6px !important; }
-  .brand .mark {
-    width:36px !important;
-    height:36px !important;
-    border-radius:11px !important;
-  }
-  .brand .word { font-size:18px !important; }
-  .brand .tagline { font-size:6px !important; }
-  .tabs {
-    position:absolute !important;
-    top:72px !important;
-    left:0 !important;
-    right:0 !important;
-    width:100% !important;
-    justify-content:flex-start !important;
-    overflow-x:auto !important;
-    padding:6px 12px !important;
-    border:0 !important;
-    border-top:1px solid #27344d !important;
-    border-radius:0 !important;
-    background:#0b162a !important;
-    scrollbar-width:none;
-  }
-  .tabs::-webkit-scrollbar { display:none; }
-  .tabs .tab {
-    flex:0 0 auto !important;
-    min-width:calc((100vw - 40px)/4) !important;
-    padding:9px 5px !important;
-    font-size:8px !important;
-    border-radius:10px !important;
-  }
-  .tabs .tab svg { width:14px !important; height:14px; }
-  .actions { margin-left:auto; gap:3px !important; }
-  .actions .action {
-    min-width:34px !important;
-    width:34px;
-    height:36px;
-    padding:0 3px !important;
-    border-radius:12px !important;
-  }
-  .actions .action svg { width:17px; height:17px; }
-  .actions .action.coins { min-width:35px !important; width:35px; }
-  .actions .action.coins svg { width:26px; height:26px; }
-  .actions .action.coins .wallet-label { display:none !important; }
-  .searchrow { margin-top:45px !important; }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  .tabs .tab, .actions .action { transition:none !important; }
-}
-
 </style>
+
+<style id="byxom-liquid-glass-theme">
+/* BYXOM LIQUID GLASS — shared Local Fast visual language */
+:root{
+ --bg:#050817;--ink:#f4f7ff;--muted:#a7b2ca;--blue:#168cff;--violet:#762cff;
+ --gold:#9abfff;--red:#ff557d;--teal:#7d9cff;--white:#101a31;--line:rgba(157,184,255,.18);
+ --shadow:0 18px 48px #0008;--soft:0 10px 30px #0006;
+}
+html,body{background:#050817!important;color:#f4f7ff!important}
+body{
+ background:radial-gradient(circle at 8% 0%,#168cff20,transparent 28%),
+ radial-gradient(circle at 92% 12%,#762cff24,transparent 32%),
+ linear-gradient(135deg,#030611,#081128 55%,#050817)!important;
+}
+.top,footer{background:rgba(4,9,24,.94)!important;color:#cbd6ee!important}
+.top strong,footer h3,.footcol h3{color:#fff!important}
+.live i{background:#7c9cff!important;box-shadow:0 0 0 4px #7c9cff25!important}
+.head,.nav,.quick-shop{background:rgba(8,16,37,.78)!important;border-color:var(--line)!important;backdrop-filter:blur(22px) saturate(155%)}
+.head{box-shadow:0 12px 35px #0005}
+.word,.heading h2,.quickhead strong,.perk strong,.cat strong{color:#f5f7ff!important}
+.tagline,.heading p,.quickhead span,.perk small,.cat small,.searchhint{color:#a7b2ca!important}
+.mark{background:linear-gradient(135deg,#168cff,#762cff)!important;box-shadow:0 8px 25px #168cff45!important}
+.tabs{background:rgba(10,22,48,.82)!important;border-color:#344b77!important;backdrop-filter:blur(18px)}
+.tab{background:rgba(22,38,68,.78)!important;border-color:#344b77!important;color:#dce7ff!important}
+.tab:hover,.action:hover{background:#243b66!important;color:#fff!important}
+.tab.active{background:linear-gradient(110deg,#168cff,#762cff)!important;color:#fff!important}
+.action,.ar,.heroarrow{color:#eaf1ff!important;background:rgba(20,34,62,.7)!important;border:1px solid var(--line)!important}
+.action.coins{background:rgba(27,49,87,.8)!important;color:#dce8ff!important}
+.badge{border-color:#091329!important}
+.searchrow{border-color:var(--line)!important}
+.searchbox{background:rgba(19,31,57,.9)!important;border:1px solid #344b77!important;box-shadow:inset 0 1px #ffffff12,0 10px 30px #0004}
+.searchbox:focus-within{background:#111f3d!important;border-color:#168cff!important;box-shadow:0 0 0 4px #168cff25}
+.searchbox input{color:#fff!important}.searchbox input::placeholder{color:#98a8c6!important}
+.submit,.cta{background:linear-gradient(110deg,#168cff,#762cff)!important;color:#fff!important;border:1px solid #ffffff24!important}
+.nav{border-color:var(--line)!important}.nav a{color:#bdc9e1!important}.nav a:hover,.nav a.current{color:#69b7ff!important}
+.location{background:rgba(17,32,61,.78)!important;border-color:var(--line)!important;color:#dce7ff!important}
+.location svg{color:#8dbdff!important}
+.hero{box-shadow:0 24px 70px #0008!important;border:1px solid #9bbcff35}
+.sale{background:radial-gradient(ellipse at 77% 40%,#168cff55,transparent 32%),radial-gradient(ellipse at 86% 5%,#762cff88,transparent 36%),linear-gradient(115deg,#071a3b,#123d78 48%,#442078)!important}
+.festive,.festival{background:radial-gradient(ellipse at 78% 44%,#762cff55,transparent 35%),linear-gradient(115deg,#10112e,#30205f 58%,#183e78)!important}
+.home,.grocer{background:radial-gradient(ellipse at 78% 40%,#168cff45,transparent 34%),linear-gradient(115deg,#081a3b,#123c70 58%,#28306d)!important}
+.tech{background:radial-gradient(ellipse at 79% 42%,#168cff5c,transparent 31%),linear-gradient(115deg,#08152e,#244b86 52%,#542c91)!important}
+.copy h1 em,.copy h2 em,.festcopy h2 span{color:#a9ceff!important}
+.kicker{background:#ffffff18!important;border-color:#ffffff45!important}
+.kicker i{background:#9fc9ff!important;box-shadow:0 0 10px #168cff!important}
+.orbit{border-color:#b9d4ff55!important;box-shadow:0 0 0 28px #168cff12,0 0 0 62px #762cff10!important}
+.showcase{background:linear-gradient(145deg,#dceaff,#9db8e8)!important}
+.floating{background:rgba(235,243,255,.92)!important;color:#172342!important}
+.spark{background:#dceaff!important;color:#315fa8!important}
+.sticker,.seal{background:linear-gradient(135deg,#a9d5ff,#8b7cff)!important;color:#101a38!important}
+.perks{background:transparent!important}
+.perk,.cat,.product,.mini-promo,.edit,.campaign,.empty{
+ border:1px solid var(--line)!important;
+ background:rgba(15,27,52,.72)!important;
+ color:#f3f6ff!important;
+ box-shadow:inset 0 1px #ffffff0d,0 12px 32px #0004!important;
+ backdrop-filter:blur(18px) saturate(140%);
+}
+.perk:first-child,.perk:nth-child(2),.perk:nth-child(3),.perk:nth-child(4){background:rgba(15,27,52,.72)!important}
+.perkicon,.perk:nth-child(2) .perkicon,.perk:nth-child(3) .perkicon,.perk:nth-child(4) .perkicon,
+.caticon{background:linear-gradient(135deg,#183967,#29245d)!important;color:#9fcaff!important}
+.cat:hover,.product:hover{border-color:#579cff!important;box-shadow:0 16px 38px #168cff20!important}
+.campaign{background:linear-gradient(112deg,#102c58,#244a91 50%,#542b91)!important}
+.campaign .label{color:#c8ddff!important}
+.campaign .cta{background:rgba(255,255,255,.14)!important;border-color:#ffffff45!important}
+.products{scrollbar-color:#385888 transparent}
+.picture{background:linear-gradient(145deg,#172744,#0e1a32)!important}
+.picture:after{background:radial-gradient(ellipse at 50% 77%,#168cff20,transparent 45%)!important}
+.ptag,.heart{background:rgba(12,25,49,.9)!important;color:#dce8ff!important;border:1px solid #ffffff24!important}
+.ptag.hot,.product .ptag.sale-tag{background:linear-gradient(110deg,#168cff,#762cff)!important;color:#fff!important}
+.product .ptag.sale-tag.gold,.product .ptag.sale-tag.blue{background:linear-gradient(110deg,#168cff,#762cff)!important}
+.maker,.rating,.mrp{color:#9eacc8!important}
+.name,.price{color:#f4f7ff!important}
+.off{color:#9dc7ff!important;background:#18345b!important}
+.product .price:before{color:#9dc7ff!important}
+.mini-promo.fest,.mini-promo.maha,.mini-promo.daily{background:linear-gradient(120deg,#102c58,#4c2c89)!important}
+.mini-promo .disc{background:linear-gradient(135deg,#a9d5ff,#8b7cff)!important;color:#101a38!important}
+.edit.grocery,.edit.electronics{background:linear-gradient(115deg,#0d2850,#234d85 60%,#4b3284)!important}
+.edit small,.edit p{color:#d3def2!important}
+.quickphoto{box-shadow:0 4px 16px #0008!important;border-color:#9bbcff!important}
+.quickcat b{color:#eaf1ff!important}.quickcat small{color:#9eacc8!important}
+.footbrand p,.footcol a,.contact{color:#aab8d2!important}
+.contact,.footer-promise span{background:rgba(255,255,255,.06)!important;border-color:var(--line)!important}
+.footbottom{border-color:var(--line)!important}
+.note{background:rgba(8,18,40,.88)!important;border-color:#ffffff2b!important;color:#eaf1ff!important}
+@media(max-width:740px){
+ .tabs{background:#0d1930!important}
+ .perk{border-color:var(--line)!important}
+}
+
+/* BYXOM PRODUCT IMAGE AND BUTTON FIX */
+.product .picture {
+    display: grid;
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+}
+.product .picture img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    object-fit: contain;
+    transition: transform .3s ease;
+}
+.product:hover .picture img {
+    transform: scale(1.06);
+}
+.product-fallback {
+    color: #a9c5ff;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+.product .name a {
+    color: inherit;
+    text-decoration: none;
+}
+.product .byxom-add-cart {
+    width: 100%;
+    min-height: 36px;
+    margin-top: 10px;
+    padding: 8px 12px;
+    border: 1px solid #6b8dff55;
+    border-radius: 10px;
+    background: linear-gradient(110deg,#168bff,#713cff);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 16px #365cff35;
+    transition: .2s ease;
+}
+.product .byxom-add-cart:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px #365cff65;
+}
+.product .byxom-add-cart:active {
+    transform: scale(.98);
+}/* BYXOM PREMIUM PRODUCT CARDS */
+.product {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(126,166,255,.20) !important;
+    border-radius: 19px !important;
+    background: linear-gradient(155deg,rgba(24,42,76,.98),rgba(11,23,46,.98)) !important;
+    box-shadow: 0 8px 25px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.06) !important;
+    transition: transform .28s ease,border-color .28s ease,box-shadow .28s ease !important;
+}
+.product:hover {
+    transform: translateY(-6px) !important;
+    border-color: rgba(91,157,255,.75) !important;
+    box-shadow: 0 17px 38px rgba(22,105,255,.20),0 0 22px rgba(113,60,255,.10) !important;
+}
+.product .picture {
+    height: 180px;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 85%,rgba(48,112,220,.20),transparent 60%),linear-gradient(145deg,#1b3156,#101d38) !important;
+    border-bottom: 1px solid rgba(139,175,255,.12);
+}
+.product .picture img {
+    padding: 15px !important;
+    object-fit: contain !important;
+    filter: drop-shadow(0 9px 13px rgba(0,0,0,.22));
+    transition: transform .35s ease,filter .35s ease !important;
+}
+.product:hover .picture img {
+    transform: scale(1.075) translateY(-3px) !important;
+    filter: drop-shadow(0 13px 18px rgba(20,105,255,.22));
+}
+.product .info {
+    padding: 13px 13px 14px !important;
+}
+.product .maker {
+    color: #8faedc !important;
+    font-size: 8px !important;
+    letter-spacing: .13em !important;
+}
+.product .name {
+    min-height: 37px;
+    margin: 7px 0 !important;
+    color: #f3f6ff !important;
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+    font-weight: 750 !important;
+}
+.product .price {
+    color: #ffffff !important;
+    font-size: 16px !important;
+    font-weight: 900 !important;
+}
+.product .mrp {
+    color: #8292b0 !important;
+    font-size: 9px !important;
+}
+.product .off {
+    padding: 4px 6px;
+    border: 1px solid rgba(93,173,255,.18);
+    border-radius: 6px;
+    background: rgba(32,91,160,.22) !important;
+    color: #91d7ff !important;
+    font-size: 8px !important;
+}
+.product .ptag {
+    padding: 6px 8px !important;
+    border-radius: 7px !important;
+    backdrop-filter: blur(12px);
+    font-size: 7px !important;
+    letter-spacing: .09em !important;
+}
+.product .byxom-add-cart {
+    min-height: 39px !important;
+    margin-top: 12px !important;
+    border: 1px solid rgba(171,193,255,.35) !important;
+    border-radius: 11px !important;
+    background: linear-gradient(110deg,#167cff,#6246ef 58%,#8738d5) !important;
+    color: white !important;
+    font-size: 10px !important;
+    font-weight: 850 !important;
+    letter-spacing: .025em;
+    box-shadow: 0 6px 17px rgba(48,91,255,.24),inset 0 1px rgba(255,255,255,.2) !important;
+}
+.product .byxom-add-cart:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 9px 23px rgba(69,92,255,.40) !important;
+    filter: brightness(1.12);
+}
+.product .byxom-add-cart:active {
+    transform: scale(.98) !important;
+}
+@media(max-width:740px) {
+    .product {
+        border-radius: 15px !important;
+    }
+    .product .picture {
+        height: 145px;
+    }
+    .product .info {
+        padding: 10px !important;
+    }
+    .product .price {
+        font-size: 14px !important;
+    }
+}
+</style>
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to shopping</a>
 <div class="top"><div class="wrap topin"><span class="live"><i></i>A little more joy in every day</span><span><strong>BYXOM</strong> · SMART • LOCAL • FAST</span></div></div>
 <header class="head" id="top"><div class="wrap headrow">
 <a class="brand" href="#top" aria-label="BYXOM home"><span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="m5 7.5 7-3.5 7 3.5-7 3.7-7-3.7Zm0 4.5 7 3.7 7-3.7M5 16l7 3.7 7-3.7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span><span class="word">BYXOM</span><span class="tagline">SMART • LOCAL • FAST</span></span></a>
-<nav class="tabs" aria-label="BYXOM sections">
-<!-- BYXOM-STOREFRONT-NAV-CATEGORY-UPGRADE-V1 -->
-<!-- BYXOM-SERVICE-LINKS-FIX-V1 --><a class="tab active" href="{% url 'india_store:home' %}" aria-current="page"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 5h2l2.1 10.1a1.7 1.7 0 0 0 1.7 1.35h8.9a1.7 1.7 0 0 0 1.65-1.3L21 9H7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="20" r="1.3" fill="currentColor"/><circle cx="18" cy="20" r="1.3" fill="currentColor"/></svg>Shopping</a><a class="tab" href="{% url 'home' %}"><svg viewBox="0 0 24 24" fill="none"><path d="m13.4 2.8-7.8 10.2h5.2l-.5 8.2L18.5 10h-5.3l.2-7.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Local Fast</a><a class="tab" href="{% url 'health' %}"><svg viewBox="0 0 24 24" fill="none"><path d="M20.8 8.8c0 5.2-8.8 11.1-8.8 11.1S3.2 14 3.2 8.8A4.4 4.4 0 0 1 12 6.7a4.4 4.4 0 0 1 8.8 2.1Z" stroke="currentColor" stroke-width="1.7"/><path d="M12 8.5v6m-3-3h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Health</a><a class="tab" href="{% url 'flight_tickets' %}"><svg viewBox="0 0 24 24" fill="none"><path d="m21 3-7.2 18-3.6-7.2L3 10.2 21 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Travel</a></nav>
-<div class="actions"><button class="action" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="badge">2</span></button><a class="action coins" href="{% url 'profile' %}#walletPanel" aria-label="Coins wallet"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M14.7 9.3c-.5-.6-1.4-.9-2.6-.9-1.4 0-2.3.7-2.3 1.7 0 2.7 4.5 1.1 4.5 3.8 0 1.1-1 1.9-2.5 1.9-1.1 0-2.1-.4-2.8-1.2M12 6.8v10.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>{% if request.user.is_authenticated %}<small class="wallet-label"><b>{{ coin_balance|default:0 }} Coins</b><span>BYXOM Wallet</span></small>{% else %}<small class="wallet-label"><b>0 Coins</b><span>Login to Wallet</span></small>{% endif %}</a><a class="action" href="{% url 'profile' %}" aria-label="Your account"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c.7-3.1 3.1-5 7-5s6.3 1.9 7 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a><a class="action" href="{% url 'india_store:cart' %}" aria-label="Shopping cart"><svg viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.2 11a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.35" fill="currentColor"/><circle cx="18" cy="20" r="1.35" fill="currentColor"/></svg>{% if cart_count %}<span class="badge">{{ cart_count }}</span>{% endif %}</a></div>
-</div><div class="searchrow"><div class="wrap searchin"><form class="searchbox" id="searchForm" role="search"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><label class="sr" for="searchInput">Search products and categories</label><input id="searchInput" type="search" placeholder="Search products, shops, categories or brands…" autocomplete="off"><button class="clear" id="clearSearch" type="button" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="submit" type="submit">Search</button></form><span class="searchhint">Popular: <b>festive lights</b> · <b>daily essentials</b></span></div></div></header>
-<nav class="nav" aria-label="Shopping categories"><div class="wrap navin"><a class="current" href="#for-you">For You</a><a href="#categories">All Categories</a><a href="{% url 'india_store:search' %}?q=Grocery">Grocery</a><a href="{% url 'india_store:search' %}?q=Fashion">Fashion</a><a href="{% url 'india_store:search' %}?q=Electronics">Electronics</a><a href="{% url 'india_store:search' %}?q=Beauty">Beauty</a><a href="{% url 'india_store:search' %}?q=Home">Home &amp; Kitchen</a><a href="{% url 'india_store:search' %}?q=Diwali">Diwali Store</a><a href="#bestsellers">Bestsellers</a><a class="deal" href="#deals">Deals &amp; Offers</a></div></nav>
-<section class="quick-shop" aria-label="Shop top categories"><div class="wrap"><div class="quickhead"><strong>Shop top categories</strong><span>Handpicked for today</span></div><div class="quickcats" data-byxom-category-source="admin">
-{% for category in categories %}
-<a class="quickcat" href="{% url 'india_store:category_detail' category.slug %}">
-  <span class="quickphoto"
-    {% if category.image %}
-      style="background-image:url('{{ category.image.url }}');background-size:cover;background-position:center;"
-    {% else %}
-      style="background-image:none;display:grid;place-items:center;background-color:#edf2ff;font-size:24px;"
-    {% endif %}
-    aria-hidden="true">
-    {% if not category.image %}{{ category.icon|default:"🛍️" }}{% endif %}
-  </span>
-  <b>{{ category.name }}</b>
-  <small>{{ category.banner_subtitle|default:"Explore collection" }}</small>
-</a>
-{% empty %}
-<p>No active shopping categories yet. Add categories in Django Admin.</p>
-{% endfor %}
-</div><div class="mini-promos" aria-label="Featured offers"><article class="mini-promo fest"><span class="mini-label">Festive store</span><h3>Light it up</h3><p>Diyas, gifts &amp; glow</p><span class="disc">UP TO<small>40% OFF</small></span><a class="mini-promo-hit" href="{% url 'india_store:search' %}?q=Diwali" aria-label="Explore festive products"></a></article><article class="mini-promo maha"><span class="mini-label">Maha deal drop</span><h3>Big days. Better prices.</h3><p>Fresh offers across your favourites</p><span class="disc">MEGA<small>SALE</small></span><a class="mini-promo-hit" href="{% url 'india_store:search' %}" aria-label="Explore all products"></a></article><article class="mini-promo daily"><span class="mini-label">Daily needs</span><h3>Stock happy</h3><p>Good things, every day</p><span class="disc">BEST<small>VALUE</small></span><a class="mini-promo-hit" href="{% url 'india_store:search' %}?q=Daily" aria-label="Explore daily essentials"></a></article></div></div></section>
+<nav class="tabs" aria-label="BYXOM sections"><a class="tab active" href="#top" aria-current="page"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 5h2l2.1 10.1a1.7 1.7 0 0 0 1.7 1.35h8.9a1.7 1.7 0 0 0 1.65-1.3L21 9H7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="20" r="1.3" fill="currentColor"/><circle cx="18" cy="20" r="1.3" fill="currentColor"/></svg>Shopping</a><a class="tab" href="{% url 'home' %}"><svg viewBox="0 0 24 24" fill="none"><path d="m13.4 2.8-7.8 10.2h5.2l-.5 8.2L18.5 10h-5.3l.2-7.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Local Fast</a><a class="tab" href="{% url 'health' %}"><svg viewBox="0 0 24 24" fill="none"><path d="M20.8 8.8c0 5.2-8.8 11.1-8.8 11.1S3.2 14 3.2 8.8A4.4 4.4 0 0 1 12 6.7a4.4 4.4 0 0 1 8.8 2.1Z" stroke="currentColor" stroke-width="1.7"/><path d="M12 8.5v6m-3-3h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Health</a><a class="tab" href="{% url 'flight_tickets' %}"><svg viewBox="0 0 24 24" fill="none"><path d="m21 3-7.2 18-3.6-7.2L3 10.2 21 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Travel</a></nav>
+<div class="actions"><a class="action" href="{% url 'india_store:notifications' %}" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="badge">2</span></a><button class="action coins" type="button" aria-label="Coins wallet"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M14.7 9.3c-.5-.6-1.4-.9-2.6-.9-1.4 0-2.3.7-2.3 1.7 0 2.7 4.5 1.1 4.5 3.8 0 1.1-1 1.9-2.5 1.9-1.1 0-2.1-.4-2.8-1.2M12 6.8v10.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><small>Coins</small></button><a class="action" href="{% url 'profile' %}" aria-label="Your account"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c.7-3.1 3.1-5 7-5s6.3 1.9 7 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a><a class="action" href="{% url 'india_store:cart' %}" aria-label="Shopping cart"><svg viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.2 11a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.35" fill="currentColor"/><circle cx="18" cy="20" r="1.35" fill="currentColor"/></svg><span class="badge">3</span></a></div>
+</div><div class="searchrow"><div class="wrap searchin"><form class="searchbox" id="searchForm" role="search" action="{% url 'india_store:search' %}" method="get"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><label class="sr" for="searchInput">Search products and categories</label><input id="searchInput" name="q" type="search" placeholder="Search products, shops, categories or brands…" autocomplete="off"><button class="clear" id="clearSearch" type="button" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="submit" type="submit">Search</button></form><span class="searchhint">Popular: <b>festive lights</b> · <b>daily essentials</b></span></div></div></header>
+<nav class="nav" aria-label="Shopping categories"><div class="wrap navin"><a class="current" href="#for-you">For You</a><a href="#categories">All Categories</a><a href="#grocery">Grocery</a><a href="{% url 'india_store:category_detail' slug='fashion-lifestyle' %}">Fashion</a><a href="{% url 'india_store:category_detail' slug='electronics' %}">Electronics</a><a href="#beauty">Beauty</a><a href="{% url 'india_store:category_detail' slug='home-kitchen' %}">Home &amp; Kitchen</a><a href="{% url 'india_store:category_detail' slug='festive-decor' %}">Diwali Store</a><a href="#bestsellers">Bestsellers</a><a class="deal" href="#deals">Deals &amp; Offers</a></div></nav>
+<section class="quick-shop" aria-label="Shop top categories"><div class="wrap"><div class="quickhead"><strong>Shop top categories</strong><span>Handpicked for today</span></div><div class="quickcats"><a class="quickcat" href="#grocery"><i class="quickphoto q1"></i><b>Grocery</b><small>Fresh picks</small></a><a class="quickcat" href="{% url 'india_store:category_detail' slug='fashion-lifestyle' %}"><i class="quickphoto q2"></i><b>Fashion</b><small>New looks</small></a><a class="quickcat" href="{% url 'india_store:category_detail' slug='electronics' %}"><i class="quickphoto q3"></i><b>Electronics</b><small>Top tech</small></a><a class="quickcat" href="#beauty"><i class="quickphoto q4"></i><b>Beauty</b><small>Care edit</small></a><a class="quickcat" href="{% url 'india_store:category_detail' slug='home-kitchen' %}"><i class="quickphoto q5"></i><b>Home</b><small>Warm spaces</small></a><a class="quickcat" href="{% url 'india_store:category_detail' slug='festive-decor' %}"><i class="quickphoto q6"></i><b>Diwali</b><small>Festive glow</small></a><a class="quickcat" href="{% url 'india_store:category_detail' slug='home-kitchen' %}"><i class="quickphoto q7"></i><b>Kitchen</b><small>Daily useful</small></a><a class="quickcat" href="#bestsellers"><i class="quickphoto q8"></i><b>Stationery</b><small>Desk love</small></a></div><div class="mini-promos" aria-label="Featured offers"><article class="mini-promo fest"><span class="mini-label">Festive store</span><h3>Light it up</h3><p>Diyas, gifts &amp; glow</p><span class="disc">UP TO<small>40% OFF</small></span></article><article class="mini-promo maha"><span class="mini-label">Maha deal drop</span><h3>Big days. Better prices.</h3><p>Fresh offers across your favourites</p><span class="disc">MEGA<small>SALE</small></span></article><article class="mini-promo daily"><span class="mini-label">Daily needs</span><h3>Stock happy</h3><p>Good things, every day</p><span class="disc">BEST<small>VALUE</small></span></article></div></div></section>
 <main id="main">
-
-<!-- BYXOM-ADMIN-BANNERS-V1 -->
-{% if store_banners %}
-<section class="wrap" aria-label="BYXOM admin offers" style="margin:16px auto 8px;">
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;">
-    {% for banner in store_banners %}
-    <a class="byxom-admin-banner"
-       href="{% if banner.link %}{{ banner.link }}{% else %}{% url 'india_store:search' %}{% endif %}"
-       aria-label="{{ banner.title|default:'Explore BYXOM offer' }}"
-       style="display:block;overflow:hidden;border:1px solid #e8e4f0;border-radius:16px;background:#fff;box-shadow:0 6px 18px #2020400a;text-decoration:none;color:#241c35;">
-      {% if banner.image %}
-      <img src="{{ banner.image.url }}"
-           alt="{{ banner.title|default:'BYXOM offer' }}"
-           loading="lazy"
-           style="display:block;width:100%;height:clamp(110px,19vw,210px);object-fit:cover;">
-      {% endif %}
-      {% if banner.title %}
-      <span style="display:block;padding:10px 13px;font-weight:800;font-size:13px;">{{ banner.title }}</span>
-      {% endif %}
-    </a>
-    {% endfor %}
-  </div>
-</section>
-{% endif %}
-
 <section class="wrap" aria-label="Featured campaigns"><div class="intro"><span class="eyebrow">Your everyday, elevated</span><span class="location"><svg viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg> Shopping for India</span></div>
 <div class="hero" id="hero" aria-roledescription="carousel" aria-label="Featured campaigns"><div class="slides">
-<article class="slide sale on" aria-label="1 of 5: Maha Dhamaka"><div class="copy"><span class="kicker"><i></i>The big BYXOM edit</span><h1>Maha<br><em>Dhamaka.</em></h1><p>Fresh finds, feel good prices and little upgrades for every corner of your life.</p><a class="cta" href="{% url 'india_store:search' %}">Explore the edit <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="visual" aria-hidden="true"><div class="orbit"></div><div class="showcase"><div class="phone"></div></div><div class="floating"><i class="spark">✦</i><span><strong>Find your next fave</strong><small>Curated for you</small></span></div><div class="sticker">NEW<br>SEASON</div></div><span class="watermark">BYXOM</span></article>
-<article class="slide festive" aria-label="2 of 5: Diwali, softly glowing"><div class="copy"><span class="kicker"><i></i>A brighter celebration</span><h2>Little lights.<br><em>Big feelings.</em></h2><p>Set the mood with warm festive finds, thoughtful gifts and details made to glow.</p><a class="cta" href="{% url 'india_store:search' %}?q=Diwali">Enter the Diwali edit <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="visual" aria-hidden="true"><div class="orbit"></div><div class="showcase" style="background:linear-gradient(145deg,#fff3d5,#ffe4ad)"><div class="diya"><i class="flame"></i><i class="bowl"></i></div></div><div class="floating"><i class="spark">✧</i><span><strong>Made for moments</strong><small>Festival favourites</small></span></div><div class="sticker">LIGHT<br>IT UP</div></div><span class="watermark">BYXOM</span></article>
-<article class="slide home" aria-label="3 of 5: Home with more heart"><div class="copy"><span class="kicker"><i></i>Make room for lovely</span><h2>Home, with a<br><em>little more heart.</em></h2><p>Everyday upgrades and thoughtful details for spaces that feel like you.</p><a class="cta" href="{% url 'india_store:search' %}?q=Home">Find your home edit <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="visual" aria-hidden="true"><div class="orbit"></div><div class="showcase"><div class="diya"><i class="bowl" style="background:linear-gradient(170deg,#91b484,#426b5d)"></i><i class="flame" style="background:radial-gradient(circle at 65% 65%,#fff8cf 0 15%,#c6df8a 26%,#73b17d 68%,transparent 72%)"></i></div></div><div class="floating"><i class="spark">⌂</i><span><strong>Small-space magic</strong><small>Home &amp; kitchen</small></span></div><div class="sticker">FEEL<br>AT HOME</div></div><span class="watermark">BYXOM</span></article>
-<article class="slide grocer" aria-label="4 of 5: Everyday made easy"><div class="copy"><span class="kicker"><i></i>The good stuff, close by</span><h2>Everyday<br><em>made easy.</em></h2><p>Pantry staples, breakfast favourites and little things that keep your day moving.</p><a class="cta" href="{% url 'india_store:search' %}?q=Grocery">Shop everyday finds <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="visual" aria-hidden="true"><div class="orbit"></div><div class="showcase"><div class="jar"></div><i class="leaf"></i><i class="leaf two"></i></div><div class="floating"><i class="spark">✿</i><span><strong>Good things daily</strong><small>Grocery &amp; pantry</small></span></div><div class="sticker">FRESH<br>FINDS</div></div><span class="watermark">BYXOM</span></article>
-<article class="slide tech" aria-label="5 of 5: A little tech goes a long way"><div class="copy"><span class="kicker"><i></i>New things to love</span><h2>A little tech<br>goes <em>a long way.</em></h2><p>Meet the clever accessories and everyday tech that make your routine smoother.</p><a class="cta" href="{% url 'india_store:search' %}?q=Electronics">Explore electronics <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="visual" aria-hidden="true"><div class="orbit"></div><div class="showcase"><div class="headphones"><i class="cup left"></i><i class="cup right"></i></div></div><div class="floating"><i class="spark">◉</i><span><strong>Sound good?</strong><small>Tech, your way</small></span></div><div class="sticker">FIND<br>YOUR FLOW</div></div><span class="watermark">BYXOM</span></article>
+<article class="slide sale on" aria-label="1 of 5: Maha Dhamaka"><div class="copy"><span class="kicker"><i></i>The big BYXOM edit</span><h1>Maha<br><em>Dhamaka.</em></h1><p>Fresh finds, feel good prices and little upgrades for every corner of your life.</p><a class="cta" href="#deals">Explore the edit <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="visual" aria-hidden="true"><div class="orbit"></div><div class="showcase"><div class="phone"></div></div><div class="floating"><i class="spark">✦</i><span><strong>Find your next fave</strong><small>Curated for you</small></span></div><div class="sticker">NEW<br>SEASON</div></div><span class="watermark">BYXOM</span></article>
+<article class="slide festive" aria-label="2 of 5: Diwali, softly glowing"><div class="copy"><span class="kicker"><i></i>A brighter celebration</span><h2>Little lights.<br><em>Big feelings.</em></h2><p>Set the mood with warm festive finds, thoughtful gifts and details made to glow.</p><a class="cta" href="{% url 'india_store:category_detail' slug='festive-decor' %}">Enter the Diwali edit <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="visual" aria-hidden="true"><div class="orbit"></div><div class="showcase" style="background:linear-gradient(145deg,#fff3d5,#ffe4ad)"><div class="diya"><i class="flame"></i><i class="bowl"></i></div></div><div class="floating"><i class="spark">✧</i><span><strong>Made for moments</strong><small>Festival favourites</small></span></div><div class="sticker">LIGHT<br>IT UP</div></div><span class="watermark">BYXOM</span></article>
+<article class="slide home" aria-label="3 of 5: Home with more heart"><div class="copy"><span class="kicker"><i></i>Make room for lovely</span><h2>Home, with a<br><em>little more heart.</em></h2><p>Everyday upgrades and thoughtful details for spaces that feel like you.</p><a class="cta" href="{% url 'india_store:category_detail' slug='home-kitchen' %}">Find your home edit <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="visual" aria-hidden="true"><div class="orbit"></div><div class="showcase"><div class="diya"><i class="bowl" style="background:linear-gradient(170deg,#91b484,#426b5d)"></i><i class="flame" style="background:radial-gradient(circle at 65% 65%,#fff8cf 0 15%,#c6df8a 26%,#73b17d 68%,transparent 72%)"></i></div></div><div class="floating"><i class="spark">⌂</i><span><strong>Small-space magic</strong><small>Home &amp; kitchen</small></span></div><div class="sticker">FEEL<br>AT HOME</div></div><span class="watermark">BYXOM</span></article>
+<article class="slide grocer" aria-label="4 of 5: Everyday made easy"><div class="copy"><span class="kicker"><i></i>The good stuff, close by</span><h2>Everyday<br><em>made easy.</em></h2><p>Pantry staples, breakfast favourites and little things that keep your day moving.</p><a class="cta" href="#grocery">Shop everyday finds <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="visual" aria-hidden="true"><div class="orbit"></div><div class="showcase"><div class="jar"></div><i class="leaf"></i><i class="leaf two"></i></div><div class="floating"><i class="spark">✿</i><span><strong>Good things daily</strong><small>Grocery &amp; pantry</small></span></div><div class="sticker">FRESH<br>FINDS</div></div><span class="watermark">BYXOM</span></article>
+<article class="slide tech" aria-label="5 of 5: A little tech goes a long way"><div class="copy"><span class="kicker"><i></i>New things to love</span><h2>A little tech<br>goes <em>a long way.</em></h2><p>Meet the clever accessories and everyday tech that make your routine smoother.</p><a class="cta" href="{% url 'india_store:category_detail' slug='electronics' %}">Explore electronics <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="visual" aria-hidden="true"><div class="orbit"></div><div class="showcase"><div class="headphones"><i class="cup left"></i><i class="cup right"></i></div></div><div class="floating"><i class="spark">◉</i><span><strong>Sound good?</strong><small>Tech, your way</small></span></div><div class="sticker">FIND<br>YOUR FLOW</div></div><span class="watermark">BYXOM</span></article>
 </div><div class="dots" role="group" aria-label="Choose a campaign"><button class="dot" aria-label="Show Maha Dhamaka" aria-current="true"></button><button class="dot" aria-label="Show Diwali" aria-current="false"></button><button class="dot" aria-label="Show home" aria-current="false"></button><button class="dot" aria-label="Show grocery" aria-current="false"></button><button class="dot" aria-label="Show electronics" aria-current="false"></button></div><div class="arrows"><button class="heroarrow" type="button" data-step="-1" aria-label="Previous campaign"><svg viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="heroarrow" type="button" data-step="1" aria-label="Next campaign"><svg viewBox="0 0 24 24" fill="none"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></section>
 <section class="wrap perks" aria-label="Shopping benefits"><div class="perk"><span class="perkicon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="18" r="1.6" stroke="currentColor"/><circle cx="18" cy="18" r="1.6" stroke="currentColor"/></svg></span><span><strong>Best offers, picked daily</strong><small>Small prices, big smiles</small></span></div><div class="perk"><span class="perkicon"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.9L12 3Z" stroke="currentColor" stroke-width="1.6"/></svg></span><span><strong>Maha sale picks</strong><small>Trend-forward value finds</small></span></div><div class="perk"><span class="perkicon"><svg viewBox="0 0 24 24" fill="none"><path d="m4 12.5 5 4.5L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/></svg></span><span><strong>Clear price drops</strong><small>Prices shown before you choose</small></span></div><div class="perk"><span class="perkicon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18m-15.4-6.4 12.8 12.8m0-12.8L5.6 18.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" stroke="currentColor"/></svg></span><span><strong>Diwali favourites</strong><small>Warm details for your home</small></span></div></section>
-<section class="wrap section" id="categories"><div class="heading"><div><span class="eyebrow">Browse your way</span><h2>Find your kind of good.</h2><p>A few lovely places to start.</p></div><a class="view" href="{% url 'india_store:search' %}">Explore all <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="categories">
-{% for category in categories %}
-<a class="cat" href="{% url 'india_store:category_detail' category.slug %}">
-    <span class="caticon cg">
-        {% if category.image %}
-            <img src="{{ category.image.url }}" alt="{{ category.name }}"
-                 style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
-        {% elif category.icon %}
-            <span style="font-size:27px;">{{ category.icon }}</span>
-        {% else %}
-            <span style="font-size:32px;" aria-hidden="true">&#128717;</span>
-        {% endif %}
-    </span>
-    <strong>{{ category.name }}</strong>
-    {% if category.coming_soon %}
-        <small>Coming Soon</small>
-    {% elif category.banner_subtitle %}
-        <small>{{ category.banner_subtitle }}</small>
-    {% else %}
-        <small>Explore collection</small>
-    {% endif %}
-</a>
-{% empty %}
-<p>No categories available yet.</p>
-{% endfor %}
+<section class="wrap section" id="categories"><div class="heading"><div><span class="eyebrow">Browse your way</span><h2>Find your kind of good.</h2><p>A few lovely places to start.</p></div><a class="view" href="#for-you">Explore all <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="categories">
+<a class="cat" href="#grocery"><span class="caticon cg"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9h16l-1.3 11H5.3L4 9ZM3 5h18v4H3zM9 9v3m6-3v3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><strong>Grocery</strong><small>Pantry &amp; daily needs</small></a>
+<a class="cat" id="fashion" href="{% url 'india_store:category_detail' slug='fashion-lifestyle' %}"><span class="caticon cp"><svg viewBox="0 0 24 24" fill="none"><path d="m8 4 4 2 4-2 4 4-3 3-1.5-1V21h-7V10L7 11 4 8l4-4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><strong>Fashion</strong><small>Easy everyday style</small></a>
+<a class="cat" href="{% url 'india_store:category_detail' slug='electronics' %}"><span class="caticon cv"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="3" width="12" height="18" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M10 6h4m-2 12h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><strong>Electronics</strong><small>Smart everyday tech</small></a>
+<a class="cat" id="beauty" href="#beauty"><span class="caticon" style="background:#fceaf3;color:#cb5e99"><svg viewBox="0 0 24 24" fill="none"><path d="M8 4h8v3H8zM9 7h6l1.4 13H7.6L9 7Zm3-5v2" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><strong>Beauty</strong><small>Care that feels good</small></a>
+<a class="cat" id="home-kitchen" href="{% url 'india_store:category_detail' slug='home-kitchen' %}"><span class="caticon cy"><svg viewBox="0 0 24 24" fill="none"><path d="M4 11 12 4l8 7v9H4v-9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20v-6h6v6" stroke="currentColor" stroke-width="1.6"/></svg></span><strong>Home &amp; Kitchen</strong><small>Make it feel like you</small></a>
+<a class="cat" href="{% url 'india_store:category_detail' slug='festive-decor' %}"><span class="caticon co"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v4m0 10v4m9-9h-4M7 12H3m15.4-6.4-2.8 2.8M8.4 15.6l-2.8 2.8m13.8 0-2.8-2.8M8.4 8.4 5.6 5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3" stroke="currentColor"/></svg></span><strong>Diwali Store</strong><small>Light up your moments</small></a>
+<a class="cat" href="{% url 'india_store:category_detail' slug='home-kitchen' %}"><span class="caticon ct"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16l-1 8H5l-1-8Zm4-4a4 4 0 0 1 8 0v4H8V8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 4V2m4 2V2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><strong>Kitchen</strong><small>Everyday tableware</small></a>
+<a class="cat" id="bestsellers" href="#bestsellers"><span class="caticon cb"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.9L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><strong>Best finds</strong><small>People are loving</small></a>
 </div></section>
 <section class="wrap campaign" id="deals"><div class="campaigncopy"><span class="label">✦ &nbsp; The BYXOM big edit</span><h2>Good finds. Great feeling.</h2><p>Meet the little upgrades, thoughtful gifts and everyday favourites making their way into the spotlight.</p><div class="dealclock" aria-label="Demo sale countdown"><span>Deal ends in</span><div class="clockboxes"><b class="clockbox" data-clock="hours">04<i>HR</i></b><b class="clockbox" data-clock="minutes">12<i>MIN</i></b><b class="clockbox" data-clock="seconds">48<i>SEC</i></b></div></div></div><div class="seal" aria-hidden="true">MAHA<br>DHAMAKA<small>BYXOM EDIT</small></div></section>
-<section class="wrap section" id="for-you"><div class="heading"><div><span class="eyebrow">A good place to begin</span><h2>Trending right now.</h2><p>Fresh picks for your everyday scroll.</p></div><div class="tools"><a class="view" href="{% url 'india_store:search' %}">View all <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="ar" data-rail="trendingRail" data-dir="-1" aria-label="Scroll products left"><svg viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ar" data-rail="trendingRail" data-dir="1" aria-label="Scroll products right"><svg viewBox="0 0 24 24" fill="none"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><div class="products" id="trendingRail">
-{% for product in reselling_products %}
-<article class="product" data-search="{{ product.name|escape }} {{ product.category.name|default:''|escape }}">
-  <a href="{% url 'india_store:product_detail' product.id %}" class="picture" style="display:block;overflow:hidden;">
-    {% if product.image %}
-      <img src="{{ product.image.url }}" alt="{{ product.name|escape }}" loading="lazy" style="width:100%;height:100%;object-fit:contain;">
-    {% else %}
-      <span>No image</span>
-    {% endif %}
-    {% if product.sale_badge_is_active %}
-      <span class="ptag sale-tag">{{ product.sale_badge_text|escape }}</span>
-    {% elif product.sold_quantity > 0 %}
-      <span class="ptag hot">Bestseller</span>
-    {% elif product.show_new_arrival_badge %}
-      <span class="ptag">New Arrival</span>
-    {% elif product.show_trending_badge %}
-      <span class="ptag">Trending</span>
-    {% elif product.is_featured %}
-      <span class="ptag">Featured</span>
-    {% endif %}
-  </a>
-  <div class="info">
-    {% if product.category %}
-      <span class="maker">{{ product.category.name|escape }}</span>
-    {% else %}
-      <span class="maker">BYXOM finds</span>
-    {% endif %}
-    <h3 class="name"><a href="{% url 'india_store:product_detail' product.id %}">{{ product.name|escape }}</a></h3>
-    <div class="pricerow">
-      <b class="price">₹{{ product.selling_price }}</b>
-      {% if product.mrp > product.selling_price %}
-        <s class="mrp">₹{{ product.mrp }}</s>
-        <span class="off">{{ product.discount_percent }}% off</span>
-      {% endif %}
+<section class="wrap section" id="for-you"><div class="heading"><div><span class="eyebrow">A good place to begin</span><h2>Trending right now.</h2><p>Fresh picks for your everyday scroll.</p></div><div class="tools"><a class="view" href="#bestsellers">View all <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="ar" data-rail="trendingRail" data-dir="-1" aria-label="Scroll products left"><svg viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ar" data-rail="trendingRail" data-dir="1" aria-label="Scroll products right"><svg viewBox="0 0 24 24" fill="none"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><div class="products" id="trendingRail">
+{% for product in products|slice:":5" %}
+<article class="product" data-search="{{ product.name|lower }} {{ product.category.name|default:''|lower }}">
+    <a href="{% url 'india_store:stock_product_detail' product_id=product.id %}" class="picture">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+        {% else %}
+            <span class="product-fallback">BYXOM</span>
+        {% endif %}
+        {% if product.show_new_arrival_badge %}<span class="ptag">New arrival</span>{% endif %}
+        {% if product.show_bestseller_badge %}<span class="ptag hot">Bestseller</span>{% endif %}
+    </a>
+    <div class="info">
+        <span class="maker">{{ product.category.name|default:"BYXOM Store" }}</span>
+        <h3 class="name">
+            <a href="{% url 'india_store:stock_product_detail' product_id=product.id %}">{{ product.name }}</a>
+        </h3>
+        <div class="pricerow">
+            <b class="price">₹{{ product.selling_price }}</b>
+            {% if product.mrp > product.selling_price %}
+                <s class="mrp">₹{{ product.mrp }}</s>
+                <span class="off">{{ product.discount_percent }}% off</span>
+            {% endif %}
+        </div>
+        <form method="post" action="{% url 'india_store:stock_cart_add' product_id=product.id %}">
+            {% csrf_token %}
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="byxom-add-cart">Add to Cart</button>
+        </form>
     </div>
-  </div>
 </article>
 {% empty %}
-<p>No active products available yet.</p>
+<p class="empty">Abhi products available nahi hain.</p>
 {% endfor %}
-</div>
-<p class="empty" id="empty" role="status">No matching picks yet. Try another product or category name.</p></section>
-
-<section class="wrap section" id="bestsellers">
-  <div class="heading">
-    <div>
-      <span class="eyebrow">Customer favourites</span>
-      <h2>Bestsellers.</h2>
-      <p>Ranked automatically by delivered product quantities.</p>
+</div><p class="empty" id="empty" role="status">No matching picks yet. Try another product or category name.</p></section>
+<section class="wrap festival" id="diwali"><div class="festcopy"><span class="eyebrow">The season of little wonders</span><h2>Let the good<br><span>glow.</span></h2><p>Bring home a little warmth with festive lights, diyas and thoughtful details for your favourite people.</p><a class="cta" href="#festival-picks">Explore festive finds <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="artstage" aria-hidden="true"><div class="string"><i></i><i></i><i></i><i></i><i></i><i></i></div><i class="fire a"></i><i class="fire b"></i><i class="fire c"></i><div class="rangoli"></div><div class="diyas"><span class="little-diya"><i></i></span><span class="little-diya"><i></i></span><span class="little-diya"><i></i></span></div><span class="festival-label">A BYXOM festive edit</span></div></section>
+<section class="wrap section" id="festival-picks">
+<div class="heading">
+    <div><span class="eyebrow">A little sparkle, thoughtfully</span><h2>Festive favourites.</h2><p>Warm details for a home full of celebration.</p></div>
+    <div class="tools">
+        <a class="view" href="{% url 'india_store:category_detail' slug='festive-decor' %}">View all</a>
+        <button class="ar" data-rail="festiveRail" data-dir="-1" aria-label="Scroll festive picks left">?</button>
+        <button class="ar" data-rail="festiveRail" data-dir="1" aria-label="Scroll festive picks right">?</button>
     </div>
-  </div>
-  <div class="products" id="bestsellersRail">
-    {% for product in reselling_products %}
-      {% if product.sold_quantity > 0 %}
-      <article class="product" data-search="{{ product.name|escape }} {{ product.category.name|default:''|escape }}">
-        <a href="{% url 'india_store:product_detail' product.id %}" class="picture" style="display:block;overflow:hidden;">
-          {% if product.image %}
-            <img src="{{ product.image.url }}" alt="{{ product.name|escape }}" loading="lazy" style="width:100%;height:100%;object-fit:contain;">
-          {% else %}
-            <span>No image</span>
-          {% endif %}
-          <span class="ptag hot">Bestseller</span>
-        </a>
-        <div class="info">
-          {% if product.category %}
-            <span class="maker">{{ product.category.name|escape }}</span>
-          {% else %}
-            <span class="maker">BYXOM finds</span>
-          {% endif %}
-          <h3 class="name"><a href="{% url 'india_store:product_detail' product.id %}">{{ product.name|escape }}</a></h3>
-          <div class="pricerow">
+</div>
+<div class="products" id="festiveRail">
+{% for product in festival_products %}
+<article class="product" data-search="{{ product.name|lower }} {{ product.category.name|default:''|lower }}">
+    <a href="{% url 'india_store:stock_product_detail' product_id=product.id %}" class="picture">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+        {% else %}
+            <span class="product-fallback">BYXOM</span>
+        {% endif %}
+        {% if product.show_sale_badge %}<span class="ptag hot">{{ product.sale_badge_text|default:"Special offer" }}</span>{% else %}<span class="ptag">Festive pick</span>{% endif %}
+    </a>
+    <div class="info">
+        <span class="maker">{{ product.category.name|default:"BYXOM" }}</span>
+        <h3 class="name"><a href="{% url 'india_store:stock_product_detail' product_id=product.id %}">{{ product.name }}</a></h3>
+        <div class="pricerow">
             <b class="price">?{{ product.selling_price }}</b>
             {% if product.mrp > product.selling_price %}
-              <s class="mrp">?{{ product.mrp }}</s>
-              <span class="off">{{ product.discount_percent }}% off</span>
+                <s class="mrp">?{{ product.mrp }}</s>
+                <span class="off">{{ product.discount_percent }}% off</span>
             {% endif %}
-          </div>
         </div>
-      </article>
-      {% endif %}
-    {% empty %}
-      <p>No delivered bestsellers yet.</p>
-    {% endfor %}
-  </div>
-  {% if not reselling_products %}
-    <p>No products available yet.</p>
-  {% endif %}
-</section>
-
-<section class="wrap festival" id="diwali"><div class="festcopy"><span class="eyebrow">The season of little wonders</span><h2>Let the good<br><span>glow.</span></h2><p>Bring home a little warmth with festive lights, diyas and thoughtful details for your favourite people.</p><a class="cta" href="#festival-picks">Explore festive finds <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="artstage" aria-hidden="true"><div class="string"><i></i><i></i><i></i><i></i><i></i><i></i></div><i class="fire a"></i><i class="fire b"></i><i class="fire c"></i><div class="rangoli"></div><div class="diyas"><span class="little-diya"><i></i></span><span class="little-diya"><i></i></span><span class="little-diya"><i></i></span></div><span class="festival-label">A BYXOM festive edit</span></div></section>
-<section class="wrap section" id="festival-picks"><div class="heading"><div><span class="eyebrow">A little sparkle, thoughtfully</span><h2>Festive favourites.</h2><p>Warm details for a home full of celebration.</p></div><div class="tools"><a class="view" href="{% url 'india_store:search' %}?q=Diwali">View all <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="ar" data-rail="festiveRail" data-dir="-1" aria-label="Scroll festive picks left"><svg viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ar" data-rail="festiveRail" data-dir="1" aria-label="Scroll festive picks right"><svg viewBox="0 0 24 24" fill="none"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><div class="products" id="festiveRail" data-byxom-festive-real-products-v1="true">
-
-{% for product in festival_products %}
-<article class="product" data-byxom-real-product="true">
-  <a href="{% url 'india_store:stock_product_detail' product.id %}"
-     class="picture" style="display:block;overflow:hidden;">
-    {% if product.image %}
-      <img src="{{ product.image.url }}" alt="{{ product.name|escape }}"
-           loading="lazy" style="width:100%;height:100%;object-fit:contain;">
-    {% else %}
-      <span style="display:grid;place-items:center;width:100%;height:100%;color:#6b5279;font-weight:800;">BYXOM</span>
-    {% endif %}
-  </a>
-  <div class="info">
-    <span class="maker">BYXOM verified stock</span>
-    <h3 class="name">
-      <a href="{% url 'india_store:stock_product_detail' product.id %}">{{ product.name|escape }}</a>
-    </h3>
-    <div class="pricerow">
-      <b class="price">₹{{ product.selling_price|floatformat:2 }}</b>
-      {% if product.mrp and product.mrp > product.selling_price %}
-        <s class="mrp">₹{{ product.mrp|floatformat:2 }}</s>
-      {% endif %}
+        <form method="post" action="{% url 'india_store:stock_cart_add' product_id=product.id %}">
+            {% csrf_token %}
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="byxom-add-cart">Add to Cart</button>
+        </form>
     </div>
-    <small>In stock: {{ product.stock }}</small>
-  </div>
 </article>
 {% empty %}
-<div style="grid-column:1/-1;padding:24px;border:1px dashed #d9cbdc;border-radius:16px;background:#fff;text-align:center;color:#6d6175;">
-  <strong style="display:block;margin-bottom:7px;color:#382145;">Festive collection is being prepared.</strong>
-  No matching festive products with available stock right now. Verified products will appear here when active stock is added.
-  <p style="margin:12px 0 0;"><a href="{% url 'india_store:search' %}">Browse all available products</a></p>
-</div>
+<p class="empty">Admin se bestseller products select karein.</p>
 {% endfor %}
-
-</div></section>
+</div>
+</section>
 <section class="wrap edits" id="edits" aria-label="More collections"><article class="edit grocery" id="grocery"><div class="editcopy"><small>Everyday essentials</small><h3>The good stuff, close by.</h3><p>From pantry staples to little daily favourites, make room for the useful and lovely.</p><a href="#trending">Explore grocery <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><span class="editart" aria-hidden="true"><i></i></span></article><article class="edit electronics" id="electronics"><div class="editcopy"><small>Little upgrades, big difference</small><h3>Make room for smarter.</h3><p>Useful tech, clever accessories and new ways to make your day flow.</p><a href="#trending">Explore electronics <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><span class="editart" aria-hidden="true"><i></i></span></article></section>
-<section class="wrap section" id="trending"><div class="heading"><div><span class="eyebrow">Well-loved, well chosen</span><h2>Little things, loved a lot.</h2><p>Thoughtful picks that make a day feel a bit better.</p></div></div><div class="products">
-<article class="product" data-search="cotton cushion cover home decor soft neutral"><div class="picture" style="background:linear-gradient(145deg,#f5eee7,#e9e0d4)"><span class="ptag">Home favourite</span><button class="heart" aria-label="Save cushion cover to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><path d="M20.8 8.8c0 5.2-8.8 11.1-8.8 11.1S3.2 14 3.2 8.8A4.4 4.4 0 0 1 12 6.7a4.4 4.4 0 0 1 8.8 2.1Z" stroke="currentColor" stroke-width="1.7"/></svg></button><svg viewBox="0 0 140 140" aria-hidden="true"><ellipse cx="70" cy="117" rx="47" ry="8" fill="#897968" opacity=".19"/><rect x="28" y="33" width="84" height="78" rx="16" fill="#d6bba1"/><rect x="37" y="42" width="66" height="60" rx="11" fill="#e8d6c3"/><path d="M70 50v45M48 72h44" stroke="#bf9774" stroke-width="3"/><circle cx="70" cy="72" r="10" fill="#b8796e"/></svg></div><div class="info"><span class="maker">Slow Sunday</span><h3 class="name">Soft cotton cushion cover, warm sand</h3><div class="rating"><span class="stars">★★★★★</span>4.8 · Home pick</div><div class="pricerow"><b class="price">₹449</b><s class="mrp">₹599</s><span class="off">25% off</span></div></div></article>
-<article class="product" data-search="steel lunch box tiffin meal prep kitchen office"><div class="picture" style="background:linear-gradient(145deg,#e9f0f3,#d7e2e5)"><span class="ptag">Daily useful</span><button class="heart" aria-label="Save lunch box to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><path d="M20.8 8.8c0 5.2-8.8 11.1-8.8 11.1S3.2 14 3.2 8.8A4.4 4.4 0 0 1 12 6.7a4.4 4.4 0 0 1 8.8 2.1Z" stroke="currentColor" stroke-width="1.7"/></svg></button><svg viewBox="0 0 140 140" aria-hidden="true"><ellipse cx="70" cy="112" rx="47" ry="8" fill="#536c75" opacity=".18"/><rect x="30" y="47" width="80" height="57" rx="12" fill="#b9c7ca" stroke="#82969c" stroke-width="2"/><rect x="28" y="41" width="84" height="17" rx="8" fill="#d9e3e5" stroke="#93a6aa" stroke-width="2"/><path d="M48 57v39m44-39v39" stroke="#edf5f5" stroke-width="3"/><path d="M58 40c0-8 5-12 12-12s12 4 12 12" fill="none" stroke="#6d848a" stroke-width="5"/></svg></div><div class="info"><span class="maker">Good day living</span><h3 class="name">Double-wall stainless steel lunch box</h3><div class="rating"><span class="stars">★★★★☆</span>4.5 · Everyday pick</div><div class="pricerow"><b class="price">₹649</b><s class="mrp">₹899</s><span class="off">28% off</span></div></div></article>
-<article class="product" data-search="lip balm beauty skincare shea butter care"><div class="picture" style="background:linear-gradient(145deg,#fdecef,#f8dfe5)"><span class="ptag">Pocket-sized joy</span><button class="heart" aria-label="Save lip balm to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><path d="M20.8 8.8c0 5.2-8.8 11.1-8.8 11.1S3.2 14 3.2 8.8A4.4 4.4 0 0 1 12 6.7a4.4 4.4 0 0 1 8.8 2.1Z" stroke="currentColor" stroke-width="1.7"/></svg></button><svg viewBox="0 0 140 140" aria-hidden="true"><ellipse cx="70" cy="115" rx="25" ry="7" fill="#9e6c78" opacity=".2"/><rect x="52" y="43" width="36" height="70" rx="9" fill="#d67e96"/><rect x="52" y="37" width="36" height="17" rx="7" fill="#f4b7c6"/><rect x="57" y="24" width="26" height="18" rx="6" fill="#bd6079"/><path d="M59 68h22v22H59z" fill="#ffeaf0"/></svg></div><div class="info"><span class="maker">Kind skin</span><h3 class="name">Shea butter nourishing lip balm, 12 g</h3><div class="rating"><span class="stars">★★★★★</span>4.7 · Beauty pick</div><div class="pricerow"><b class="price">₹199</b><s class="mrp">₹249</s><span class="off">20% off</span></div></div></article>
-<article class="product" data-search="notebook journal stationery writing paper"><div class="picture" style="background:linear-gradient(145deg,#e9effb,#dfe6f4)"><span class="ptag">Desk favourite</span><button class="heart" aria-label="Save notebook to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><path d="M20.8 8.8c0 5.2-8.8 11.1-8.8 11.1S3.2 14 3.2 8.8A4.4 4.4 0 0 1 12 6.7a4.4 4.4 0 0 1 8.8 2.1Z" stroke="currentColor" stroke-width="1.7"/></svg></button><svg viewBox="0 0 140 140" aria-hidden="true"><ellipse cx="70" cy="115" rx="43" ry="8" fill="#69768c" opacity=".2"/><path d="M42 29h59v83H42z" fill="#778bbd"/><path d="M49 35h47v70H49z" fill="#f5f2e8"/><path d="M58 51h29m-29 11h29m-29 11h29m-29 11h22" stroke="#9bb1dc" stroke-width="2" stroke-linecap="round"/><path d="M42 29h8v83h-8z" fill="#596d9d"/></svg></div><div class="info"><span class="maker">Paper day</span><h3 class="name">Linen-look notebook for notes &amp; nice ideas</h3><div class="rating"><span class="stars">★★★★★</span>4.6 · Desk pick</div><div class="pricerow"><b class="price">₹249</b><s class="mrp">₹349</s><span class="off">29% off</span></div></div></article>
-<article class="product" data-search="cotton bedsheet soft bedroom home printed"><div class="picture" style="background:linear-gradient(145deg,#edf3ec,#dae8dc)"><span class="ptag">Soft living</span><button class="heart" aria-label="Save bedsheet to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><path d="M20.8 8.8c0 5.2-8.8 11.1-8.8 11.1S3.2 14 3.2 8.8A4.4 4.4 0 0 1 12 6.7a4.4 4.4 0 0 1 8.8 2.1Z" stroke="currentColor" stroke-width="1.7"/></svg></button><svg viewBox="0 0 140 140" aria-hidden="true"><ellipse cx="70" cy="113" rx="47" ry="8" fill="#557563" opacity=".18"/><path d="M30 49c0-10 8-17 18-17h44c10 0 18 7 18 17v58H30V49Z" fill="#89ae91"/><path d="M34 53c0-7 5-12 12-12h48c7 0 12 5 12 12v12H34V53Z" fill="#c5dbc6"/><path d="M36 78c9-9 18-9 27 0s18 9 27 0 12-8 18-4v32H34V78Z" fill="#709b7c"/></svg></div><div class="info"><span class="maker">Rest easy</span><h3 class="name">Everyday cotton bedsheet, botanical print</h3><div class="rating"><span class="stars">★★★★☆</span>4.4 · Home pick</div><div class="pricerow"><b class="price">₹999</b><s class="mrp">₹1,399</s><span class="off">29% off</span></div></div></article>
-</div></section></main>
-<footer><div class="wrap footmain"><div class="footbrand"><a class="brand" href="#top"><span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="m5 7.5 7-3.5 7 3.5-7 3.7-7-3.7Zm0 4.5 7 3.7 7-3.7M5 16l7 3.7 7-3.7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span><span class="word" style="color:#fff">BYXOM</span><span class="tagline" style="color:#9da4ba">SMART • LOCAL • FAST</span></span></a><h3 class="about-title">A more thoughtful everyday marketplace.</h3><p>BYXOM brings shopping, local discovery, health and travel together in one place. The Shopping edit is designed for useful daily essentials, celebratory finds and clear choices that feel easy from browse to purchase.</p><div class="footer-promise"><span>Thoughtful finds</span><span>Clear prices</span><span>One BYXOM app</span></div></div><div class="footcol"><h3>Explore BYXOM</h3><a href="#categories">Shop by category</a><a href="#grocery">Everyday essentials</a><a href="#diwali">Diwali edit</a><a href="#bestsellers">Popular finds</a></div><div class="footcol"><h3>Need a hand?</h3><a href="#support">Customer support</a><a href="#orders">Order tracking</a><a href="#shipping">Shipping &amp; delivery</a><a href="#returns">Cancellation &amp; refunds</a></div><div class="footcol"><h3>Here to help</h3><div class="contact">For account, order or product questions, visit the support area in your BYXOM app.<br><br><strong>Support details will appear here.</strong></div></div></div><div class="footbottom"><div class="wrap footbottomin"><span>© 2026 BYXOM. Made for everyday moments.</span><div class="legal"><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#seller">Seller information</a></div><span>SMART • LOCAL • FAST</span></div></div></footer>
+<section class="wrap section" id="trending">
+<div class="heading">
+    <div><span class="eyebrow">Well-loved, well chosen</span><h2>Little things, loved a lot.</h2><p>Thoughtful picks that make a day feel a bit better.</p></div>
+</div>
+<div class="products" id="littleThingsRail">
+{% for product in trending_products %}
+<article class="product" data-search="{{ product.name|lower }} {{ product.category.name|default:''|lower }}">
+    <a href="{% url 'india_store:stock_product_detail' product_id=product.id %}" class="picture">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+        {% else %}
+            <span class="product-fallback">BYXOM</span>
+        {% endif %}
+        {% if product.show_sale_badge %}<span class="ptag hot">{{ product.sale_badge_text|default:"Special offer" }}</span>{% else %}<span class="ptag">Popular pick</span>{% endif %}
+    </a>
+    <div class="info">
+        <span class="maker">{{ product.category.name|default:"BYXOM" }}</span>
+        <h3 class="name"><a href="{% url 'india_store:stock_product_detail' product_id=product.id %}">{{ product.name }}</a></h3>
+        <div class="pricerow">
+            <b class="price">?{{ product.selling_price }}</b>
+            {% if product.mrp > product.selling_price %}
+                <s class="mrp">?{{ product.mrp }}</s>
+                <span class="off">{{ product.discount_percent }}% off</span>
+            {% endif %}
+        </div>
+        <form method="post" action="{% url 'india_store:stock_cart_add' product_id=product.id %}">
+            {% csrf_token %}
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="byxom-add-cart">Add to Cart</button>
+        </form>
+    </div>
+</article>
+{% empty %}
+<p class="empty">Admin se trending products select karein.</p>
+{% endfor %}
+</div>
+<section class="wrap section" id="reselling-section">
+  <div class="heading">
+    <div>
+      <span class="eyebrow">Curated marketplace finds</span>
+      <h2>Discover more with BYXOM.</h2>
+      <p>Explore products from our approved reselling collection.</p>
+    </div>
+  </div>
+  <div class="products" id="resellingRail">
+    {% for product in reselling_products %}
+    <article class="product" data-search="{{ product.name|lower }} {{ product.category.name|default:''|lower }}">
+      <a href="{% url 'india_store:product_detail' product_id=product.id %}" class="picture">
+        {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+        {% else %}
+          <span class="product-fallback">BYXOM</span>
+        {% endif %}
+      </a>
+      <div class="info">
+        <span class="maker">{{ product.category.name|default:"BYXOM Finds" }}</span>
+        <h3 class="name">
+          <a href="{% url 'india_store:product_detail' product_id=product.id %}">{{ product.name }}</a>
+        </h3>
+        <div class="pricerow">
+          <b class="price">₹{{ product.selling_price }}</b>
+          {% if product.mrp > product.selling_price %}
+            <s class="mrp">₹{{ product.mrp }}</s>
+            <span class="off">{{ product.discount_percent }}% off</span>
+          {% endif %}
+        </div>
+        <form method="post" action="{% url 'india_store:cart_add' product_id=product.id %}">
+          {% csrf_token %}
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" class="byxom-add-cart">Add to Cart</button>
+        </form>
+      </div>
+    </article>
+    {% empty %}
+      <p class="empty">New marketplace finds are coming soon.</p>
+    {% endfor %}
+  </div>
+</section>
+</section></main>
+<footer><div class="wrap footmain"><div class="footbrand"><a class="brand" href="#top"><span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="m5 7.5 7-3.5 7 3.5-7 3.7-7-3.7Zm0 4.5 7 3.7 7-3.7M5 16l7 3.7 7-3.7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span><span class="word" style="color:#fff">BYXOM</span><span class="tagline" style="color:#9da4ba">SMART • LOCAL • FAST</span></span></a><h3 class="about-title">A more thoughtful everyday marketplace.</h3><p>BYXOM brings shopping, local discovery, health and travel together in one place. The Shopping edit is designed for useful daily essentials, celebratory finds and clear choices that feel easy from browse to purchase.</p><div class="footer-promise"><span>Thoughtful finds</span><span>Clear prices</span><span>One BYXOM app</span></div></div><div class="footcol"><h3>Explore BYXOM</h3><a href="#categories">Shop by category</a><a href="#grocery">Everyday essentials</a><a href="{% url 'india_store:category_detail' slug='festive-decor' %}">Diwali edit</a><a href="#bestsellers">Popular finds</a></div><div class="footcol"><h3>Need a hand?</h3><a href="#support">Customer support</a><a href="#orders">Order tracking</a><a href="#shipping">Shipping &amp; delivery</a><a href="#returns">Cancellation &amp; refunds</a></div><div class="footcol"><h3>Here to help</h3><div class="contact">For account, order or product questions, visit the support area in your BYXOM app.<br><br><strong>Support details will appear here.</strong></div></div></div><div class="footbottom"><div class="wrap footbottomin"><span>© 2026 BYXOM. Made for everyday moments.</span><div class="legal"><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#seller">Seller information</a></div><span>SMART • LOCAL • FAST</span></div></div></footer>
 <div class="note" role="note">UI preview · sample catalogue content · ready for Django data</div>
 <script>
 (()=>{const hero=document.getElementById('hero'),slides=[...hero.querySelectorAll('.slide')],dots=[...hero.querySelectorAll('.dot')];let current=0,timer,paused=false,startX=null;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;function show(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>{s.classList.toggle('on',i===current);s.setAttribute('aria-hidden',i===current?'false':'true')});dots.forEach((d,i)=>d.setAttribute('aria-current',i===current?'true':'false'))}function stop(){clearInterval(timer)}function play(){stop();if(!reduced&&!paused)timer=setInterval(()=>show(current+1),5600)}hero.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{show(current+Number(b.dataset.step));paused=true;play()}));dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);paused=true;play()}));hero.addEventListener('mouseenter',stop);hero.addEventListener('mouseleave',play);hero.addEventListener('focusin',stop);hero.addEventListener('focusout',play);hero.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;stop()},{passive:true});hero.addEventListener('touchend',e=>{if(startX===null)return;let delta=e.changedTouches[0].clientX-startX;if(Math.abs(delta)>45)show(current+(delta<0?1:-1));startX=null;play()},{passive:true});show(0);play();
 document.querySelectorAll('[data-rail][data-dir]').forEach(b=>b.addEventListener('click',()=>{let rail=document.getElementById(b.dataset.rail);if(rail)rail.scrollBy({left:Number(b.dataset.dir)*rail.clientWidth*.82,behavior:reduced?'auto':'smooth'})}));document.querySelectorAll('.heart').forEach(b=>b.addEventListener('click',()=>{let saved=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(saved));b.setAttribute('aria-label',(saved?'Remove':'Save')+' '+b.getAttribute('aria-label').replace(/^(Save|Remove) /,''));}));
-const input=document.getElementById('searchInput'),clear=document.getElementById('clearSearch'),form=document.getElementById('searchForm'),cards=[...document.querySelectorAll('.product')],empty=document.getElementById('empty');function filter(){let q=input.value.trim().toLocaleLowerCase(),count=0;clear.classList.toggle('show',!!q);cards.forEach(c=>{let match=!q||(`${c.dataset.search||''} ${c.innerText}`).toLocaleLowerCase().includes(q);c.hidden=!match;if(match)count++});empty.classList.toggle('show',!!q&&!count);document.querySelectorAll('.products').forEach(r=>r.scrollTo({left:0,behavior:reduced?'auto':'smooth'}))}input.addEventListener('input',filter);form.addEventListener('submit',e=>{e.preventDefault();filter();document.getElementById('for-you').scrollIntoView({behavior:reduced?'auto':'smooth'})});clear.addEventListener('click',()=>{input.value='';filter();input.focus()})})();
+const input=document.getElementById('searchInput'),clear=document.getElementById('clearSearch'),form=document.getElementById('searchForm'),cards=[...document.querySelectorAll('.product')],empty=document.getElementById('empty');function filter(){let q=input.value.trim().toLocaleLowerCase(),count=0;clear.classList.toggle('show',!!q);cards.forEach(c=>{let match=!q||(`${c.dataset.search||''} ${c.innerText}`).toLocaleLowerCase().includes(q);c.hidden=!match;if(match)count++});empty.classList.toggle('show',!!q&&!count);document.querySelectorAll('.products').forEach(r=>r.scrollTo({left:0,behavior:reduced?'auto':'smooth'}))}input.addEventListener('input',filter);clear.addEventListener('click',()=>{input.value='';filter();input.focus()})})();
 </script>
 <script>
-(()=>{const clockTargets={hours:document.querySelector('[data-clock="hours"]'),minutes:document.querySelector('[data-clock="minutes"]'),seconds:document.querySelector('[data-clock="seconds"]')};let countdown=4*60*60+12*60+48;function tick(){const h=Math.floor(countdown/3600),m=Math.floor((countdown%3600)/60),s=countdown%60;if(clockTargets.hours)clockTargets.hours.firstChild.nodeValue=String(h).padStart(2,'0');if(clockTargets.minutes)clockTargets.minutes.firstChild.nodeValue=String(m).padStart(2,'0');if(clockTargets.seconds)clockTargets.seconds.firstChild.nodeValue=String(s).padStart(2,'0');countdown=countdown>0?countdown-1:4*60*60+12*60+48}tick();setInterval(tick,1000)})();
+(()=>{const saleLabels=['MEGA SALE','BEST OFFER','FLASH SALE','FESTIVE DEAL','TOP SELLER','DIWALI PICK','HOT DEAL','VALUE BUY'];document.querySelectorAll('.product .ptag').forEach((tag,index)=>{if(index<saleLabels.length){tag.textContent=saleLabels[index];tag.classList.remove('hot');tag.classList.add('sale-tag');if(index%3===1)tag.classList.add('gold');if(index%3===2)tag.classList.add('blue')}});const clockTargets={hours:document.querySelector('[data-clock="hours"]'),minutes:document.querySelector('[data-clock="minutes"]'),seconds:document.querySelector('[data-clock="seconds"]')};let countdown=4*60*60+12*60+48;function tick(){const h=Math.floor(countdown/3600),m=Math.floor((countdown%3600)/60),s=countdown%60;if(clockTargets.hours)clockTargets.hours.firstChild.nodeValue=String(h).padStart(2,'0');if(clockTargets.minutes)clockTargets.minutes.firstChild.nodeValue=String(m).padStart(2,'0');if(clockTargets.seconds)clockTargets.seconds.firstChild.nodeValue=String(s).padStart(2,'0');countdown=countdown>0?countdown-1:4*60*60+12*60+48}tick();setInterval(tick,1000)})();
 </script>
 </body>
 </html>
+
+

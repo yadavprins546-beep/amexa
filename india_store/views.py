@@ -24,9 +24,11 @@ from .models import (
     IndiaCart,
     IndiaCartItem,
     IndiaCategory,
+    IndiaCategoryBanner,
     IndiaOrder,
     IndiaOrderItem,
     IndiaOrderNotification,
+    BYXOMCustomerNotification,
     IndiaProductReview,
     IndiaWishlistItem,
     IndiaProduct,
@@ -34,7 +36,8 @@ from .models import (
 )
 
 from .notifications import notify_order_status, notify_payment_success
-from .stock_services import reserve_stock_for_cart_items, reserve_stock_for_products, release_order_stock
+from .stock_services import reserve_stock_for_cart_items, reserve_stock_for_products, release_order_stock, release_order_item_stock
+from .rewards import ensure_order_gift_entitlement, cancel_order_gift
 
 
 
@@ -48,16 +51,33 @@ from customer.models import Banner as CustomerBanner
 
 
 def india_search_view(request):
+    """
+    Search both BYXOM-owned inventory and approved reselling listings.
+    Each result carries its own safe detail and cart URLs.
+    """
+    # BYXOM_UNIFIED_SEARCH_V1
     query = (request.GET.get("q") or "").strip()[:100]
     category_slug = (request.GET.get("category") or "").strip()[:140]
     sort = (request.GET.get("sort") or "newest").strip()
     min_raw = (request.GET.get("min_price") or "").strip()[:30]
     max_raw = (request.GET.get("max_price") or "").strip()[:30]
 
-    qs = (
+    own_qs = (
+        IndiaProduct.objects
+        .filter(
+            is_active=True,
+            stock__gt=0,
+            category__is_active=True,
+        )
+        .select_related("category")
+    )
+
+    reselling_qs = (
         ResellingProduct.objects
-        .filter(listing_status="active", source_status="available")
-        # BYXOM-DEMO-LISTING-SEARCH-GUARD-V1
+        .filter(
+            listing_status="active",
+            source_status="available",
+        )
         .exclude(source_name__icontains="DEMO")
         .exclude(description__icontains="DEMO PRODUCT")
         .filter(Q(category__is_active=True) | Q(category__isnull=True))
@@ -65,16 +85,25 @@ def india_search_view(request):
     )
 
     if query:
-        qs = qs.filter(
+        own_qs = own_qs.filter(
+            Q(name__icontains=query)
+            | Q(description__icontains=query)
+            | Q(category__name__icontains=query)
+        )
+        reselling_qs = reselling_qs.filter(
             Q(name__icontains=query)
             | Q(description__icontains=query)
             | Q(category__name__icontains=query)
             | Q(source_name__icontains=query)
         )
 
-    categories = IndiaCategory.objects.filter(is_active=True).order_by("name")
+    categories = IndiaCategory.objects.filter(
+        is_active=True
+    ).order_by("name")
+
     if category_slug:
-        qs = qs.filter(category__slug=category_slug)
+        own_qs = own_qs.filter(category__slug=category_slug)
+        reselling_qs = reselling_qs.filter(category__slug=category_slug)
 
     try:
         low = Decimal(min_raw) if min_raw else None
@@ -91,21 +120,78 @@ def india_search_view(request):
         high, max_raw = None, ""
 
     if low is not None:
-        qs = qs.filter(selling_price__gte=low)
+        own_qs = own_qs.filter(selling_price__gte=low)
+        reselling_qs = reselling_qs.filter(selling_price__gte=low)
+
     if high is not None:
-        qs = qs.filter(selling_price__lte=high)
+        own_qs = own_qs.filter(selling_price__lte=high)
+        reselling_qs = reselling_qs.filter(selling_price__lte=high)
+
+    results = []
+
+    for product in own_qs:
+        results.append({
+            "product": product,
+            "is_own_inventory": True,
+            "detail_url": reverse(
+                "india_store:stock_product_detail",
+                kwargs={"product_id": product.pk},
+            ),
+            "cart_url": reverse(
+                "india_store:stock_cart_add",
+                kwargs={"product_id": product.pk},
+            ),
+        })
+
+    for product in reselling_qs:
+        results.append({
+            "product": product,
+            "is_own_inventory": False,
+            "detail_url": reverse(
+                "india_store:product_detail",
+                kwargs={"product_id": product.pk},
+            ),
+            "cart_url": reverse(
+                "india_store:cart_add",
+                kwargs={"product_id": product.pk},
+            ),
+        })
 
     if sort == "price-low":
-        qs = qs.order_by("selling_price", "name")
+        results.sort(
+            key=lambda item: (
+                item["product"].selling_price,
+                item["product"].name.casefold(),
+            )
+        )
     elif sort == "price-high":
-        qs = qs.order_by("-selling_price", "name")
+        results.sort(
+            key=lambda item: (
+                item["product"].selling_price,
+                item["product"].name.casefold(),
+            ),
+            reverse=True,
+        )
     elif sort == "featured":
-        qs = qs.order_by("-is_featured", "-created_at")
+        results.sort(
+            key=lambda item: (
+                item["product"].is_featured,
+                item["product"].created_at,
+                item["product"].pk,
+            ),
+            reverse=True,
+        )
     else:
         sort = "newest"
-        qs = qs.order_by("-created_at", "-pk")
+        results.sort(
+            key=lambda item: (
+                item["product"].created_at,
+                item["product"].pk,
+            ),
+            reverse=True,
+        )
 
-    paginator = Paginator(qs, 12)
+    paginator = Paginator(results, 12)
     page_obj = paginator.get_page(request.GET.get("page"))
 
     return render(request, "india_store/search.html", {
@@ -153,6 +239,12 @@ def india_category_detail_view(request, slug):
             "category": category,
             "products": products,
             "reselling_products": reselling_products,
+            "category_banners": IndiaCategoryBanner.objects.filter(
+                category=category,
+                is_active=True,
+            ).select_related("linked_category").order_by(
+                "sort_order", "-created_at"
+            ),
         },
     )
 
@@ -217,52 +309,28 @@ def india_home(request):
 
 
     festival_products = (
-
         IndiaProduct.objects.filter(
-
             is_active=True,
-
             stock__gt=0,
-
             category__is_active=True,
-
+            show_bestseller_badge=True,
         )
-
-        .filter(
-
-            Q(name__icontains="diwali")
-
-            | Q(name__icontains="festive")
-
-            | Q(name__icontains="diyas")
-
-            | Q(name__icontains="light")
-
-            | Q(name__icontains="decor")
-
-            | Q(name__icontains="gift")
-
-            | Q(description__icontains="diwali")
-
-            | Q(description__icontains="festive")
-
-            | Q(description__icontains="decor")
-
-            | Q(category__name__icontains="festive")
-
-            | Q(category__name__icontains="decor")
-
-            | Q(category__name__icontains="home")
-
-        )
-
         .select_related("category")
-
-        .order_by("-created_at", "name")[:12]
-
+        .order_by("-is_featured", "-created_at", "name")[:12]
     )
-
     context["festival_products"] = festival_products
+
+    trending_products = (
+        IndiaProduct.objects.filter(
+            is_active=True,
+            stock__gt=0,
+            category__is_active=True,
+            show_trending_badge=True,
+        )
+        .select_related("category")
+        .order_by("-is_featured", "-created_at", "name")[:12]
+    )
+    context["trending_products"] = trending_products
 
 
     return render(
@@ -475,16 +543,18 @@ def india_checkout_view(request):
     )
 
     if request.method == "POST":
+        policy = IndiaShoppingSettings.get_settings()
+        has_reselling_items = cart.items.filter(product__isnull=False).exists()
+
+        if has_reselling_items and not policy.reselling_enabled:
+            messages.error(request, "Reselling orders are currently disabled.")
+            return redirect("india_store:checkout")
+
+        if has_reselling_items and not policy.reselling_cod_enabled:
+            messages.error(request, "COD for reselling products is currently disabled.")
+            return redirect("india_store:checkout")
+
         payment_method = (request.POST.get("payment_method") or "COD").strip().upper()
-        if payment_method == "ONLINE":
-            if not getattr(settings, "INDIA_ONLINE_CHECKOUT_ENABLED", False):
-                messages.info(
-                    request,
-                    "Online payment is not available at the request stage. "
-                    "Our team will call to confirm availability and the final price first.",
-                )
-                return redirect("india_store:checkout")
-            return india_razorpay_start_view(request)
         if payment_method != "COD":
             messages.error(request, "Please select a valid payment method.")
             return redirect("india_store:checkout")
@@ -509,7 +579,9 @@ def india_checkout_view(request):
                 return redirect("india_store:cart")
 
             items = list(
-                cart.items.select_related("product", "own_product", "own_product__category").select_for_update()
+                cart.items.select_related(
+                    "product", "own_product", "own_product__category"
+                ).select_for_update()
             )
             if not items:
                 messages.info(request, "Your cart is empty.")
@@ -549,30 +621,49 @@ def india_checkout_view(request):
             )
 
             for item in items:
+                policy_product = item.display_product
                 IndiaOrderItem.objects.create(
                     order=order,
                     product=item.product,
                     own_product=item.own_product,
-                    product_name=item.display_product.name,
+                    product_name=policy_product.name,
                     quantity=item.quantity,
-                    price=item.display_product.selling_price,
+                    price=policy_product.selling_price,
+                    cancellation_enabled_snapshot=(
+                        policy_product.customer_cancellation_enabled
+                    ),
+                    cancellation_window_hours_snapshot=(
+                        policy_product.cancellation_window_hours
+                    ),
+                    post_delivery_resolution_snapshot=(
+                        policy_product.post_delivery_resolution
+                    ),
+                    damage_reporting_window_hours_snapshot=(
+                        policy_product.damage_reporting_window_hours
+                    ),
                     stock_pool=stock_pools[item.pk],
                     stock_deducted=True,
                     stock_restored=False,
                     stock_deducted_at=timezone.now(),
                 )
 
-
+            reward = ensure_order_gift_entitlement(order)
             notify_order_status(order)
             cart.items.all().delete()
 
         return render(
             request,
             "india_store/order_success.html",
-            {"order": order},
+            {"order": order, "reward": reward},
         )
 
-    items = list(cart.items.select_related("product", "own_product").all())
+    all_cart_items = list(
+        cart.items.select_related("product", "own_product").all()
+    )
+    own_items = [item for item in all_cart_items if item.own_product_id]
+    reselling_items = [item for item in all_cart_items if item.product_id]
+
+    items = all_cart_items
     checkout_lines = [
         {
             "item": item,
@@ -595,6 +686,11 @@ def india_checkout_view(request):
             "subtotal": subtotal,
             "delivery_fee": delivery_fee,
             "total_amount": subtotal + delivery_fee,
+            "has_own_items": bool(own_items),
+            "has_reselling_items": bool(reselling_items),
+            "own_item_count": len(own_items),
+            "reselling_item_count": len(reselling_items),
+            "checkout_category": "own",
         },
     )
 
@@ -620,6 +716,155 @@ def india_orders_view(request):
     )
 
 
+def _india_item_cancel_block_reason(order, item, now=None):
+    now = now or timezone.now()
+
+    if item.item_status != "ACTIVE":
+        return "This item is already cancelled."
+
+    if item.return_requests.filter(
+        status__in=IndiaReturnRequest.ACTIVE_STATUSES
+    ).exists():
+        return "A return request is active for this item. Cancellation is blocked."
+
+    if order.status not in ("Pending", "Confirmed", "Processing"):
+        return "Cancellation is available only before dispatch."
+
+    if order.payment_method != "COD" or order.payment_status != "Pending":
+        return "Self-cancellation is currently available only for unpaid COD orders."
+
+    if item.post_delivery_resolution_snapshot == "legacy":
+        return "This older order uses the original whole-order cancellation process."
+
+    if not item.cancellation_enabled_snapshot:
+        return "Cancellation is not enabled for this product."
+
+    hours = int(item.cancellation_window_hours_snapshot or 0)
+    if hours < 1:
+        return "The cancellation window is not available for this item."
+
+    deadline = order.created_at + timedelta(hours=hours)
+    if now > deadline:
+        return "The product's cancellation window has expired."
+
+    if item.stock_pool not in ("byxom", "supplier", "own"):
+        return "Stock reservation details are unavailable. Please contact BYXOM support."
+
+    if not item.stock_deducted or item.stock_restored:
+        return "This item's stock reservation cannot currently be released."
+
+    if item.stock_pool == "supplier" and (order.supplier_order_id or "").strip():
+        return "The supplier has already received this item order. Please contact BYXOM support."
+
+    return ""
+
+@login_required
+@require_POST
+def india_order_item_cancel_view(request, order_number, item_id):
+    reason = (request.POST.get("reason") or "").strip()[:1000]
+    now = timezone.now()
+
+    with transaction.atomic():
+        order = get_object_or_404(
+            IndiaOrder.objects.select_for_update(),
+            order_number=order_number,
+            user=request.user,
+        )
+        item = get_object_or_404(
+            IndiaOrderItem.objects.select_for_update(),
+            pk=item_id,
+            order=order,
+        )
+
+        block_reason = _india_item_cancel_block_reason(order, item, now)
+
+        if block_reason:
+            messages.error(request, block_reason)
+        else:
+            restored = release_order_item_stock(order, item)
+
+            if not restored:
+                messages.error(
+                    request,
+                    "This item's stock could not be released. Please contact BYXOM support.",
+                )
+            else:
+                item.item_status = "CANCELLED"
+                item.cancelled_at = now
+                item.cancelled_by = request.user
+                item.cancellation_source = "customer"
+                item.cancellation_reason = reason
+                item.save(update_fields=[
+                    "item_status",
+                    "cancelled_at",
+                    "cancelled_by",
+                    "cancellation_source",
+                    "cancellation_reason",
+                ])
+
+                active_items = list(
+                    order.items.filter(item_status="ACTIVE")
+                )
+                old_subtotal = Decimal(str(order.subtotal or "0"))
+                old_discount = Decimal(str(order.discount_amount or "0"))
+
+                new_subtotal = sum(
+                    (Decimal(str(active_item.line_total)) for active_item in active_items),
+                    Decimal("0.00"),
+                ).quantize(Decimal("0.01"))
+
+                if not active_items:
+                    order.status = "Cancelled"
+                    order.subtotal = Decimal("0.00")
+                    order.delivery_fee = Decimal("0.00")
+                    order.discount_amount = Decimal("0.00")
+                    order.total_amount = Decimal("0.00")
+                    order.save(update_fields=[
+                        "status",
+                        "subtotal",
+                        "delivery_fee",
+                        "discount_amount",
+                        "total_amount",
+                        "updated_at",
+                    ])
+                    cancel_order_gift(order)
+                    notify_order_status(order)
+                    messages.success(
+                        request,
+                        "All items in this order have been cancelled.",
+                    )
+                else:
+                    if old_subtotal > 0:
+                        new_discount = (
+                            old_discount * new_subtotal / old_subtotal
+                        ).quantize(Decimal("0.01"))
+                    else:
+                        new_discount = Decimal("0.00")
+
+                    delivery_fee = Decimal(str(order.delivery_fee or "0"))
+                    new_total = max(
+                        Decimal("0.00"),
+                        new_subtotal + delivery_fee - new_discount,
+                    ).quantize(Decimal("0.01"))
+
+                    order.subtotal = new_subtotal
+                    order.discount_amount = new_discount
+                    order.total_amount = new_total
+                    order.save(update_fields=[
+                        "subtotal",
+                        "discount_amount",
+                        "total_amount",
+                        "updated_at",
+                    ])
+
+                    messages.success(
+                        request,
+                        f"{item.product_name} has been cancelled. "
+                        "The remaining items in your order are still active.",
+                    )
+
+    return redirect("india_store:order_detail", order_number=order_number)
+
 @login_required
 @require_POST
 def india_order_cancel_view(request, order_number):
@@ -630,38 +875,80 @@ def india_order_cancel_view(request, order_number):
             user=request.user,
         )
 
-        # Only unpaid, pending COD orders can be cancelled by customers.
+        active_items = list(
+            order.items.select_for_update().filter(item_status="ACTIVE")
+        )
+        now = timezone.now()
+
+        active_return_exists = IndiaReturnRequest.objects.filter(
+            order_item__in=active_items,
+            status__in=IndiaReturnRequest.ACTIVE_STATUSES,
+        ).exists()
+
+        legacy_order = bool(active_items) and all(
+            item.post_delivery_resolution_snapshot == "legacy"
+            for item in active_items
+        )
+
+        new_policy_allows = bool(active_items) and all(
+            item.cancellation_enabled_snapshot
+            and int(item.cancellation_window_hours_snapshot or 0) > 0
+            and now <= order.created_at + timedelta(
+                hours=int(item.cancellation_window_hours_snapshot or 0)
+            )
+            for item in active_items
+        )
+
         if (
             order.status != "Pending"
             or order.payment_method != "COD"
             or order.payment_status != "Pending"
             or bool((order.supplier_order_id or "").strip())
+            or active_return_exists
+            or not (legacy_order or new_policy_allows)
         ):
             messages.error(
                 request,
-                "This order can no longer be cancelled from your account.",
+                "This order can no longer be cancelled from your account. "
+                "Please cancel eligible items individually or contact BYXOM support.",
             )
         else:
             release_order_stock(order)
+            now = timezone.now()
+
+            for item in active_items:
+                item.item_status = "CANCELLED"
+                item.cancelled_at = now
+                item.cancelled_by = request.user
+                item.cancellation_source = "customer"
+
+            if active_items:
+                IndiaOrderItem.objects.bulk_update(
+                    active_items,
+                    [
+                        "item_status",
+                        "cancelled_at",
+                        "cancelled_by",
+                        "cancellation_source",
+                    ],
+                )
+
             order.status = "Cancelled"
             order.save(update_fields=["status", "updated_at"])
+            cancel_order_gift(order)
             notify_order_status(order)
             messages.success(
                 request,
                 f"Order {order.order_number} has been cancelled.",
             )
 
-    return redirect(
-        "india_store:order_detail",
-        order_number=order_number,
-    )
+    return redirect("india_store:order_detail", order_number=order_number)
 
 
 
 @login_required
 @require_POST
 def india_return_request_view(request, order_number, item_id):
-    """Submit a return request for an eligible item in the customer's order."""
     try:
         quantity = int((request.POST.get("quantity") or "1").strip())
     except (TypeError, ValueError):
@@ -690,6 +977,10 @@ def india_return_request_view(request, order_number, item_id):
                 pk=item_id,
                 order=order,
             )
+
+            if item.item_status != "ACTIVE":
+                messages.error(request, "A cancelled item cannot have a new return request.")
+                return redirect("india_store:order_detail", order_number=order_number)
 
             policy = IndiaShoppingSettings.get_settings()
             window_days = max(1, min(int(policy.return_window_days or 7), 30))
@@ -783,6 +1074,28 @@ def india_order_detail_view(request, order_number):
         and now <= deadline
     )
 
+    active_items = [item for item in order.items.all() if item.item_status == "ACTIVE"]
+    legacy_order = bool(active_items) and all(
+        item.post_delivery_resolution_snapshot == "legacy"
+        for item in active_items
+    )
+    policy_allows_whole_cancel = bool(active_items) and all(
+        item.cancellation_enabled_snapshot
+        and int(item.cancellation_window_hours_snapshot or 0) > 0
+        and now <= order.created_at + timedelta(
+            hours=int(item.cancellation_window_hours_snapshot or 0)
+        )
+        for item in active_items
+    )
+
+    can_cancel_whole_order = (
+        order.status == "Pending"
+        and order.payment_method == "COD"
+        and order.payment_status == "Pending"
+        and not bool((order.supplier_order_id or "").strip())
+        and (legacy_order or policy_allows_whole_cancel)
+    )
+
     item_rows = []
     for item in order.items.all():
         item_requests = list(
@@ -795,10 +1108,15 @@ def india_order_detail_view(request, order_number):
             r.quantity for r in item_requests if r.status != "REJECTED"
         )
         remaining = max(0, item.quantity - used_quantity)
-        can_return = in_return_window and not has_active and remaining > 0
+        is_active_item = item.item_status == "ACTIVE"
+        can_return = (
+            is_active_item and in_return_window and not has_active and remaining > 0
+        )
 
         return_message = ""
-        if order.status == "Delivered":
+        if not is_active_item:
+            return_message = "This item was cancelled and is not eligible for a return request."
+        elif order.status == "Delivered":
             if not order.delivered_at:
                 return_message = "Delivery date is not recorded; contact BYXOM support."
             elif now > deadline:
@@ -808,12 +1126,20 @@ def india_order_detail_view(request, order_number):
             elif remaining <= 0:
                 return_message = "No return quantity remains available."
 
+        cancel_message = ""
+        can_cancel = False
+        if is_active_item:
+            cancel_message = _india_item_cancel_block_reason(order, item, now)
+            can_cancel = not cancel_message
+
         item_rows.append({
             "item": item,
             "requests": item_requests,
             "can_return": can_return,
             "remaining_quantity": remaining,
             "return_message": return_message,
+            "can_cancel": can_cancel,
+            "cancel_message": cancel_message,
         })
 
     return render(
@@ -824,7 +1150,25 @@ def india_order_detail_view(request, order_number):
             "reward": getattr(order, "reward_record", None),
             "item_rows": item_rows,
             "return_window_days": window_days,
+            "can_cancel_whole_order": can_cancel_whole_order,
         },
+    )
+
+
+
+
+@login_required
+def india_order_invoice_view(request, order_number):
+    """Display a printable invoice for the logged-in customer's own order."""
+    order = get_object_or_404(
+        IndiaOrder.objects.select_related("address").prefetch_related("items"),
+        order_number=order_number,
+        user=request.user,
+    )
+    return render(
+        request,
+        "india_store/invoice.html",
+        {"order": order, "invoice_items": order.items.all()},
     )
 
 
@@ -1545,6 +1889,7 @@ def india_review_add_view(request, product_id):
             order__user=request.user,
             product=product,
             order__status="Delivered",
+            item_status="ACTIVE",
         )
         .select_related("order")
         .order_by("-order__created_at")
@@ -1614,16 +1959,32 @@ def india_review_add_view(request, product_id):
 
 @login_required
 def india_notifications_view(request):
-    notification_queryset = (
+    order_notifications = list(
         IndiaOrderNotification.objects
         .filter(user=request.user)
         .select_related("order")
-        .order_by("-created_at")
     )
-    unread_count = notification_queryset.filter(is_read=False).count()
-    page_obj = Paginator(notification_queryset, 20).get_page(
+
+    campaign_notifications = list(
+        BYXOMCustomerNotification.objects
+        .filter(user=request.user)
+        .select_related("campaign")
+    )
+
+    combined_notifications = order_notifications + campaign_notifications
+    combined_notifications.sort(
+        key=lambda item: item.created_at,
+        reverse=True,
+    )
+
+    unread_count = sum(
+        1 for item in combined_notifications if not item.is_read
+    )
+
+    page_obj = Paginator(combined_notifications, 20).get_page(
         request.GET.get("page")
     )
+
     return render(
         request,
         "india_store/notifications.html",
@@ -1640,6 +2001,20 @@ def india_notifications_view(request):
 def india_notification_read_view(request, notification_id):
     notification = get_object_or_404(
         IndiaOrderNotification,
+        pk=notification_id,
+        user=request.user,
+    )
+    if not notification.is_read:
+        notification.is_read = True
+        notification.save(update_fields=["is_read"])
+    return redirect("india_store:notifications")
+
+
+@login_required
+@require_POST
+def india_campaign_notification_read_view(request, notification_id):
+    notification = get_object_or_404(
+        BYXOMCustomerNotification,
         pk=notification_id,
         user=request.user,
     )

@@ -110,6 +110,13 @@ a { color: #79420a; font-weight: 700; }
     .order-card .total { font-size: 19px; }
 }
 
+
+.order-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.order-card .order-actions>a.invoice-link{
+ background:linear-gradient(110deg,#174b83,#258bff)!important;
+ border:1px solid #62baff!important;color:#fff!important;
+}
+
 </style>
 
 <style id="BYXOM-ALL-PAGES-PREMIUM-V1">
@@ -292,14 +299,99 @@ hr { border: 0; border-top: 1px solid #eee0d2; }
 }
 </style>
 
+
+<style id="BYXOM-MY-ORDERS-BLUE">
+:root{
+ --obg:#080f20;--opanel:#142440;--opanel2:#192d4d;
+ --oblue:#258bff;--ocyan:#55d9ff;--opurple:#7775ff;
+ --otext:#f4f8ff;--omuted:#aebfda;--oline:#31517b;
+}
+html{background:var(--obg)!important}
+body{
+ background:radial-gradient(ellipse at 12% 0%,#193d70 0,transparent 38rem),
+ radial-gradient(ellipse at 95% 95%,#24205b 0,transparent 38rem),
+ var(--obg)!important;color:var(--otext)!important;
+ font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+}
+header{
+ background:linear-gradient(110deg,#101d35,#172b4c)!important;
+ color:#fff!important;border-bottom:1px solid #315b8d!important;
+ box-shadow:0 10px 35px #0005!important;
+ padding:18px 5%!important;
+}
+header strong{font-size:16px;letter-spacing:.3px}
+header a{color:#9bd8ff!important;text-decoration:none}
+header a[aria-label]{
+ background:linear-gradient(110deg,#176bd1,#5268ed)!important;
+ color:white!important;border:1px solid #68aaff!important;
+}
+main{max-width:1120px!important;margin:34px auto!important}
+h1,h2,h3{color:#f3f8ff!important}
+main>p{color:#aebfda!important}
+.order-card,.empty{
+ background:linear-gradient(145deg,#172b49,#111d34)!important;
+ border:1px solid #31517b!important;border-radius:19px!important;
+ color:#f4f8ff!important;
+ box-shadow:0 12px 35px #0003!important;
+ transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+.order-card:hover{
+ transform:translateY(-3px);
+ border-color:#389cff!important;
+ box-shadow:0 15px 38px #126bce22!important;
+}
+.order-number{color:#eaf5ff!important;font-size:15px!important}
+.order-card .meta{color:#aebfda!important}
+.order-card>.status{
+ background:#173d65!important;color:#8bd7ff!important;
+ border:1px solid #3679b5!important;
+}
+.order-insights{gap:12px!important}
+.order-insight{
+ background:linear-gradient(135deg,#1b3456,#172642)!important;
+ border:1px solid #31517b!important;border-radius:14px!important;
+}
+.insight-label{color:#7ccaff!important}
+.insight-value{color:#f2f7ff!important}
+.insight-note{color:#a9bddb!important}
+.coins-value{color:#67e5c0!important}
+.order-gift-note{
+ background:linear-gradient(135deg,#19365c,#22264f)!important;
+ border:1px solid #5678bd!important;color:#dceaff!important;
+ border-radius:14px!important;
+}
+.order-gift-note small{color:#aec5e7!important}
+.order-card .total{
+ color:#7ed3ff!important;font-size:23px!important;
+}
+.order-card>a{
+ background:linear-gradient(110deg,#126de4,#5268ed)!important;
+ color:white!important;border:1px solid #559cff!important;
+ border-radius:11px!important;padding:12px 17px!important;
+ text-decoration:none!important;
+ box-shadow:0 6px 20px #176bdf30;
+ transition:filter .2s ease,transform .2s ease;
+}
+.order-card>a:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.empty{padding:35px!important}
+.empty p{color:#b4c7e4!important}
+.empty a{color:#75caff!important}
+a:focus-visible{outline:3px solid #55d9ff!important;outline-offset:3px}
+@media(max-width:650px){
+ main{width:calc(100% - 22px)!important;margin:22px auto!important}
+ header{padding:15px!important}
+ .order-insights{grid-template-columns:1fr!important}
+ .order-card{padding:16px!important}
+ .order-card .total{font-size:20px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .order-card,.order-card>a{transition:none!important}
+}
+</style>
+
 </head>
 <body>
-<header>
-<strong>BYXOM &#10022; My All India Orders</strong>
-<a href="{% url 'india_store:home' %}">Continue shopping</a>
-<a href="{% url 'profile' %}" aria-label="Open BYXOM My Account" style="display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:8px;padding:9px 13px;border:1px solid #d8b45b;border-radius:999px;background:#fff6dc;color:#3b204e;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap;">&#128100; My Account</a>
-{% india_notifications_link %}
-</header>
+
 <main>
 <h1>My All India Orders</h1>
 <p>Check your order status, payment status and order details here.</p>
@@ -376,7 +468,10 @@ hr { border: 0; border-top: 1px solid #eee0d2; }
         {% endif %}
 
         <div class="total">Total: &#8377;{{ order.total_amount|floatformat:2 }}</div>
-        <a href="{% url 'india_store:order_detail' order.order_number %}">View order details</a>
+        <div class="order-actions">
+            <a href="{% url 'india_store:order_detail' order.order_number %}">View order details</a>
+            <a class="invoice-link" href="{% url 'india_store:order_invoice' order.order_number %}">View Invoice</a>
+        </div>
     </article>
     {% endfor %}
 {% else %}

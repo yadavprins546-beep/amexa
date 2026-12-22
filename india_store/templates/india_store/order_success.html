@@ -2,137 +2,173 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3faf6">
-  <title>Order Request Received | BYXOM</title>
-  <style>
-    *{box-sizing:border-box}
-    :root{
-      --green:#14794b;--green-dark:#0b5735;--mint:#e6f6ed;
-      --ink:#17251d;--muted:#69776f;--line:#dcebe1;--orange:#d97732;
-    }
-    body{
-      margin:0;min-height:100vh;padding:24px;
-      display:grid;place-items:center;
-      background:radial-gradient(circle at 10% 5%,#e5f6eb 0,transparent 35%),
-                 linear-gradient(145deg,#f8fcf9,#eef7f1);
-      color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;
-    }
-    .card{
-      width:min(100%,540px);overflow:hidden;background:#fff;
-      border:1px solid var(--line);border-radius:26px;
-      box-shadow:0 22px 65px rgba(18,76,45,.10);
-    }
-    .topline{height:6px;background:linear-gradient(90deg,#14794b,#50b77b,#f0a15d)}
-    .content{padding:clamp(24px,6vw,42px);text-align:center}
-    .brand{font-size:14px;font-weight:950;letter-spacing:2px;color:var(--green-dark)}
-    .check{
-      display:grid;place-items:center;width:82px;height:82px;margin:27px auto 20px;
-      border-radius:50%;background:var(--mint);border:1px solid #c9ead6;
-      color:var(--green);font-size:42px;font-weight:700;
-    }
-    h1{font-size:clamp(26px,5vw,35px);letter-spacing:-1px;line-height:1.15;margin:0}
-    .subtitle{max-width:390px;margin:13px auto 23px;color:var(--muted);font-size:15px;line-height:1.7}
-    .orderbox{
-      padding:16px;text-align:left;background:#f8fbf9;
-      border:1px solid var(--line);border-radius:15px;
-    }
-    .orderline{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-    .orderline+.orderline{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
-    .label{color:var(--muted);font-size:12px}
-    .value{text-align:right;font-size:13px;font-weight:800;overflow-wrap:anywhere}
-    .status{
-      display:inline-flex;align-items:center;gap:6px;padding:7px 10px;
-      border-radius:999px;background:#fff4e8;color:#9a511c;
-      font-size:12px;font-weight:800;
-    }
-    .callout{
-      margin:17px 0;padding:14px;text-align:left;border-left:3px solid var(--orange);
-      background:#fff8f0;border-radius:0 12px 12px 0;
-      color:#714b31;font-size:13px;line-height:1.65;
-    }
-    .countrow{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:23px;color:var(--muted);font-size:12px}
-    #countdown{display:inline-grid;place-items:center;min-width:25px;height:25px;padding:0 5px;border-radius:8px;background:var(--mint);color:var(--green-dark);font-weight:900}
-    .track{height:5px;overflow:hidden;background:#eaf2ed;border-radius:99px;margin-top:11px}
-    .bar{height:100%;width:100%;background:linear-gradient(90deg,#14794b,#74c995);transform-origin:left;animation:shrink 5s linear forwards}
-    .detail-link{
-      display:flex;justify-content:center;align-items:center;min-height:49px;
-      width:100%;margin-top:19px;padding:12px 16px;border-radius:12px;
-      background:var(--green);color:#fff;text-decoration:none;font-weight:850;font-size:14px;
-    }
-    .detail-link:hover{background:var(--green-dark)}
-    .foot{margin:16px 0 0;color:#8a968f;font-size:11px;line-height:1.6}
-    @keyframes shrink{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-    @media(max-width:420px){body{padding:12px}.content{padding:23px 18px}.orderline{gap:8px}.value{max-width:62%}}
-    @media(prefers-reduced-motion:reduce){.bar{animation:none;transform:scaleX(0)}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100c24">
+<title>Order Received | BYXOM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:20px;display:grid;place-items:center;background:radial-gradient(ellipse at 10% 5%,#38205c,transparent 40%),radial-gradient(ellipse at 90% 90%,#461b50,transparent 40%),#090817;color:#fff;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.card{width:min(100%,760px);overflow:hidden;background:linear-gradient(145deg,#21183e,#111027);border:1px solid #7453a655;border-radius:26px;box-shadow:0 25px 80px #0009}
+.progress{display:flex;align-items:center;justify-content:center;padding:20px 12px;background:#17132e;border-bottom:1px solid #ffffff18}
+.step{flex:1;text-align:center;color:#c5b5e8;font-size:12px;font-weight:800}
+.dot{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 7px;border-radius:50%;background:linear-gradient(135deg,#7650f5,#e34bc8);box-shadow:0 0 18px #b65cff66}
+.connector{height:2px;flex:1;background:linear-gradient(90deg,#55d8ed,#ad59ff);margin:0 8px}
+.content{padding:clamp(24px,6vw,48px);text-align:center}
+.brand{font-weight:950;letter-spacing:4px;font-size:21px;background:linear-gradient(90deg,#fff,#ff78dc);background-clip:text;color:transparent}
+.mark{display:inline-grid;place-items:center;width:40px;height:40px;margin-right:9px;border-radius:12px;background:linear-gradient(135deg,#8755ff,#ff4fc8);color:#fff}
+.check{display:grid;place-items:center;width:94px;height:94px;margin:28px auto 22px;border-radius:50%;background:#292047;border:1px solid #c27aff;color:#72f0d2;font-size:49px;box-shadow:0 0 35px #a34cff44}
+h1{font-size:clamp(27px,5vw,39px);margin:0;background:linear-gradient(90deg,#fff,#e6a0ff,#ff72c9);background-clip:text;color:transparent}
+.subtitle{max-width:480px;margin:14px auto 26px;color:#bdb5d4;line-height:1.8;font-size:15px}
+.box{padding:19px;text-align:left;background:linear-gradient(135deg,#292044,#19152f);border:1px solid #ffffff20;border-radius:17px;margin-top:16px}
+.heading{font-size:12px;letter-spacing:1.5px;font-weight:900;color:#dda3ff;margin-bottom:13px}
+.line{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.line+.line{border-top:1px solid #ffffff18;margin-top:13px;padding-top:13px}
+.label{font-size:13px;color:#bdb5d4}
+.value{text-align:right;font-size:14px;font-weight:850;overflow-wrap:anywhere}
+.status{padding:8px 12px;border-radius:30px;background:#382b22;color:#ffc27c;font-size:12px;font-weight:850}
+.gift{border-color:#a85aff55;background:linear-gradient(135deg,#302047,#201632)}
+.callout{margin:19px 0;padding:17px;text-align:left;border:1px solid #9d65ff44;border-left:3px solid #ff4fc8;background:#211a3b;border-radius:13px;color:#ddd3ef;font-size:13px;line-height:1.75}
+.countrow{margin-top:22px;color:#bdb5d4;font-size:12px}
+#countdown{display:inline-grid;place-items:center;min-width:28px;height:28px;background:#38234e;border-radius:8px;color:white;font-weight:900}
+.track{height:5px;margin-top:11px;background:#302749;border-radius:9px;overflow:hidden}
+.bar{height:100%;background:linear-gradient(90deg,#9865ff,#ff4fc8);animation:shrink 10s linear forwards;transform-origin:left}
+.link{display:flex;justify-content:center;align-items:center;min-height:52px;margin-top:20px;padding:13px;background:linear-gradient(100deg,#7650f5,#d943c5);border-radius:13px;color:white;text-decoration:none;font-weight:900}
+.sound{margin-top:13px;padding:11px 16px;border:1px solid #9d76d8;border-radius:11px;background:#211a3b;color:#eadcff;font-weight:750;cursor:pointer}
+.foot{margin-top:16px;color:#9992b3;font-size:11px;line-height:1.7}
+@keyframes shrink{to{transform:scaleX(0)}}
+@media(max-width:480px){body{padding:10px}.content{padding:25px 16px}.step{font-size:10px}.dot{width:30px;height:30px}.line{gap:8px}.value{max-width:62%;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.bar{animation:none;transform:scaleX(0)}}
+</style>
+
+<style id="BYXOM-BLUE-EDITION">
+body{background:radial-gradient(ellipse at 15% 5%,#193c75,transparent 42%),radial-gradient(ellipse at 90% 90%,#25205c,transparent 42%),#080f20!important;color:#f7faff!important}
+.card{background:linear-gradient(145deg,#142440,#10182d)!important;border-color:#294b7a!important;box-shadow:0 25px 85px #0008,0 0 40px #237bff22!important}
+.progress{background:linear-gradient(110deg,#101d35,#172a4b)!important;border-color:#294b7a!important}
+.step{color:#b7c9e8!important}
+.dot{background:linear-gradient(135deg,#1679ed,#7655ef)!important;box-shadow:0 0 18px #258bff66!important}
+.connector{background:linear-gradient(90deg,#31c8f4,#6578ff)!important}
+.brand{background:linear-gradient(90deg,#fff,#73caff);background-clip:text;color:transparent}
+.mark{background:linear-gradient(135deg,#1679ed,#7655ef)!important}
+.check{background:linear-gradient(145deg,#18365e,#202b58)!important;border-color:#4c9dff!important;color:#72e9ff!important;box-shadow:0 0 35px #258bff44!important}
+h1{background:linear-gradient(90deg,#fff,#91caff,#8c9bff)!important;background-clip:text!important;color:transparent!important}
+.subtitle,.label,.foot{color:#b6c8e3!important}
+.box{background:linear-gradient(135deg,#1a3153,#131f38)!important;border-color:#315783!important}
+.heading{color:#78caff!important}
+.gift{background:linear-gradient(135deg,#192f59,#1b2045)!important;border-color:#537bce!important}
+.callout{background:#162a49!important;border-color:#3766a2!important;border-left-color:#36bafa!important;color:#d4e5fa!important}
+.status{background:#26354d!important;color:#a9d9ff!important}
+.track{background:#263653!important}
+.bar{background:linear-gradient(90deg,#168bff,#55d9ff,#8a78ff)!important}
+.link{background:linear-gradient(100deg,#126de4,#5268ed)!important;box-shadow:0 9px 28px #267dff33!important}
+.sound{background:#172c4b!important;border-color:#4c83c4!important;color:#d9edff!important}
+.byxom-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at center,#1b4076,#080f20 70%);transition:opacity .5s,visibility .5s}
+.byxom-intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.byxom-intro-card{width:min(100%,390px);padding:35px 25px;text-align:center;border:1px solid #438be8;border-radius:25px;background:linear-gradient(145deg,#142c50,#10172d);box-shadow:0 0 65px #187bff33}
+.byxom-intro-logo{font-size:26px;font-weight:950;letter-spacing:5px;color:#fff}
+.byxom-intro-ring{width:83px;height:83px;margin:25px auto;border-radius:50%;display:grid;place-items:center;border:4px solid #263d63;border-top-color:#48caff;border-right-color:#786cff;animation:byxomspin 1s linear infinite;box-shadow:0 0 25px #248bff55}
+.byxom-intro-ring span{font-size:29px;color:#8bdcff;animation:byxomspin 1s linear infinite reverse}
+.byxom-intro-title{font-size:19px;font-weight:850;color:#fff}
+.byxom-intro-sub{margin-top:9px;color:#a9c5e8;font-size:13px}
+.byxom-intro-track{height:5px;margin-top:22px;background:#263d63;border-radius:20px;overflow:hidden}
+.byxom-intro-fill{height:100%;width:0;background:linear-gradient(90deg,#168bff,#55d9ff,#8b79ff);animation:byxomfill 3.5s linear forwards}
+@keyframes byxomspin{to{transform:rotate(360deg)}}
+@keyframes byxomfill{to{width:100%}}
+@media(prefers-reduced-motion:reduce){.byxom-intro-ring{animation:none}.byxom-intro-fill{animation:none;width:100%}}
+</style>
+
 </head>
 <body>
-  <main class="card" id="order-success"
-        data-redirect-url="{% url 'india_store:order_detail' order_number=order.order_number %}">
-    <div class="topline"></div>
-    <div class="content">
-      <div class="brand">BYXOM <span aria-hidden="true">✦</span></div>
-      <div class="check" aria-hidden="true">✓</div>
-      <h1>Order request received!</h1>
-      <p class="subtitle">
-        Thank you for choosing BYXOM. Your request has been saved successfully.
-      </p>
 
-      <section class="orderbox" aria-label="Order request details">
-        <div class="orderline">
-          <span class="label">Request number</span>
-          <span class="value">{{ order.order_number|escape }}</span>
-        </div>
-        <div class="orderline">
-          <span class="label">Current order amount</span>
-          <span class="value">₹{{ order.total_amount|floatformat:2 }}</span>
-        </div>
-        <div class="orderline">
-          <span class="label">Request status</span>
-          <span class="status">● Pending confirmation</span>
-        </div>
-      </section>
+<div class="byxom-intro" id="byxom-intro" role="status" aria-live="polite">
+ <div class="byxom-intro-card">
+  <div class="byxom-intro-logo">BYXOM</div>
+  <div class="byxom-intro-ring"><span>&#10003;</span></div>
+  <div class="byxom-intro-title" id="byxom-intro-title">Preparing your order...</div>
+  <div class="byxom-intro-sub" id="byxom-intro-sub">Please wait a moment</div>
+  <div class="byxom-intro-track"><div class="byxom-intro-fill"></div></div>
+ </div>
+</div>
 
-      <div class="callout">
-        <strong>What happens next?</strong><br>
-        The BYXOM team will call you to confirm product availability,
-        the final price and delivery details. This page confirms your request;
-        it does not mean supplier availability or final price is confirmed.
-      </div>
+<main class="card" id="order-success" data-redirect-url="{% url 'india_store:order_detail' order_number=order.order_number %}">
+<div class="progress" aria-label="Order progress">
+<div class="step"><span class="dot">&#10003;</span>Cart</div>
+<span class="connector"></span>
+<div class="step"><span class="dot">&#10003;</span>Checkout</div>
+<span class="connector"></span>
+<div class="step"><span class="dot">&#10003;</span>Request Received</div>
+</div>
+<div class="content">
+<div class="brand"><span class="mark">B</span>BYXOM</div>
+<div class="check" aria-hidden="true">&#10003;</div>
+<h1>Order request received!</h1>
+<p class="subtitle">Thank you for choosing BYXOM. Your order request has been saved successfully. We are excited to serve you!</p>
+<section class="box">
+<div class="heading">ORDER SUMMARY</div>
+<div class="line"><span class="label">Request number</span><span class="value">{{ order.order_number|escape }}</span></div>
+<div class="line"><span class="label">Current order amount</span><span class="value">&#8377;{{ order.total_amount|floatformat:2 }}</span></div>
+<div class="line"><span class="label">Request status</span><span class="status">&#9679; Pending confirmation</span></div>
+</section>
+{% if reward %}
+<section class="box gift">
+<div class="heading">YOUR BYXOM SPECIAL GIFT</div>
+<div class="line"><span class="label">Gift</span><span class="value">{{ reward.gift_name|default:"BYXOM Special Gift"|escape }}</span></div>
+<div class="line"><span class="label">Gift status</span><span class="value">{{ reward.get_gift_status_display }}</span></div>
+{% if reward.gift_description %}<p class="label" style="line-height:1.7">{{ reward.gift_description|escape }}</p>{% endif %}
+</section>
+{% endif %}
+<div class="callout"><strong style="color:#f2a4ff">What happens next?</strong><br>The BYXOM team will contact you to confirm product availability, final price and delivery details. This page confirms your request; supplier availability and final price are not yet confirmed.</div>
+<div class="countrow">Opening order details in <span id="countdown">10</span> seconds</div>
+<div class="track"><div class="bar"></div></div>
+<a class="link" href="{% url 'india_store:order_detail' order_number=order.order_number %}">View Order Details &#8594;</a>
+<button class="sound" id="sound-button" type="button">&#9835; Play success sound</button>
+<p class="foot">Your order request is safely recorded. You can view its details anytime using the button above.</p>
+</div>
+</main>
+<script>
+(function(){
+const root=document.getElementById("order-success");
+const countdown=document.getElementById("countdown");
+const target=root&&root.dataset.redirectUrl;
+if(!target)return;
+let remaining=10;
+const tick=setInterval(function(){remaining=Math.max(0,remaining-1);countdown.textContent=String(remaining);if(remaining<=0)clearInterval(tick)},1000);
+setTimeout(function(){window.location.assign(target)},10000);
+document.getElementById("sound-button").addEventListener("click",function(){
+try{
+const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+const ctx=new AC();
+[523.25,659.25,783.99].forEach(function(freq,i){
+const osc=ctx.createOscillator(),gain=ctx.createGain(),start=ctx.currentTime+i*.16;
+osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.12,start+.025);gain.gain.exponentialRampToValueAtTime(.0001,start+.28);
+osc.connect(gain);gain.connect(ctx.destination);osc.start(start);osc.stop(start+.3);
+});
+setTimeout(function(){ctx.close()},1000);
+}catch(e){}
+});
+})();
+</script>
 
-      <div class="countrow" aria-live="polite">
-        Opening order details in <span id="countdown">5</span> seconds
-      </div>
-      <div class="track" aria-hidden="true"><div class="bar"></div></div>
+<script id="BYXOM-BLUE-ANIMATION">
+(function(){
+ const overlay=document.getElementById("byxom-intro");
+ const title=document.getElementById("byxom-intro-title");
+ const sub=document.getElementById("byxom-intro-sub");
+ if(!overlay)return;
+ const stages=[
+  ["Preparing your order...","Getting everything ready"],
+  ["Verifying order details...","Your request is being prepared"],
+  ["Request received!","Welcome to BYXOM"]
+ ];
+ stages.forEach(function(stage,i){
+  setTimeout(function(){
+   if(title)title.textContent=stage[0];
+   if(sub)sub.textContent=stage[1];
+  },i*1150);
+ });
+ setTimeout(function(){overlay.classList.add("hide")},3500);
+})();
+</script>
 
-      <a class="detail-link" id="detail-link"
-         href="{% url 'india_store:order_detail' order_number=order.order_number %}">
-        View order details →
-      </a>
-      <p class="foot">You can open your order details now using the button above.</p>
-    </div>
-  </main>
-
-  <script>
-    (function () {
-      const root = document.getElementById("order-success");
-      const countdown = document.getElementById("countdown");
-      const target = root && root.dataset.redirectUrl;
-      if (!target) return;
-
-      let remaining = 5;
-      const tick = window.setInterval(function () {
-        remaining = Math.max(0, remaining - 1);
-        if (countdown) countdown.textContent = String(remaining);
-        if (remaining <= 0) window.clearInterval(tick);
-      }, 1000);
-
-      window.setTimeout(function () {
-        window.location.assign(target);
-      }, 5000);
-    })();
-  </script>
 </body>
 </html>

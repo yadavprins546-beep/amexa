@@ -37,7 +37,74 @@ h2{font-size:25px;margin:0}
 .empty strong{display:block;font-size:24px;color:var(--ink);margin-bottom:7px}
 @media(max-width:900px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:180px}}
 @media(max-width:600px){.wrap{padding:18px 4% 36px}.top{padding:14px 4%}.hero{min-height:220px;border-radius:18px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.photo{height:155px}.info{padding:11px}h2{font-size:21px}}
-</style>
+
+.banner-rail{
+display:flex;
+gap:16px;
+overflow-x:auto;
+scroll-snap-type:x mandatory;
+scrollbar-width:thin;
+padding:2px 2px 14px;
+margin-bottom:28px;
+}
+.category-banner{
+position:relative;
+display:block;
+flex:0 0 100%;
+min-width:0;
+aspect-ratio:16/7;
+max-height:360px;
+overflow:hidden;
+border-radius:22px;
+background:#164f3b;
+color:#fff;
+scroll-snap-align:start;
+}
+.category-banner img{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+}
+.banner-shade{
+position:absolute;
+inset:0;
+background:linear-gradient(90deg,rgba(8,35,25,.82),rgba(8,35,25,.08));
+}
+.banner-copy{
+position:absolute;
+z-index:1;
+left:clamp(18px,5vw,55px);
+bottom:clamp(18px,5vw,45px);
+max-width:65%;
+}
+.banner-copy h2{
+font-size:clamp(22px,4vw,38px);
+margin:0 0 8px;
+color:#fff;
+}
+.banner-copy p{
+font-size:clamp(12px,1.5vw,16px);
+line-height:1.5;
+margin:0 0 12px;
+color:#f0f8f2;
+}
+.banner-copy span{
+display:inline-block;
+font-size:12px;
+font-weight:800;
+background:#fff;
+color:#176b4d;
+padding:9px 15px;
+border-radius:20px;
+}
+@media(max-width:600px){
+.banner-rail{gap:10px;margin-bottom:20px}
+.category-banner{aspect-ratio:1.55/1;max-height:250px;border-radius:16px}
+.banner-copy{max-width:78%;left:18px;bottom:18px}
+}
+\n</style>
 </head>
 <body>
 <header class="top">
@@ -45,6 +112,27 @@ h2{font-size:25px;margin:0}
 <a class="back" href="{% url 'india_store:home' %}">? All categories</a>
 </header>
 <main class="wrap">
+{% if category_banners %}
+<div class="banner-rail">
+{% for banner in category_banners %}
+{% if banner.linked_category %}
+<a class="category-banner" href="{% url 'india_store:category_detail' slug=banner.linked_category.slug %}">
+{% elif banner.link_url %}
+<a class="category-banner" href="{{ banner.link_url }}" target="_blank" rel="noopener noreferrer">
+{% else %}
+<div class="category-banner">
+{% endif %}
+<img src="{{ banner.image.url }}" alt="{{ banner.title|default:category.name }}">
+<div class="banner-shade"></div>
+<div class="banner-copy">
+{% if banner.title %}<h2>{{ banner.title }}</h2>{% endif %}
+{% if banner.subtitle %}<p>{{ banner.subtitle }}</p>{% endif %}
+{% if banner.linked_category or banner.link_url %}<span>Explore Now ?</span>{% endif %}
+</div>
+{% if banner.linked_category or banner.link_url %}</a>{% else %}</div>{% endif %}
+{% endfor %}
+</div>
+{% else %}
 <section class="hero">
 {% if category.banner_image %}
 <img src="{{ category.banner_image.url }}" alt="{{ category.name }} banner">
@@ -58,6 +146,7 @@ h2{font-size:25px;margin:0}
 <p>{{ category.banner_subtitle|default:"Explore products selected for you." }}</p>
 </div>
 </section>
+{% endif %}
 
 {% if category.coming_soon %}
 <div class="empty"><strong>Coming Soon ?</strong>We're preparing this collection. Check back soon for new arrivals.</div>

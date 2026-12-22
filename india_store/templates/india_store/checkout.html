@@ -1,4 +1,4 @@
-{% load india_notifications %}
+﻿{% load india_notifications %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -473,50 +473,198 @@ img { max-width: 100%; }
 }
 </style>
 
+<style id="BYXOM-ORDER-PROGRESS-V1">
+.byxom-progress{display:flex;align-items:center;justify-content:center;gap:0;margin:0 auto 25px;padding:19px 12px;max-width:850px;background:linear-gradient(135deg,#10172e,#171b3c 55%,#25204b);border:1px solid rgba(145,130,255,.25);border-radius:18px;box-shadow:0 12px 35px rgba(10,15,40,.22)}
+.byxom-step{display:flex;align-items:center;gap:9px;flex:1;min-width:0;color:#9ba6c6;font-size:12px;font-weight:750}
+.byxom-step:last-child{flex:0 1 auto}
+.byxom-step .dot{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:50%;border:1px solid #59617e;background:#252c49;color:#b8c2e4;font-size:13px}
+.byxom-step.active,.byxom-step.done{color:#fff}
+.byxom-step.active .dot{background:linear-gradient(135deg,#267cff,#9655ff);border-color:#8a7cff;box-shadow:0 0 18px #6554d977;color:#fff}
+.byxom-step.done .dot{background:#167c9b;border-color:#46d7ed;color:#fff}
+.byxom-connector{height:2px;flex:1;min-width:12px;margin:0 9px;background:#424967}
+.byxom-connector.done{background:linear-gradient(90deg,#267cff,#a05bff)}
+@media(max-width:520px){.byxom-progress{padding:14px 8px}.byxom-step{flex-direction:column;gap:5px;text-align:center;font-size:10px}.byxom-step .dot{width:29px;height:29px;flex-basis:29px}.byxom-connector{margin:0 4px;min-width:8px;transform:translateY(-9px)}}
+</style>
+
+<style id="BYXOM-CHECKOUT-NEON-V3">
+:root{--cx-pink:#f02bd2;--cx-purple:#8c45ff;--cx-text:#f7f3ff;--cx-muted:#aaa5c2;--cx-border:rgba(177,105,255,.28)}
+html,body{background:radial-gradient(ellipse at 80% 0%,#271044,transparent 38rem),radial-gradient(ellipse at 0% 30%,#101b42,transparent 34rem),#080817!important;color:var(--cx-text)!important}
+header{background:rgba(10,9,27,.96)!important;border-bottom:1px solid var(--cx-border)}
+header a{color:#eee6ff!important}
+main{width:min(1160px,calc(100% - 36px))!important;max-width:1160px!important;margin:34px auto!important}
+main>h1{color:white!important;font-size:clamp(29px,4vw,42px)!important;font-weight:900}
+main>h1:before{content:"BYXOM / INDIA STORE / SECURE CHECKOUT";display:block;color:#ef55df;font-size:10px;letter-spacing:2px;margin-bottom:9px}
+.byxom-checkout-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.85fr);gap:22px;align-items:start}
+.byxom-checkout-form{min-width:0}
+.panel{background:linear-gradient(145deg,#191431,#0d0d1f)!important;border:1px solid var(--cx-border)!important;border-radius:20px!important;box-shadow:0 12px 38px #0004!important;color:var(--cx-text)!important;padding:clamp(18px,3vw,26px)!important;margin:0 0 18px!important}
+.panel h2,h2{color:white!important}
+.section-heading{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+.section-heading h2{margin:0;font-size:21px}
+.section-heading p{margin:3px 0 0;color:var(--cx-muted);font-size:13px}
+.section-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#8e35ba2b;border:1px solid #d34bff77;color:#ff68e5;font-weight:900}
+.address-option,.payment-option{display:flex;align-items:center;gap:13px;background:#17152e!important;border:1px solid var(--cx-border)!important;border-radius:15px!important;padding:16px!important;color:var(--cx-text)!important;margin:12px 0!important}
+.address-option:has(input:checked),.selected-payment{border-color:var(--cx-pink)!important;background:linear-gradient(110deg,#321344,#1c1738)!important}
+.address-option input,.payment-option input{accent-color:var(--cx-pink)}
+.address-content,.payment-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.address-content span,.payment-copy small{color:#c5bfd8;font-size:13px;overflow-wrap:anywhere}
+.default-tag,.available-tag,.disabled-tag{font-size:10px;font-weight:850;border-radius:30px;padding:5px 9px;width:max-content}
+.default-tag,.available-tag{background:#164b3b;color:#75f2b7}
+.add-address{display:inline-block;margin:8px 0;color:#e66ae8!important;text-decoration:none;font-weight:750}
+.payment-symbol{display:grid;place-items:center;min-width:43px;height:43px;border-radius:12px;background:#30204c;color:#ff70e5;font-weight:900}
+.payment-copy{flex:1}
+.unavailable-payment{opacity:.65;cursor:not-allowed}
+.disabled-tag{background:#39344d;color:#d2cde1}
+.confirmation-note{display:flex;gap:13px;padding:17px;border:1px solid #4a56a777;border-radius:15px;background:#171a3a;color:white}
+.confirmation-note p{font-size:13px;color:#c4c5e2;margin:4px 0}
+.info-symbol{color:#68a7ff;font-size:23px;font-weight:900}
+.byxom-summary{position:sticky;top:18px}
+.summary-items{border-top:1px solid var(--cx-border);padding-top:8px}
+.summary-product{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid #ffffff13}
+.product-placeholder{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#54218a,#20184d);color:#ff75e5;font-size:22px;font-weight:900}
+.product-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.product-info strong,.product-price{font-size:13px;color:white}
+.product-info small,.delivery-note{color:var(--cx-muted)}
+.summary-row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff13;color:#c8c2d8}
+.summary-row strong{color:white}
+.summary-total{display:flex;justify-content:space-between;gap:10px;padding:19px 0;font-weight:850;color:white}
+.summary-total strong{font-size:25px;color:#ff50dc}
+.delivery-note,.trust-note{font-size:11px}
+.place-order-button{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:16px;border:0!important;border-radius:14px!important;background:linear-gradient(105deg,#ed32bc,#a52aff 65%,#653cff)!important;color:white!important;font-size:15px;font-weight:900!important;box-shadow:0 8px 25px #c32be64a!important}
+.trust-note{text-align:center;color:#aaa3c2;margin-top:15px}
+.mobile-submit{display:none}
+.notice{background:#34243b!important;color:#ffe3f8!important;border-color:#a54eaa!important}
+@media(max-width:820px){.byxom-checkout-layout{grid-template-columns:1fr}.byxom-summary{position:static;order:2}.summary-submit{display:none}.mobile-submit{display:block;margin:18px 0}}
+@media(max-width:520px){main{width:calc(100% - 22px)!important;margin:20px auto!important}.panel{padding:16px!important}.section-heading h2{font-size:18px}.address-option,.payment-option{padding:13px!important}.summary-total strong{font-size:22px}}
+</style>
+
 </head>
 <body>
-<header><strong>BYXOM &#10022; Checkout</strong><a href="{% url 'india_store:cart' %}">Back to cart</a><a href="{% url 'profile' %}" aria-label="Open BYXOM My Account" style="display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:8px;padding:9px 13px;border:1px solid #d8b45b;border-radius:999px;background:#fff6dc;color:#3b204e;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap;">&#128100; My Account</a>
-{% india_notifications_link %}
-</header>
+
 <main>
-<h1>Delivery and Order Summary</h1>
-{% if messages %}{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}{% endif %}
-<div class="panel">
-<h2>Order Summary</h2>
-{% for line in checkout_lines %}
-<div class="line"><span>{{ line.item.display_product.name|escape }} &times; {{ line.item.quantity }}</span><strong>&#8377;{{ line.line_total|floatformat:2 }}</strong></div>
-{% endfor %}
-<div class="line"><span>Subtotal</span><strong>&#8377;{{ subtotal|floatformat:2 }}</strong></div>
-<div class="line"><span>Delivery fee (prototype)</span><strong>&#8377;{{ delivery_fee|floatformat:2 }}</strong></div>
-<div class="line"><strong>Total</strong><strong>&#8377;{{ total_amount|floatformat:2 }}</strong></div>
-<p class="small-note">Delivery is temporarily set to &#8377;0 in this local prototype. Configure actual shipping before production.</p>
+<div class="byxom-progress" style="margin-top:28px;" aria-label="Order progress">
+  <div class="byxom-step done"><span class="dot">&#10003;</span><span>Cart</span></div>
+  <span class="byxom-connector done"></span>
+  <div class="byxom-step active"><span class="dot">2</span><span>Checkout</span></div>
+  <span class="byxom-connector"></span>
+  <div class="byxom-step"><span class="dot">3</span><span>Order Request</span></div>
 </div>
-<form method="post">
+
+<h1>Secure Checkout</h1>
+{% if messages %}{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}{% endif %}
+
+<div class="byxom-checkout-layout">
+<form method="post" class="byxom-checkout-form" id="byxom-checkout-form">
 {% csrf_token %}
-<div class="panel">
-<h2>Select a saved delivery address</h2>
+
+<section class="panel" style="margin-bottom:18px;">
+  <div class="section-heading">
+    <span class="section-icon">00</span>
+    <div>
+      <h2>Choose Order Type</h2>
+      <p>BYXOM products and Reselling products use separate orders.</p>
+    </div>
+  </div>
+
+  {% if has_own_items %}
+  <label class="payment-option selected-payment">
+    <input type="radio" name="checkout_type" value="own" checked>
+    <span class="payment-copy">
+      <strong>BYXOM Own Products</strong>
+      <small>{{ own_item_count }} product line(s) · Cash on Delivery</small>
+    </span>
+    <span class="available-tag">AVAILABLE</span>
+  </label>
+  {% endif %}
+
+  {% if has_reselling_items %}
+  <label class="payment-option unavailable-payment">
+    <input type="radio" name="checkout_type" value="reselling"
+           {% if not has_own_items %}checked{% endif %}>
+    <span class="payment-copy">
+      <strong>Reselling Products</strong>
+      <small>{{ reselling_item_count }} product line(s) · Separate prepaid checkout</small>
+    </span>
+    <span class="disabled-tag">PAYMENT PAUSED</span>
+  </label>
+  <p class="delivery-note">
+    Reselling checkout is separate. Your reselling items will remain in your cart
+    while online payment setup is being completed.
+  </p>
+  {% endif %}
+</section>
+
+
+<section class="panel">
+<div class="section-heading"><span class="section-icon">01</span><div><h2>Delivery Address</h2><p>Select your delivery location.</p></div></div>
 {% if addresses %}
 {% for address in addresses %}
-<label class="address-option">
+<label class="address-option byxom-address">
 <input type="radio" name="address_id" value="{{ address.id }}" required {% if address.is_default or forloop.first %}checked{% endif %}>
-<strong>{{ address.full_name|escape }}</strong> &#183; {{ address.mobile|escape }}<br>
-{{ address.address_line|escape }}, {{ address.city|escape }}, {{ address.state|escape }} &mdash; {{ address.pincode|escape }}
-{% if address.is_default %}<br><small>Default address</small>{% endif %}
+<span class="address-content">
+<strong>{{ address.full_name|escape }}</strong>
+<span>{{ address.mobile|escape }}</span>
+<span>{{ address.address_line|escape }}, {{ address.city|escape }}, {{ address.state|escape }} — {{ address.pincode|escape }}</span>
+{% if address.is_default %}<small class="default-tag">DEFAULT ADDRESS</small>{% endif %}
+</span>
 </label>
 {% endfor %}
+<a class="add-address" href="{% url 'addresses' %}">＋ Manage saved addresses</a>
 {% else %}
-<p>No saved address found. Add a delivery address before checkout.</p>
-<a href="{% url 'addresses' %}">Manage saved addresses</a>
+<p>No saved address found.</p>
+<a class="add-address" href="{% url 'addresses' %}">＋ Add delivery address</a>
 {% endif %}
-</div>
-<div class="panel order-request-panel">
-<h2>Confirm your order request</h2>
-<p>Submitting this request does not place the supplier order or collect online payment.</p>
-<p>Our team will call you to confirm product availability, the listed price and delivery details. We will place the Meesho reseller order only after you agree.</p>
-<input type="hidden" name="payment_method" value="COD">
-{% if addresses %}<button type="submit">Place order request</button>{% endif %}
-</div>
+</section>
+
+<section class="panel">
+<div class="section-heading"><span class="section-icon">02</span><div><h2>Payment Method</h2><p>Choose your preferred payment option.</p></div></div>
+<label class="payment-option selected-payment">
+<input type="radio" name="payment_method" value="COD" checked required>
+<span class="payment-symbol">₹</span>
+<span class="payment-copy"><strong>Cash on Delivery</strong><small>Pay when your order is delivered.</small></span>
+<span class="available-tag">AVAILABLE</span>
+</label>
+<label class="payment-option unavailable-payment">
+<input type="radio" disabled>
+<span class="payment-symbol">UPI</span>
+<span class="payment-copy"><strong>UPI / Online Payment</strong><small>Available after gateway configuration.</small></span>
+<span class="disabled-tag">COMING SOON</span>
+</label>
+</section>
+
+<section class="confirmation-note">
+<span class="info-symbol">i</span>
+<div><strong>Order confirmation</strong><p>Our team will confirm product availability, listed price and delivery details.</p></div>
+</section>
+
+{% if addresses %}
+<div class="mobile-submit"><button type="submit" class="place-order-button">Place Order Request →</button></div>
+{% endif %}
 </form>
+
+<aside class="byxom-summary">
+<section class="panel summary-card">
+<div class="section-heading"><span class="section-icon">03</span><div><h2>Order Summary</h2><p>Review your order.</p></div></div>
+<div class="summary-items">
+{% for line in checkout_lines %}
+<div class="summary-product">
+<div class="product-placeholder">B</div>
+<div class="product-info"><strong>{{ line.item.display_product.name|escape }}</strong><small>Quantity: {{ line.item.quantity }}</small></div>
+<strong class="product-price">₹{{ line.line_total|floatformat:2 }}</strong>
+</div>
+{% endfor %}
+</div>
+<div class="summary-row"><span>Subtotal</span><strong>₹{{ subtotal|floatformat:2 }}</strong></div>
+<div class="summary-row"><span>Delivery fee</span><strong>₹{{ delivery_fee|floatformat:2 }}</strong></div>
+<div class="summary-total"><span>Total payable</span><strong>₹{{ total_amount|floatformat:2 }}</strong></div>
+<p class="delivery-note">Delivery fee is currently ₹0 in this local prototype.</p>
+{% if addresses %}<button type="submit" form="byxom-checkout-form" class="place-order-button summary-submit">Place Order Request →</button>{% endif %}
+<div class="trust-note">Secure checkout · BYXOM India Store</div>
+</section>
+</aside>
+</div>
+
+
 </main>
 </body>
 </html>
+

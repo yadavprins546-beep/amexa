@@ -1,6 +1,7 @@
 
 from django import forms
 from django.contrib import admin, messages
+from django.contrib.auth import get_user_model
 from decimal import Decimal
 from django.db import transaction
 from django.db.models import F, Q, Sum
@@ -10,6 +11,8 @@ from .models import (
     IndiaOrder,
     IndiaOrderItem,
     IndiaOrderNotification,
+    BYXOMNotificationCampaign,
+    BYXOMCustomerNotification,
     IndiaProductReview,
     IndiaShoppingSettings,
     IndiaWishlistItem,
@@ -19,6 +22,7 @@ from .models import (
     IndiaCart,
     IndiaCartItem,
     IndiaCategory,
+    IndiaCategoryBanner,
     IndiaProduct,
     ResellingProduct,
     FinancePayable,
@@ -26,7 +30,7 @@ from .models import (
 )
 
 from .notifications import notify_order_status
-from .rewards import grant_delivery_rewards
+from .rewards import grant_delivery_rewards, cancel_order_gift
 from .stock_services import release_order_stock
 
 
@@ -64,6 +68,19 @@ class IndiaCategoryAdmin(admin.ModelAdmin):
     )
     readonly_fields = ("created_at",)
 
+
+
+@admin.register(IndiaCategoryBanner)
+class IndiaCategoryBannerAdmin(admin.ModelAdmin):
+    list_display = (
+        "id", "title", "category", "linked_category",
+        "sort_order", "is_active", "created_at",
+    )
+    list_filter = ("category", "is_active")
+    search_fields = ("title", "subtitle", "category__name")
+    list_editable = ("sort_order", "is_active")
+    ordering = ("category", "sort_order", "-created_at")
+    list_per_page = 25
 
 
 @admin.register(IndiaProduct)
@@ -129,6 +146,19 @@ class IndiaProductAdmin(admin.ModelAdmin):
         }),
         ("Visibility", {
             "fields": ("is_active",)
+        }),
+        ("Cancellation and Return Policy", {
+            "fields": (
+                "customer_cancellation_enabled",
+                "cancellation_window_hours",
+                "post_delivery_resolution",
+                "damage_reporting_window_hours",
+            ),
+            "description": (
+                "These settings apply to new orders. Existing orders retain "
+                "their saved policy snapshot. Statutory customer remedies "
+                "and manufacturer warranties remain protected."
+            ),
         }),
         ("Timestamps", {
             "fields": ("created_at", "updated_at"),
@@ -292,6 +322,19 @@ class ResellingProductAdmin(admin.ModelAdmin):
         ("Listing Status", {
             "fields": ("listing_status",)
         }),
+        ("Cancellation and Return Policy", {
+            "fields": (
+                "customer_cancellation_enabled",
+                "cancellation_window_hours",
+                "post_delivery_resolution",
+                "damage_reporting_window_hours",
+            ),
+            "description": (
+                "These settings apply to new orders. Existing orders retain "
+                "their saved policy snapshot. Statutory customer remedies "
+                "and manufacturer warranties remain protected."
+            ),
+        }),
         ("Timestamps", {
             "fields": ("created_at", "updated_at"),
             "classes": ("collapse",),
@@ -389,6 +432,21 @@ class FinancePayableAdmin(admin.ModelAdmin):
 
 @admin.register(FinanceTransaction)
 class FinanceTransactionAdmin(admin.ModelAdmin):
+    def has_module_permission(self, request):
+        return request.user.is_superuser
+
+    def has_view_permission(self, request, obj=None):
+        return request.user.is_superuser
+
+    def has_add_permission(self, request):
+        return request.user.is_superuser
+
+    def has_change_permission(self, request, obj=None):
+        return request.user.is_superuser
+
+    def has_delete_permission(self, request, obj=None):
+        return request.user.is_superuser
+
     change_list_template = (
         "admin/india_store/financetransaction/change_list.html"
     )
@@ -724,18 +782,11 @@ class IndiaOrderAdmin(admin.ModelAdmin):
     ):
         selected_count = queryset.count()
 
-        # BYXOM-ORDER-PAYMENT-GATE-V1
         eligible_queryset = queryset.filter(status=source_status)
         if target_status in ("Confirmed", "Processing", "Shipped", "Delivered"):
             eligible_queryset = eligible_queryset.filter(
-                Q(
-                    payment_method="COD",
-                    payment_status__in=("Pending", "Paid"),
-                )
-                | Q(
-                    payment_method="ONLINE",
-                    payment_status="Paid",
-                )
+                Q(payment_method="COD", payment_status__in=("Pending", "Paid"))
+                | Q(payment_method="ONLINE", payment_status="Paid")
             )
 
         eligible = list(eligible_queryset)
@@ -744,9 +795,10 @@ class IndiaOrderAdmin(admin.ModelAdmin):
 
         with transaction.atomic():
             for order in eligible:
-                # BYXOM-ORDER-STOCK-GATE-V1
                 if target_status in ("Confirmed", "Processing", "Shipped", "Delivered"):
-                    order_items = list(order.items.select_for_update().all())
+                    order_items = list(
+                        order.items.select_for_update().filter(item_status="ACTIVE")
+                    )
                     if not order_items or any(
                         not item.stock_deducted
                         or item.stock_pool not in ("byxom", "supplier", "own")
@@ -755,6 +807,7 @@ class IndiaOrderAdmin(admin.ModelAdmin):
                     ):
                         stock_blocked_count += 1
                         continue
+
                 order.status = target_status
                 if target_status == "Delivered":
                     order.delivered_at = order.delivered_at or timezone.now()
@@ -764,6 +817,7 @@ class IndiaOrderAdmin(admin.ModelAdmin):
                     grant_delivery_rewards(order)
                 else:
                     order.save(update_fields=["status", "updated_at"])
+
                 notify_order_status(order)
                 changed_count += 1
 
@@ -777,7 +831,7 @@ class IndiaOrderAdmin(admin.ModelAdmin):
         if stock_blocked_count:
             self.message_user(
                 request,
-                f"{stock_blocked_count} order(s) blocked: product items missing or stock reservation incomplete/restored.",
+                f"{stock_blocked_count} order(s) blocked: active product items are missing or stock reservation is incomplete.",
                 level=messages.ERROR,
             )
 
@@ -785,7 +839,7 @@ class IndiaOrderAdmin(admin.ModelAdmin):
         if skipped_count:
             self.message_user(
                 request,
-                f"{skipped_count} order(s) skipped because status, payment, or stock checks did not allow this transition.",
+                f"{skipped_count} order(s) skipped because status, payment, or active-item stock checks did not allow this transition.",
                 level=messages.WARNING,
             )
 
@@ -826,6 +880,7 @@ class IndiaOrderAdmin(admin.ModelAdmin):
                 release_order_stock(order)
                 order.status = "Cancelled"
                 order.save(update_fields=["status", "updated_at"])
+                cancel_order_gift(order)
                 notify_order_status(order)
                 changed_count += 1
 
@@ -850,12 +905,19 @@ class IndiaOrderAdmin(admin.ModelAdmin):
         missing_id_count = 0
 
         for order in confirmed:
+            active_items = order.items.filter(item_status="ACTIVE")
+
+            if not active_items.exists():
+                missing_id_count += 1
+                continue
+
             if (order.supplier_order_id or "").strip():
                 ready_ids.append(order.pk)
                 continue
 
-            has_reseller_line = order.items.filter(product__isnull=False).exists()
-            has_own_line = order.items.filter(own_product__isnull=False).exists()
+            has_reseller_line = active_items.filter(product__isnull=False).exists()
+            has_own_line = active_items.filter(own_product__isnull=False).exists()
+
             if has_own_line and not has_reseller_line:
                 ready_ids.append(order.pk)
             else:
@@ -864,7 +926,7 @@ class IndiaOrderAdmin(admin.ModelAdmin):
         if missing_id_count:
             self.message_user(
                 request,
-                f"{missing_id_count} confirmed reseller/mixed order(s) skipped: enter the supplier order ID first.",
+                f"{missing_id_count} confirmed order(s) skipped: no active items or supplier order ID is still required.",
                 level=messages.WARNING,
             )
 
@@ -985,16 +1047,125 @@ class IndiaOrderNotificationAdmin(admin.ModelAdmin):
     def has_add_permission(self, request):
         return False
 
+    def has_change_permission(self, request, obj=None):
+        return bool(request.user and request.user.is_superuser)
+
     def has_delete_permission(self, request, obj=None):
         return False
 
 # BYXOM FEATURE ADMIN CONTROLS
+
+
+@admin.register(BYXOMNotificationCampaign)
+class BYXOMNotificationCampaignAdmin(admin.ModelAdmin):
+    list_display = (
+        "title", "category", "is_active", "is_sent",
+        "scheduled_at", "sent_at", "created_at",
+    )
+    list_filter = ("category", "is_active", "is_sent")
+    search_fields = ("title", "message")
+    readonly_fields = ("is_sent", "sent_at", "created_at")
+    actions = ("send_campaign_to_customers",)
+
+    fieldsets = (
+        ("Campaign Content", {
+            "fields": ("title", "message", "category", "is_active"),
+        }),
+        ("Campaign Timing", {
+            "fields": ("scheduled_at", "starts_at", "ends_at"),
+        }),
+        ("Delivery Information", {
+            "fields": ("is_sent", "sent_at", "created_at"),
+        }),
+    )
+
+    @admin.action(description="Send selected campaigns to active customers now")
+    def send_campaign_to_customers(self, request, queryset):
+        User = get_user_model()
+        total_created = 0
+
+        for campaign in queryset:
+            if not campaign.is_active:
+                self.message_user(
+                    request,
+                    f"{campaign.title}: inactive campaign skipped.",
+                    level=messages.WARNING,
+                )
+                continue
+
+            customers = User.objects.filter(is_active=True).only("pk")
+            existing_user_ids = set(
+                BYXOMCustomerNotification.objects.filter(
+                    campaign=campaign
+                ).values_list("user_id", flat=True)
+            )
+
+            new_rows = [
+                BYXOMCustomerNotification(
+                    campaign=campaign,
+                    user_id=user.pk,
+                    title=campaign.title,
+                    message=campaign.message,
+                )
+                for user in customers
+                if user.pk not in existing_user_ids
+            ]
+
+            if new_rows:
+                BYXOMCustomerNotification.objects.bulk_create(
+                    new_rows,
+                    ignore_conflicts=True,
+                    batch_size=500,
+                )
+
+            created_count = BYXOMCustomerNotification.objects.filter(
+                campaign=campaign
+            ).count()
+            total_created += len(new_rows)
+
+            campaign.is_sent = True
+            campaign.sent_at = timezone.now()
+            campaign.save(update_fields=["is_sent", "sent_at"])
+
+            self.message_user(
+                request,
+                f"{campaign.title}: {created_count} customer notification records exist.",
+            )
+
+        self.message_user(
+            request,
+            f"Campaign action completed. New records attempted: {total_created}.",
+        )
+
+
+@admin.register(BYXOMCustomerNotification)
+class BYXOMCustomerNotificationAdmin(admin.ModelAdmin):
+    list_display = (
+        "title", "user", "campaign", "is_read", "created_at",
+    )
+    list_filter = ("is_read", "campaign__category", "created_at")
+    search_fields = ("title", "message", "user__username", "user__email")
+    readonly_fields = (
+        "campaign", "user", "title", "message", "is_read", "created_at",
+    )
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return bool(request.user and request.user.is_superuser)
+
+    def has_delete_permission(self, request, obj=None):
+        return bool(request.user and request.user.is_superuser)
+
+
 @admin.register(IndiaShoppingSettings)
 class IndiaShoppingSettingsAdmin(admin.ModelAdmin):
     list_display = (
-        "id", "coins_enabled", "diwali_gift_enabled",
-        "return_window_days", "card_discount_enabled",
-        "card_discount_percent", "updated_at",
+        "id", "coins_enabled", "reselling_enabled",
+        "reselling_cod_enabled", "reselling_prepaid_enabled",
+        "diwali_gift_enabled", "return_window_days",
+        "card_discount_enabled", "card_discount_percent", "updated_at",
     )
     readonly_fields = ("updated_at",)
     fieldsets = (

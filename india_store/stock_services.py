@@ -256,3 +256,109 @@ def release_order_stock(order):
         item.save(update_fields=["stock_restored", "stock_restored_at"])
 
     return len(items)
+
+
+def release_order_item_stock(order, order_item):
+    """
+    Restore stock for exactly one IndiaOrderItem.
+    Caller must be inside transaction.atomic().
+    Returns True if stock was restored, otherwise False when
+    no reservation exists or it was already restored.
+    """
+    if not connection.in_atomic_block:
+        raise RuntimeError(
+            "Item stock restoration must run inside transaction.atomic()."
+        )
+
+    from .models import IndiaOrder
+
+    locked_order = (
+        IndiaOrder.objects.select_for_update()
+        .get(pk=order.pk)
+    )
+
+    item = (
+        IndiaOrderItem.objects.select_for_update()
+        .filter(pk=order_item.pk, order=locked_order)
+        .first()
+    )
+
+    if item is None:
+        raise ValueError("Order item does not belong to this order.")
+
+    if not item.stock_deducted or item.stock_restored:
+        return False
+
+    if item.own_product_id is not None:
+        product = (
+            IndiaProduct.objects.select_for_update()
+            .filter(pk=item.own_product_id)
+            .first()
+        )
+
+        if product is None:
+            raise RuntimeError(
+                f"Own product for order item {item.pk} is missing."
+            )
+
+        if item.stock_pool != "own":
+            raise RuntimeError(
+                f"Unexpected stock pool for own-inventory item {item.pk}."
+            )
+
+        stock_field = "stock"
+
+    elif item.product_id is not None:
+        product = (
+            ResellingProduct.objects.select_for_update()
+            .filter(pk=item.product_id)
+            .first()
+        )
+
+        if product is None:
+            raise RuntimeError(
+                f"Reselling product for order item {item.pk} is missing."
+            )
+
+        if item.stock_pool == "byxom":
+            stock_field = "inventory_quantity"
+
+        elif item.stock_pool == "supplier":
+            if (locked_order.supplier_order_id or "").strip():
+                raise RuntimeError(
+                    "Supplier cancellation must be verified before "
+                    "restoring supplier stock."
+                )
+            stock_field = "source_quantity"
+
+        else:
+            raise RuntimeError(
+                f"Unrecognized stock pool for order item {item.pk}."
+            )
+
+    else:
+        raise RuntimeError(
+            f"Order item {item.pk} has no valid product reference."
+        )
+
+    current_quantity = getattr(product, stock_field)
+
+    if current_quantity is None:
+        raise RuntimeError(
+            f"Stock quantity is not recorded for {product.name}."
+        )
+
+    setattr(
+        product,
+        stock_field,
+        current_quantity + item.quantity,
+    )
+    product.save(update_fields=[stock_field, "updated_at"])
+
+    item.stock_restored = True
+    item.stock_restored_at = timezone.now()
+    item.save(
+        update_fields=["stock_restored", "stock_restored_at"]
+    )
+
+    return True

@@ -11,12 +11,13 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth import get_user_model, login, logout
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
-from django.db.models import Count, Q, Sum
+from django.db.models import Count, F, Q, Sum
 from django.shortcuts import get_object_or_404, redirect, render
 from django.http import JsonResponse
 from django.utils import timezone
 
 from india_store.finance_services import record_customer_payment
+from india_store.models import FinanceTransaction, IndiaOrder, IndiaReturnRequest, ResellingProduct
 
 from .forms import (
     AddressForm,
@@ -424,8 +425,142 @@ def admin_control_center_view(request):
         )
     )
 
+
+    # BYXOM ALL INDIA OPERATIONS V1 â€” read-only summary.
+    # Exclude demo listings from stock-alert counts.
+    india_real_products = (
+        ResellingProduct.objects.filter(listing_status="active")
+        .exclude(source_name__icontains="DEMO")
+        .exclude(description__icontains="DEMO PRODUCT")
+    )
+
+    india_total_orders = IndiaOrder.objects.count()
+    india_pending_orders = IndiaOrder.objects.filter(
+        status__in=["Pending", "Confirmed", "Processing", "Shipped"]
+    ).count()
+
+    india_paid_order_value = (
+        IndiaOrder.objects.filter(payment_status="Paid")
+        .exclude(status="Cancelled")
+        .aggregate(value=Sum("total_amount"))["value"]
+        or Decimal("0.00")
+    )
+
+    india_open_returns = IndiaReturnRequest.objects.filter(
+        status__in=IndiaReturnRequest.ACTIVE_STATUSES
+    ).count()
+
+    india_recent_returns = (
+        IndiaReturnRequest.objects.select_related("order", "order_item", "user")
+        .order_by("-created_at")[:6]
+    )
+
+    verified_refunds = FinanceTransaction.objects.filter(
+        direction="outgoing",
+        transaction_type="customer_refund",
+        status="successful",
+        is_verified=True,
+    )
+    india_verified_refund_total = (
+        verified_refunds.aggregate(value=Sum("amount"))["value"]
+        or Decimal("0.00")
+    )
+
+    successful_refunds_unverified = FinanceTransaction.objects.filter(
+        direction="outgoing",
+        transaction_type="customer_refund",
+        status="successful",
+        is_verified=False,
+    ).count()
+
+    india_low_stock_count = india_real_products.filter(
+        Q(
+            fulfillment_method="byxom",
+            inventory_quantity__isnull=False,
+            inventory_quantity__lte=F("reorder_level"),
+        )
+        | Q(
+            fulfillment_method="supplier",
+            source_quantity__isnull=False,
+            source_quantity__lte=F("source_reorder_level"),
+        )
+    ).count()
+
+    india_unknown_stock_count = india_real_products.filter(
+        Q(fulfillment_method="byxom", inventory_quantity__isnull=True)
+        | Q(fulfillment_method="supplier", source_quantity__isnull=True)
+    ).count()
+
+    india_unverified_sources_count = india_real_products.filter(
+        source_status="unverified"
+    ).count()
+
+    india_confirmed_missing_supplier_ref = IndiaOrder.objects.filter(
+        status="Confirmed",
+        supplier_order_id="",
+    ).count()
+
+    india_processing_missing_tracking = IndiaOrder.objects.filter(
+        status="Processing",
+    ).filter(
+        Q(courier_name="") | Q(tracking_number="")
+    ).count()
+
+    india_pending_online_payment_count = IndiaOrder.objects.filter(
+        payment_method="ONLINE",
+        payment_status="Pending",
+        status="Pending",
+    ).count()
+
+    india_fulfilment_missing_cost_count = IndiaOrder.objects.filter(
+        status__in=["Processing", "Shipped", "Delivered"],
+        supplier_cost__isnull=True,
+    ).count()
+
+    # BYXOM-STOCK-BLOCKED-ORDERS-DASHBOARD-V1
+
+    india_active_stock_orders = IndiaOrder.objects.filter(
+        status__in=["Pending", "Confirmed", "Processing", "Shipped"]
+    )
+    india_empty_item_order_ids = (
+        india_active_stock_orders
+        .annotate(_stock_guard_item_count=Count("items"))
+        .filter(_stock_guard_item_count=0)
+        .values("pk")
+    )
+    india_unreserved_order_ids = india_active_stock_orders.filter(
+        Q(items__stock_deducted=False)
+        | ~Q(items__stock_pool__in=("byxom", "supplier"))
+        | Q(items__stock_restored=True)
+    ).values("pk")
+
+    india_stock_blocked_order_count = (
+        india_active_stock_orders
+        .filter(
+            Q(pk__in=india_empty_item_order_ids)
+            | Q(pk__in=india_unreserved_order_ids)
+        )
+        .distinct()
+        .count()
+    )
+
+    can_view_financials = request.user.is_superuser
+
+    if not can_view_financials:
+        total_revenue = Decimal("0.00")
+        today_revenue = Decimal("0.00")
+        total_amexa_earning = Decimal("0.00")
+        today_amexa_earning = Decimal("0.00")
+        shop_earnings = []
+        india_paid_order_value = Decimal("0.00")
+        india_verified_refund_total = Decimal("0.00")
+        successful_refunds_unverified = 0
+        pending_settlements = 0
+        failed_payments = 0
+
     context = {
         "generated_at": now,
+        "can_view_financials": can_view_financials,
         "today_buyers": today_buyers,
         "top_areas": top_areas,
         "peak_hours": peak_hours,
@@ -438,6 +573,21 @@ def admin_control_center_view(request):
         "no_rider_orders": no_rider_orders,
         "admin_alerts": admin_alerts,
         "admin_alert_count": len(admin_alerts),
+        "india_total_orders": india_total_orders,
+        "india_pending_orders": india_pending_orders,
+        "india_paid_order_value": india_paid_order_value,
+        "india_open_returns": india_open_returns,
+        "india_recent_returns": india_recent_returns,
+        "india_verified_refund_total": india_verified_refund_total,
+        "successful_refunds_unverified": successful_refunds_unverified,
+        "india_low_stock_count": india_low_stock_count,
+        "india_unknown_stock_count": india_unknown_stock_count,
+        "india_unverified_sources_count": india_unverified_sources_count,
+        "india_confirmed_missing_supplier_ref": india_confirmed_missing_supplier_ref,
+        "india_processing_missing_tracking": india_processing_missing_tracking,
+        "india_pending_online_payment_count": india_pending_online_payment_count,
+        "india_fulfilment_missing_cost_count": india_fulfilment_missing_cost_count,
+        "india_stock_blocked_order_count": india_stock_blocked_order_count,
         "total_revenue": total_revenue,
         "today_revenue": today_revenue,
         "total_orders": MasterOrder.objects.count(),
@@ -648,7 +798,7 @@ def _coupon_for_cart(request, subtotal):
     if subtotal < coupon.minimum_order_amount:
         coupon_error = (
             f"Minimum order amount for {coupon.code} is "
-            f"â‚¹{coupon.minimum_order_amount}."
+            f"Ã¢â€šÂ¹{coupon.minimum_order_amount}."
         )
         discount_amount = Decimal("0.00")
     else:
@@ -797,7 +947,7 @@ def _create_multi_shop_order_from_cart(
         if totals["subtotal"] < coupon.minimum_order_amount:
             raise ValueError(
                 f"Minimum order amount for {coupon.code} is "
-                f"â‚¹{coupon.minimum_order_amount}."
+                f"Ã¢â€šÂ¹{coupon.minimum_order_amount}."
             )
 
         discount_amount = coupon.calculate_discount(
@@ -1333,7 +1483,7 @@ def home(request, template_name="customer/home.html"):
     elif location_ready:
         location_title = "Current Location"
         location_subtitle = (
-            "Live location selected Â· Tap to change"
+            "Live location selected Ã‚Â· Tap to change"
         )
 
     elif default_address:
@@ -1853,7 +2003,7 @@ def _login_destination(user):
         return "picker_dashboard"
     if role == "DELIVERY":
         return "delivery_dashboard"
-    return "home"
+    return "india_store:home"
 
 
 def login_view(request):
@@ -2973,7 +3123,7 @@ def apply_coupon_view(request):
         messages.error(
             request,
             f"Minimum order amount is "
-            f"â‚¹{coupon.minimum_order_amount}."
+            f"Ã¢â€šÂ¹{coupon.minimum_order_amount}."
         )
         return redirect("cart")
 
@@ -2992,7 +3142,7 @@ def apply_coupon_view(request):
 
     messages.success(
         request,
-        f"{coupon.code} applied. You save â‚¹{discount}."
+        f"{coupon.code} applied. You save Ã¢â€šÂ¹{discount}."
     )
 
     return redirect("cart")
@@ -3068,7 +3218,7 @@ def checkout_view(request):
 
     # =====================================================
     # BYXOM COINS
-    # 1 Coin = â‚¹1, usable only against product value.
+    # 1 Coin = Ã¢â€šÂ¹1, usable only against product value.
     # =====================================================
     expire_wallet_coins(request.user)
 
@@ -4824,7 +4974,7 @@ def location_save_view(request):
     else:
         messages.success(
             request,
-            "ðŸ“ Current location saved for this session."
+            "Ã°Å¸â€œÂ Current location saved for this session."
         )
 
     return redirect("home")
@@ -7640,7 +7790,7 @@ def picker_scan_item_view(request, order_number):
                 picking_item.order_item.product_name
                 or picking_item.order_item.product.name
             )
-            messages.success(request, f"Picked {quantity} Ã— {product_name}.")
+            messages.success(request, f"Picked {quantity} Ãƒâ€” {product_name}.")
 
     return redirect("picker_order_detail", order_number=order_number)
 
@@ -7977,7 +8127,7 @@ def delivery_dashboard_view(request):
 
     # ---------------------------------------------------------
     # Earnings overview.
-    # Existing BYXOM rule: â‚¹15 delivery payout per completed shop order.
+    # Existing BYXOM rule: Ã¢â€šÂ¹15 delivery payout per completed shop order.
     # ---------------------------------------------------------
     now = timezone.now()
     today_start = now.replace(
@@ -8816,3 +8966,9 @@ def razorpay_verify_view(request):
         )
 
     return redirect("orders")
+
+
+
+
+
+

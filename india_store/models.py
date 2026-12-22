@@ -50,7 +50,68 @@ class IndiaCategory(models.Model):
         return self.name
 
 
-class IndiaProduct(models.Model):
+class IndiaCategoryBanner(models.Model):
+    category = models.ForeignKey(
+        IndiaCategory,
+        on_delete=models.CASCADE,
+        related_name="banners",
+    )
+    image = models.ImageField(upload_to="india/category_banners/")
+    title = models.CharField(max_length=180, blank=True)
+    subtitle = models.CharField(max_length=300, blank=True)
+    link_url = models.URLField(blank=True)
+    linked_category = models.ForeignKey(
+        IndiaCategory,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="incoming_banners",
+    )
+    sort_order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["sort_order", "-created_at"]
+        verbose_name = "India Category Banner"
+        verbose_name_plural = "India Category Banners"
+
+    def __str__(self):
+        return f"{self.category.name} - Banner {self.pk or 'New'}"
+
+
+POST_DELIVERY_RESOLUTION_CHOICES = [
+    ("replacement", "Replacement preferred"),
+    ("both", "Replacement and refund options"),
+    ("refund", "Refund/return preferred"),
+]
+
+
+class IndiaProductPolicyMixin(models.Model):
+    """Shared Admin-controlled product policy."""
+
+    customer_cancellation_enabled = models.BooleanField(default=True)
+    cancellation_window_hours = models.PositiveSmallIntegerField(
+        default=24,
+        validators=[MinValueValidator(1), MaxValueValidator(168)],
+    )
+    post_delivery_resolution = models.CharField(
+        max_length=20,
+        choices=POST_DELIVERY_RESOLUTION_CHOICES,
+        default="replacement",
+        help_text="Preferred resolution; statutory customer remedies remain protected.",
+    )
+    damage_reporting_window_hours = models.PositiveSmallIntegerField(
+        default=72,
+        validators=[MinValueValidator(1), MaxValueValidator(720)],
+        help_text="Operational reporting window, not a limit on statutory rights or warranty.",
+    )
+
+    class Meta:
+        abstract = True
+
+
+class IndiaProduct(IndiaProductPolicyMixin):
     category = models.ForeignKey(
         IndiaCategory,
         on_delete=models.PROTECT,
@@ -124,7 +185,7 @@ class IndiaProduct(models.Model):
         return self.name
 
 
-class ResellingProduct(models.Model):
+class ResellingProduct(IndiaProductPolicyMixin):
     SOURCE_STATUS = [
         ("unverified", "Availability Not Verified"),
         ("available", "Available from Source"),
@@ -772,6 +833,53 @@ class IndiaOrderItem(models.Model):
     stock_deducted_at = models.DateTimeField(null=True, blank=True)
     stock_restored_at = models.DateTimeField(null=True, blank=True)
 
+    ITEM_STATUS_CHOICES = [
+        ("ACTIVE", "Active"),
+        ("CANCELLED", "Cancelled"),
+    ]
+
+    RESOLUTION_SNAPSHOT_CHOICES = [
+        ("legacy", "Legacy order policy"),
+        *POST_DELIVERY_RESOLUTION_CHOICES,
+    ]
+
+    CANCELLATION_SOURCE_CHOICES = [
+        ("customer", "Customer"),
+        ("admin", "Admin"),
+        ("system", "System"),
+    ]
+
+    item_status = models.CharField(
+        max_length=12,
+        choices=ITEM_STATUS_CHOICES,
+        default="ACTIVE",
+    )
+    cancellation_enabled_snapshot = models.BooleanField(default=False)
+    cancellation_window_hours_snapshot = models.PositiveSmallIntegerField(default=0)
+    post_delivery_resolution_snapshot = models.CharField(
+        max_length=20,
+        choices=RESOLUTION_SNAPSHOT_CHOICES,
+        default="legacy",
+    )
+    damage_reporting_window_hours_snapshot = models.PositiveSmallIntegerField(
+        default=168,
+    )
+    cancelled_at = models.DateTimeField(null=True, blank=True)
+    cancelled_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="cancelled_india_order_items",
+    )
+    cancellation_source = models.CharField(
+        max_length=12,
+        choices=CANCELLATION_SOURCE_CHOICES,
+        blank=True,
+        default="",
+    )
+    cancellation_reason = models.TextField(blank=True, default="")
+
     class Meta:
         constraints = [
             models.CheckConstraint(
@@ -876,6 +984,8 @@ class IndiaProductReview(models.Model):
             raise ValidationError("Only the purchasing customer may review this item.")
         if order.status != "Delivered":
             raise ValidationError("A review requires a delivered order.")
+        if self.order_item.item_status != "ACTIVE":
+            raise ValidationError("A review requires an active order item.")
 
     def __str__(self):
         return f"{self.product.name} - {self.rating}/5"
@@ -920,10 +1030,93 @@ class IndiaOrderNotification(models.Model):
     def __str__(self):
         return f"{self.title} - {self.user}"
 
+
+
+class BYXOMNotificationCampaign(models.Model):
+    """Admin-created promotional and announcement campaigns."""
+
+    CATEGORY_CHOICES = [
+        ("OFFER", "Offer / Discount"),
+        ("MEGA_OFFER", "Maha Offer"),
+        ("COUNTDOWN", "Live Countdown"),
+        ("ANNOUNCEMENT", "BYXOM Announcement"),
+    ]
+
+    title = models.CharField(max_length=120)
+    message = models.TextField()
+    category = models.CharField(
+        max_length=20,
+        choices=CATEGORY_CHOICES,
+        default="ANNOUNCEMENT",
+    )
+    is_active = models.BooleanField(default=True)
+    scheduled_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        help_text="Reserved for scheduled delivery in the next implementation phase.",
+    )
+    starts_at = models.DateTimeField(null=True, blank=True)
+    ends_at = models.DateTimeField(null=True, blank=True)
+    is_sent = models.BooleanField(default=False)
+    sent_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.get_category_display()}: {self.title}"
+
+
+class BYXOMCustomerNotification(models.Model):
+    """A campaign notification delivered to an individual customer."""
+
+    campaign = models.ForeignKey(
+        BYXOMNotificationCampaign,
+        on_delete=models.CASCADE,
+        related_name="customer_notifications",
+    )
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="byxom_campaign_notifications",
+    )
+    title = models.CharField(max_length=120)
+    message = models.TextField()
+    is_read = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["campaign", "user"],
+                name="uniq_byxom_campaign_user_notice",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.title} - {self.user}"
+
 class IndiaShoppingSettings(models.Model):
     """Admin-controlled rules for BYXOM All India Shopping."""
 
     coins_enabled = models.BooleanField(default=True)
+
+    # BYXOM reseller checkout controls
+    reselling_enabled = models.BooleanField(
+        default=True,
+        help_text="Allow customers to order reselling products.",
+    )
+    reselling_cod_enabled = models.BooleanField(
+        default=True,
+        help_text="Allow COD for reselling orders.",
+    )
+    reselling_prepaid_enabled = models.BooleanField(
+        default=False,
+        help_text="Allow online prepaid checkout for reselling orders. "
+                  "Enable only after payment integration testing.",
+    )
     diwali_gift_enabled = models.BooleanField(default=False)
     diwali_gift_name = models.CharField(
         max_length=150,

@@ -1,4 +1,4 @@
-{% load india_notifications %}
+﻿{% load india_notifications %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -453,18 +453,332 @@ hr { border: 0; border-top: 1px solid #eee0d2; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* BYXOM-CART-NAVY-PREMIUM-V1 */
+body {
+    background:
+        radial-gradient(ellipse at 10% 0%,rgba(45,112,255,.16),transparent 34rem),
+        radial-gradient(ellipse at 90% 20%,rgba(117,61,235,.13),transparent 32rem),
+        #081326 !important;
+    color: #edf3ff !important;
+}
+header {
+    background: linear-gradient(110deg,#101f3c,#172c52 60%,#292052) !important;
+    border-bottom: 1px solid rgba(119,161,255,.25) !important;
+    box-shadow: 0 10px 35px rgba(0,0,0,.25) !important;
+}
+header a {
+    color: #c8dcff !important;
+}
+header a[aria-label] {
+    background: linear-gradient(110deg,#2168d9,#7044d9) !important;
+    color: white !important;
+    border-color: rgba(170,195,255,.4) !important;
+}
+main h1, main h2, main h3 {
+    color: #f1f5ff !important;
+}
+.cart-item {
+    background: linear-gradient(145deg,rgba(25,44,77,.96),rgba(13,27,51,.98)) !important;
+    border: 1px solid rgba(113,157,239,.22) !important;
+    border-radius: 19px !important;
+    box-shadow: 0 12px 30px rgba(0,0,0,.20) !important;
+}
+.cart-item:hover {
+    border-color: rgba(91,151,255,.65) !important;
+    box-shadow: 0 15px 35px rgba(28,100,255,.13) !important;
+}
+.cart-photo {
+    background: linear-gradient(145deg,#203b66,#142541) !important;
+    border: 1px solid rgba(138,177,255,.22) !important;
+    border-radius: 13px !important;
+}
+.details > strong {
+    color: #f3f6ff !important;
+}
+.details .price {
+    color: #a9bddf !important;
+}
+.qty-form label {
+    color: #a9bddf !important;
+}
+.qty-form input {
+    background: #0d1d37 !important;
+    border: 1px solid #385580 !important;
+    color: #fff !important;
+}
+.qty-form button {
+    background: linear-gradient(110deg,#176ee9,#6948df) !important;
+    color: white !important;
+    box-shadow: 0 5px 15px rgba(43,105,245,.22);
+}
+.remove button {
+    background: rgba(255,75,105,.09) !important;
+    color: #ff9aaa !important;
+    border: 1px solid rgba(255,100,130,.35) !important;
+}
+.cart-coin-note {
+    background: rgba(43,112,206,.13) !important;
+    border-color: rgba(108,164,255,.3) !important;
+    color: #a9d8ff !important;
+}
+.summary {
+    background: linear-gradient(145deg,#192e52,#101e39) !important;
+    border: 1px solid rgba(119,159,239,.28) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 15px 40px rgba(0,0,0,.22) !important;
+}
+.cart-summary-head {
+    border-color: rgba(137,169,226,.18) !important;
+}
+.cart-summary-eyebrow {
+    color: #8bbcff !important;
+}
+.cart-summary-head h2 {
+    color: #f3f6ff !important;
+}
+.cart-summary-head p,
+.cart-summary-row {
+    color: #a6b9d9 !important;
+}
+.cart-summary-row {
+    border-color: rgba(137,169,226,.15) !important;
+}
+.cart-summary-row strong {
+    color: #f0f5ff !important;
+}
+.cart-subtotal-row strong {
+    color: #8ec8ff !important;
+}
+.cart-estimated-rewards {
+    background: linear-gradient(120deg,rgba(41,104,192,.18),rgba(100,62,190,.16)) !important;
+    border-color: rgba(119,160,255,.27) !important;
+}
+.cart-reward-symbol {
+    background: #254879 !important;
+    color: #c4e1ff !important;
+}
+.cart-estimated-rewards strong,
+.cart-estimated-rewards p {
+    color: #c5d8fa !important;
+}
+.summary .shipping-note {
+    color: #a7badb !important;
+}
+.summary .checkout-button {
+    background: linear-gradient(110deg,#167bfa,#6246ed 60%,#873cdb) !important;
+    color: white !important;
+    border: 1px solid rgba(178,200,255,.3) !important;
+    border-radius: 13px !important;
+    box-shadow: 0 9px 23px rgba(51,94,245,.28) !important;
+}
+.cart-continue-link,
+.back-link {
+    color: #91c7ff !important;
+}
+.empty {
+    background: linear-gradient(145deg,#192e52,#101e39) !important;
+    border: 1px solid rgba(119,159,239,.28) !important;
+    color: #eaf1ff !important;
+}
+.empty p {
+    color: #a9bddf !important;
+}
+.notice {
+    background: rgba(32,112,190,.14) !important;
+    color: #c5e0ff !important;
+    border-color: rgba(107,164,255,.3) !important;
+}
+@media(max-width:520px) {
+    .cart-item {
+        padding: 13px !important;
+    }
+    .summary .checkout-button {
+        min-height: 50px;
+    }
+}
 </style>
 
+<style id="BYXOM-ORDER-PROGRESS-V1">
+.byxom-progress{display:flex;align-items:center;justify-content:center;gap:0;margin:0 auto 25px;padding:19px 12px;max-width:850px;background:linear-gradient(135deg,#10172e,#171b3c 55%,#25204b);border:1px solid rgba(145,130,255,.25);border-radius:18px;box-shadow:0 12px 35px rgba(10,15,40,.22)}
+.byxom-step{display:flex;align-items:center;gap:9px;flex:1;min-width:0;color:#9ba6c6;font-size:12px;font-weight:750}
+.byxom-step:last-child{flex:0 1 auto}
+.byxom-step .dot{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:50%;border:1px solid #59617e;background:#252c49;color:#b8c2e4;font-size:13px}
+.byxom-step.active,.byxom-step.done{color:#fff}
+.byxom-step.active .dot{background:linear-gradient(135deg,#267cff,#9655ff);border-color:#8a7cff;box-shadow:0 0 18px #6554d977;color:#fff}
+.byxom-step.done .dot{background:#167c9b;border-color:#46d7ed;color:#fff}
+.byxom-connector{height:2px;flex:1;min-width:12px;margin:0 9px;background:#424967}
+.byxom-connector.done{background:linear-gradient(90deg,#267cff,#a05bff)}
+@media(max-width:520px){.byxom-progress{padding:14px 8px}.byxom-step{flex-direction:column;gap:5px;text-align:center;font-size:10px}.byxom-step .dot{width:29px;height:29px;flex-basis:29px}.byxom-connector{margin:0 4px;min-width:8px;transform:translateY(-9px)}}
+</style>
+
+<style id="BYXOM-CART-FINAL-POLISH-V2">
+/* Premium BYXOM cart header */
+body > header {
+    position: relative;
+    min-height: 86px;
+    padding: 16px clamp(18px,5vw,72px) !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: linear-gradient(110deg,#08152d,#14294c 55%,#211b48) !important;
+    border-bottom: 1px solid rgba(135,170,255,.24) !important;
+}
+body > header strong {
+    color: #fff !important;
+    font-size: 19px;
+    letter-spacing: -.4px;
+}
+body > header a {
+    color: #dce8ff !important;
+    font-weight: 650;
+}
+body > header a:hover {
+    color: #fff !important;
+}
+body > header a[aria-label] {
+    margin: 0 !important;
+    padding: 10px 16px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(110deg,#167bfa,#7545e9) !important;
+    border: 1px solid rgba(190,205,255,.35) !important;
+    color: #fff !important;
+}
+
+/* Cart content */
+main {
+    max-width: 1120px !important;
+    padding-bottom: 55px !important;
+}
+main > h1 {
+    margin: 26px 0 22px;
+    font-size: clamp(27px,4vw,38px) !important;
+    letter-spacing: -.8px;
+}
+.cart-item {
+    position: relative;
+    min-height: 160px;
+    align-items: center !important;
+    background: linear-gradient(145deg,#192e52,#101e39) !important;
+    border: 1px solid rgba(119,159,239,.28) !important;
+    border-radius: 20px !important;
+    padding: 20px !important;
+    box-shadow: 0 14px 34px rgba(0,0,0,.19) !important;
+}
+.cart-photo {
+    width: 112px !important;
+    height: 112px !important;
+    flex-basis: 112px !important;
+    border-radius: 15px !important;
+    background: linear-gradient(145deg,#203b66,#142541) !important;
+    border: 1px solid rgba(138,177,255,.25) !important;
+}
+div.cart-photo::before {
+    content: "BYXOM";
+    display: grid;
+    height: 100%;
+    place-items: center;
+    color: #a9caff;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+.details > strong {
+    font-size: 16px !important;
+    color: #fff !important;
+}
+.qty-form input {
+    min-height: 42px !important;
+    border-radius: 11px !important;
+}
+.qty-form button {
+    min-height: 42px;
+    padding: 9px 17px !important;
+    border-radius: 11px !important;
+}
+.remove button {
+    padding: 10px 16px !important;
+    border-radius: 11px !important;
+}
+.cart-item:hover {
+    transform: translateY(-2px);
+    transition: .2s ease;
+}
+
+/* Summary and checkout */
+.summary {
+    padding: clamp(20px,3vw,28px) !important;
+    margin-top: 22px !important;
+    background: linear-gradient(145deg,#192e52,#101e39) !important;
+    border: 1px solid rgba(119,159,239,.3) !important;
+    border-radius: 21px !important;
+    box-shadow: 0 16px 38px rgba(0,0,0,.2) !important;
+}
+.cart-summary-head h2 {
+    font-size: 25px !important;
+}
+.summary .checkout-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 13px 23px !important;
+    font-size: 15px;
+    font-weight: 800;
+}
+.cart-continue-link {
+    display: inline-block;
+    margin: 15px 0 0 12px;
+    font-weight: 700;
+}
+
+/* Mobile */
+@media(max-width:650px) {
+    body > header {
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+        padding: 15px !important;
+    }
+    body > header strong {
+        width: 100%;
+    }
+    body > header a {
+        font-size: 12px;
+    }
+    .cart-item {
+        align-items: flex-start !important;
+        min-height: 0;
+    }
+    .cart-photo {
+        width: 82px !important;
+        height: 82px !important;
+        flex-basis: 82px !important;
+    }
+    .remove {
+        width: 100%;
+    }
+    .summary .checkout-button {
+        width: 100%;
+    }
+    .cart-continue-link {
+        margin-left: 0;
+    }
+}
+</style>
 </head>
 <body>
-<header>
-    <strong>BYXOM &#10022; All India Cart</strong>
-    <a href="{% url 'india_store:home' %}">Continue shopping</a>
-    <a href="{% url 'india_store:orders' %}">My Orders</a>
-<a href="{% url 'profile' %}" aria-label="Open BYXOM My Account" style="display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:8px;padding:9px 13px;border:1px solid #d8b45b;border-radius:999px;background:#fff6dc;color:#3b204e;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap;">&#128100; My Account</a>
-{% india_notifications_link %}
-</header>
+
 <main>
+<div class="byxom-progress" aria-label="Order progress">
+  <div class="byxom-step active"><span class="dot">1</span><span>Cart</span></div>
+  <span class="byxom-connector"></span>
+  <div class="byxom-step"><span class="dot">2</span><span>Checkout</span></div>
+  <span class="byxom-connector"></span>
+  <div class="byxom-step"><span class="dot">3</span><span>Order Request</span></div>
+</div>
     <h1>Your All India Cart</h1>
 
     {% if messages %}
@@ -567,3 +881,5 @@ hr { border: 0; border-top: 1px solid #eee0d2; }
 </main>
 </body>
 </html>
+
+

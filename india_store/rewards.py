@@ -10,6 +10,57 @@ from .models import (
 )
 
 
+
+def ensure_order_gift_entitlement(order):
+    """Create one BYXOM Special Gift entitlement for every saved order."""
+    if not getattr(order, "pk", None):
+        return None
+
+    with transaction.atomic():
+        locked_order = IndiaOrder.objects.select_for_update().get(pk=order.pk)
+        reward, created = IndiaOrderReward.objects.get_or_create(
+            order=locked_order,
+            defaults={
+                "gift_name": "BYXOM Special Gift",
+                "gift_description": (
+                    "A special gift entitlement is included with this order. "
+                    "BYXOM will update the dispatch status here."
+                ),
+                "gift_status": "ELIGIBLE",
+            },
+        )
+        if not created and reward.gift_status == "NOT_ELIGIBLE":
+            reward.gift_name = reward.gift_name or "BYXOM Special Gift"
+            reward.gift_description = reward.gift_description or (
+                "A special gift entitlement is included with this order. "
+                "BYXOM will update the dispatch status here."
+            )
+            reward.gift_status = "ELIGIBLE"
+            reward.save(update_fields=[
+                "gift_name", "gift_description", "gift_status", "updated_at"
+            ])
+        return reward
+
+
+def cancel_order_gift(order):
+    """Cancel gift entitlement when the complete order is cancelled."""
+    if not getattr(order, "pk", None):
+        return None
+
+    with transaction.atomic():
+        reward = (
+            IndiaOrderReward.objects.select_for_update()
+            .filter(order_id=order.pk)
+            .first()
+        )
+        if reward is None or reward.gift_status == "CANCELLED":
+            return reward
+
+        reward.gift_status = "CANCELLED"
+        reward.save(update_fields=["gift_status", "updated_at"])
+        return reward
+
+
 def grant_delivery_rewards(order):
     """
     Award delivery coins once and create a Diwali gift entitlement when enabled.
@@ -47,7 +98,7 @@ def grant_delivery_rewards(order):
             if ledger is None:
                 coins = sum(
                     int(getattr(item.display_product, "reward_coins", 0) or 0) * int(item.quantity)
-                    for item in locked_order.items.select_related("product", "own_product").all()
+                    for item in locked_order.items.select_related("product", "own_product").filter(item_status="ACTIVE")
                 )
 
                 if coins > 0:
@@ -97,12 +148,13 @@ def grant_delivery_rewards(order):
 
             reward_fields.extend(["coins_awarded", "coins_awarded_at"])
 
-        if (
-            settings.diwali_gift_enabled
-            and reward.gift_status == "NOT_ELIGIBLE"
-        ):
-            reward.gift_name = settings.diwali_gift_name
-            reward.gift_description = settings.diwali_gift_description
+        # Every order receives one gift entitlement.
+        if reward.gift_status == "NOT_ELIGIBLE":
+            reward.gift_name = reward.gift_name or "BYXOM Special Gift"
+            reward.gift_description = reward.gift_description or (
+                "A special gift entitlement is included with this order. "
+                "BYXOM will update the dispatch status here."
+            )
             reward.gift_status = "ELIGIBLE"
             reward_fields.extend(
                 ["gift_name", "gift_description", "gift_status"]

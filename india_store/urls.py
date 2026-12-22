@@ -53,11 +53,27 @@ urlpatterns = [
         views.india_notification_read_view,
         name="notification_read",
     ),
+    path(
+        "notifications/campaign/<int:notification_id>/read/",
+        views.india_campaign_notification_read_view,
+        name="campaign_notification_read",
+    ),
     path("orders/", views.india_orders_view, name="orders"),
+    path(
+        "orders/<str:order_number>/invoice/",
+        views.india_order_invoice_view,
+        name="order_invoice",
+    ),
+
     path(
         "orders/<str:order_number>/items/<int:item_id>/return/",
         views.india_return_request_view,
         name="return_request",
+    ),
+    path(
+        "orders/<str:order_number>/items/<int:item_id>/cancel/",
+        views.india_order_item_cancel_view,
+        name="item_cancel",
     ),
     path(
         "orders/<str:order_number>/cancel/",

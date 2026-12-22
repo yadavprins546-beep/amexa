@@ -1,4 +1,4 @@
-from django.conf import settings
+﻿from django.conf import settings
 from django.contrib.auth.models import AbstractUser, BaseUserManager
 from django.db import models
 from django.utils import timezone
@@ -140,7 +140,7 @@ class OTPVerification(models.Model):
         return not self.is_used and timezone.now() < self.expires_at and self.attempts < 3
 
     def __str__(self):
-        return f'{self.phone} - {self.code}'
+        return f"OTP verification for user {self.user_id}"
 
 
 class Shop(models.Model):
@@ -1335,7 +1335,7 @@ class DeliveryIncentive(models.Model):
         )
 
     def __str__(self):
-        return f"{self.title} - ₹{self.bonus_amount}"
+        return f"{self.title} - â‚¹{self.bonus_amount}"
 
 
 class DeliveryIncentiveProgress(models.Model):
@@ -2539,7 +2539,7 @@ class SearchAlias(models.Model):
         verbose_name_plural = "Search Aliases"
 
     def __str__(self):
-        return f"{self.keyword} → {self.mapped_text}"
+        return f"{self.keyword} â†’ {self.mapped_text}"
 
 
 # =========================================================

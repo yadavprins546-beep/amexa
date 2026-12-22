@@ -284,17 +284,58 @@ hr { border: 0; border-top: 1px solid #eee0d2; }
 </div></form></section>
 <div class="results"><div><div class="eyebrow">Your results</div><h2>{% if query %}Results for &ldquo;{{ query|escape }}&rdquo;{% else %}Available products{% endif %}</h2></div><div class="count">{{ result_count }} products &#183; Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</div></div>
 {% if products %}
-<section class="grid">{% for product in products %}
-<article class="card"><a href="{% url 'india_store:product_detail' product.id %}" style="display:block;text-decoration:none">
-<div class="photo">{% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name|escape }}" loading="lazy">{% elif product.image_2 %}<img src="{{ product.image_2.url }}" alt="{{ product.name|escape }}" loading="lazy">{% elif product.image_3 %}<img src="{{ product.image_3.url }}" alt="{{ product.name|escape }}" loading="lazy">{% else %}<div class="byxom-image-placeholder" role="img"
-     aria-label="{{ product.name|escape }} product photo pending verification">
-    <span class="byxom-placeholder-mark">B</span>
-    <strong>{{ product.name|escape }}</strong>
-    <small>Exact product photo pending verification</small>
-</div>{% endif %}</div>
-<div class="body"><div class="cat">{% if product.category %}{{ product.category.name|escape }}{% else %}BYXOM pick{% endif %}</div><div class="name">{{ product.name|escape }}</div><span class="price">&#8377;{{ product.selling_price|floatformat:2 }}</span>{% if product.mrp and product.mrp > product.selling_price %}<span class="mrp">?{{ product.mrp|floatformat:2 }}</span> <span class="off">{{ product.discount_percent }}% OFF</span>{% endif %}</div></a>
-<div class="body" style="padding-top:0"><div class="actions"><a class="btn secondary" href="{% url 'india_store:product_detail' product.id %}">Details</a><form method="post" action="{% url 'india_store:cart_add' product.id %}" style="flex:1">{% csrf_token %}<input type="hidden" name="quantity" value="1"><button class="btn primary" style="width:100%" type="submit">Add to cart</button></form></div></div>
-</article>{% endfor %}</section>
+<section class="grid">
+{% for item in products %}
+{% with product=item.product %}
+<article class="card">
+  <a href="{{ item.detail_url }}" style="display:block;text-decoration:none">
+    <div class="photo">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name|escape }}" loading="lazy">
+      {% elif product.image_2 %}
+        <img src="{{ product.image_2.url }}" alt="{{ product.name|escape }}" loading="lazy">
+      {% elif product.image_3 %}
+        <img src="{{ product.image_3.url }}" alt="{{ product.name|escape }}" loading="lazy">
+      {% else %}
+        <div class="byxom-image-placeholder" role="img"
+             aria-label="{{ product.name|escape }} product photo pending verification">
+          <span class="byxom-placeholder-mark">B</span>
+          <strong>{{ product.name|escape }}</strong>
+          <small>Product photo not available</small>
+        </div>
+      {% endif %}
+    </div>
+    <div class="body">
+      <div class="cat">
+        {% if product.category %}
+          {{ product.category.name|escape }}
+        {% else %}
+          BYXOM pick
+        {% endif %}
+        · {% if item.is_own_inventory %}BYXOM Stock{% else %}Marketplace Listing{% endif %}
+      </div>
+      <div class="name">{{ product.name|escape }}</div>
+      <span class="price">&#8377;{{ product.selling_price|floatformat:2 }}</span>
+      {% if product.mrp and product.mrp > product.selling_price %}
+        <span class="mrp">&#8377;{{ product.mrp|floatformat:2 }}</span>
+        <span class="off">{{ product.discount_percent }}% OFF</span>
+      {% endif %}
+    </div>
+  </a>
+  <div class="body" style="padding-top:0">
+    <div class="actions">
+      <a class="btn secondary" href="{{ item.detail_url }}">Details</a>
+      <form method="post" action="{{ item.cart_url }}" style="flex:1">
+        {% csrf_token %}
+        <input type="hidden" name="quantity" value="1">
+        <button class="btn primary" style="width:100%" type="submit">Add to cart</button>
+      </form>
+    </div>
+  </div>
+</article>
+{% endwith %}
+{% endfor %}
+</section>
 {% if page_obj.paginator.num_pages > 1 %}<nav class="pages" aria-label="Pagination">
 {% if page_obj.has_previous %}<a class="btn secondary" href="?q={{ query|urlencode }}&category={{ selected_category|urlencode }}&min_price={{ min_price|urlencode }}&max_price={{ max_price|urlencode }}&sort={{ sort|urlencode }}&page={{ page_obj.previous_page_number }}">&#8592; Previous</a>{% endif %}
 <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>

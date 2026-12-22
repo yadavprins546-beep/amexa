@@ -473,6 +473,204 @@ button:focus-visible, a:focus-visible {
 }
 </style>
 
+
+<style id="BYXOM-NOTIFICATIONS-BLUE-FINAL-V1">
+:root {
+ --nt-line:rgba(116,166,225,.19);
+}
+html { min-height:100%; background:#071225; }
+body {
+ min-height:100vh;
+ background:
+ radial-gradient(ellipse at 12% 0%,rgba(38,156,255,.16),transparent 34rem),
+ radial-gradient(ellipse at 92% 8%,rgba(98,91,255,.13),transparent 30rem),
+ #071225 !important;
+ color:#edf5ff !important;
+ font-family:Inter,"Segoe UI",Arial,sans-serif !important;
+}
+header {
+ position:relative;
+ z-index:2;
+ background:linear-gradient(110deg,#071225,#10284a 58%,#17265a) !important;
+ border-bottom:1px solid rgba(65,157,255,.34) !important;
+ box-shadow:0 10px 32px rgba(0,0,0,.25) !important;
+ color:#f4f8ff !important;
+}
+.brand { color:#f4f8ff !important; }
+.brand span { color:#49b4ff !important; }
+header nav a {
+ color:#e8f3ff !important;
+ background:rgba(255,255,255,.045) !important;
+ border:1px solid rgba(126,183,255,.25) !important;
+}
+header nav a:hover {
+ background:rgba(38,156,255,.16) !important;
+ border-color:#4bb1ff !important;
+}
+.byxom-notification-bell {
+ position:relative;
+ display:inline-flex;
+ flex:0 0 auto;
+ align-items:center;
+ justify-content:center;
+ width:44px;
+ height:44px;
+ margin-left:auto;
+ border:1px solid rgba(111,181,255,.38);
+ border-radius:14px;
+ background:rgba(38,156,255,.12);
+ color:#eaf6ff !important;
+ text-decoration:none !important;
+}
+.byxom-notification-bell svg {
+ display:block;
+ width:22px;
+ height:22px;
+ fill:none;
+ stroke:currentColor;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+.byxom-bell-count {
+ position:absolute;
+ top:-7px;
+ right:-7px;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-width:20px;
+ height:20px;
+ padding:0 5px;
+ border:2px solid #0b1930;
+ border-radius:999px;
+ background:linear-gradient(135deg,#ff4f83,#ff315d);
+ color:#fff !important;
+ font-size:10px;
+ font-weight:900;
+}
+main {
+ width:min(1040px,calc(100% - 36px)) !important;
+ max-width:1040px !important;
+ margin:38px auto !important;
+ padding:0 0 58px !important;
+}
+.eyebrow { color:#55b9ff !important; }
+main > h1 {
+ color:#f2f7ff !important;
+ font-size:clamp(30px,4vw,42px) !important;
+ font-weight:900 !important;
+}
+.sub { color:#a8bad3 !important; }
+main > p:has(.count) { margin:18px 0 23px !important; }
+.count {
+ display:inline-flex !important;
+ align-items:center;
+ padding:7px 13px !important;
+ border:1px solid rgba(62,166,255,.38) !important;
+ border-radius:999px !important;
+ background:rgba(38,156,255,.13) !important;
+ color:#9ed7ff !important;
+ font-size:11px !important;
+ font-weight:850 !important;
+}
+.notice {
+ position:relative;
+ margin:14px 0 !important;
+ padding:clamp(18px,3vw,25px) !important;
+ border:1px solid var(--nt-line) !important;
+ border-radius:18px !important;
+ background:linear-gradient(145deg,#142743,#0d1d33) !important;
+ box-shadow:0 12px 30px rgba(0,0,0,.19) !important;
+ transition:border-color .18s ease,transform .18s ease;
+}
+.notice:hover {
+ transform:translateY(-2px);
+ border-color:rgba(65,164,255,.42) !important;
+}
+.notice.unread {
+ border-left:4px solid #2ca8ff !important;
+ background:linear-gradient(110deg,#143052,#0e1f37) !important;
+}
+.topline h2 {
+ color:#f0f6ff !important;
+ font-size:clamp(16px,2.3vw,19px) !important;
+ font-weight:850 !important;
+}
+.notice .topline .count {
+ background:rgba(38,156,255,.16) !important;
+ border-color:rgba(65,174,255,.35) !important;
+ color:#a8dcff !important;
+}
+.message { color:#c1cee0 !important; }
+.meta {
+ border-top:1px solid rgba(132,170,215,.14) !important;
+ color:#8fa6c3 !important;
+}
+a.order-link {
+ color:#62bdff !important;
+ font-weight:850 !important;
+ text-decoration:none !important;
+}
+a.order-link:hover {
+ color:#a4dcff !important;
+ text-decoration:underline !important;
+}
+.actions button {
+ border:1px solid rgba(75,174,255,.55) !important;
+ border-radius:10px !important;
+ background:linear-gradient(110deg,#087bd2,#465ee8) !important;
+ color:#fff !important;
+}
+.actions button:hover { filter:brightness(1.12); }
+.read-label { color:#7eddb8 !important; }
+.read-label::before { content:"✓" !important; }
+.empty {
+ border:1px dashed rgba(89,164,231,.4) !important;
+ border-radius:20px !important;
+ background:linear-gradient(145deg,#122744,#0d1c33) !important;
+ color:#c0d0e4 !important;
+}
+.empty h2 { color:#f2f7ff !important; }
+.empty p { color:#9db0ca !important; }
+.empty a.order-link {
+ background:linear-gradient(110deg,#087bd2,#465ee8) !important;
+ color:#fff !important;
+}
+.pages {
+ border:1px solid var(--nt-line) !important;
+ border-radius:14px !important;
+ background:rgba(15,32,56,.9) !important;
+}
+.pages span { color:#a8bad3 !important; }
+.pages a {
+ border:1px solid rgba(75,158,235,.28) !important;
+ background:#142a49 !important;
+ color:#8fd0ff !important;
+}
+.pages a:hover { background:#1b3c65 !important; }
+button:focus-visible,a:focus-visible {
+ outline:3px solid rgba(75,174,255,.75);
+ outline-offset:3px;
+}
+@media(max-width:650px) {
+ header { align-items:center !important; }
+ header nav { width:100%; order:3; gap:7px; }
+ .byxom-notification-bell { margin-left:auto; }
+ main {
+  width:calc(100% - 24px) !important;
+  margin:24px auto !important;
+ }
+ .notice { padding:16px !important; }
+ .actions form { width:auto !important; }
+ .actions button { width:auto !important; min-height:40px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .notice { transition:none !important; }
+ .notice:hover { transform:none; }
+}
+</style>
+
 </head>
 <body>
 <header>
@@ -498,18 +696,34 @@ button:focus-visible, a:focus-visible {
           <h2>{{ notification.title|escape }}</h2>
           {% if not notification.is_read %}<span class="count">New</span>{% endif %}
         </div>
+
         <div class="message">{{ notification.message|linebreaksbr }}</div>
+
         <div class="meta">
-          {{ notification.get_event_display }} &#183;
-          {{ notification.created_at|date:"d M Y, h:i A" }}
+          {% if notification.order %}
+            {{ notification.get_event_display }}
+          {% else %}
+            {{ notification.campaign.get_category_display }}
+          {% endif %}
+          &#183; {{ notification.created_at|date:"d M Y, h:i A" }}
         </div>
+
         <div class="actions">
-          <a class="order-link" href="{% url 'india_store:order_detail' notification.order.order_number %}">View order {{ notification.order.order_number|escape }}</a>
+          {% if notification.order %}
+            <a class="order-link" href="{% url 'india_store:order_detail' notification.order.order_number %}">
+              View order {{ notification.order.order_number|escape }}
+            </a>
+          {% endif %}
+
           {% if not notification.is_read %}
-            <form method="post" action="{% url 'india_store:notification_read' notification.id %}">
-              {% csrf_token %}
-              <button type="submit">Mark as read</button>
-            </form>
+            {% if notification.order %}
+              <form method="post" action="{% url 'india_store:notification_read' notification.id %}">
+            {% else %}
+              <form method="post" action="{% url 'india_store:campaign_notification_read' notification.id %}">
+            {% endif %}
+                {% csrf_token %}
+                <button type="submit">Mark as read</button>
+              </form>
           {% else %}
             <span class="read-label">Read</span>
           {% endif %}

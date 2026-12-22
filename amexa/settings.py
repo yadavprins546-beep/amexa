@@ -1,8 +1,8 @@
-import os
-import os
+﻿import os
 from pathlib import Path
 
 import dj_database_url
+from dotenv import load_dotenv
 
 
 # =========================================================
@@ -10,6 +10,7 @@ import dj_database_url
 # =========================================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
 
 # =========================================================
@@ -289,7 +290,6 @@ LOGGING = {
     },
 }
 
-import os
 
 RAZORPAY_KEY_ID = os.environ.get("RAZORPAY_KEY_ID", "")
 RAZORPAY_KEY_SECRET = os.environ.get("RAZORPAY_KEY_SECRET", "")
@@ -297,3 +297,14 @@ RAZORPAY_KEY_SECRET = os.environ.get("RAZORPAY_KEY_SECRET", "")
 
 # BYXOM reselling: collect order request before phone confirmation.
 INDIA_ONLINE_CHECKOUT_ENABLED = False
+
+# MSG91 OTP integration (secrets are supplied through environment variables)
+MSG91_AUTHKEY = os.environ.get("MSG91_AUTHKEY", "").strip()
+MSG91_FLOW_ID = os.environ.get("MSG91_FLOW_ID", "").strip()
+MSG91_OTP_VARIABLE_NAME = os.environ.get("MSG91_OTP_VARIABLE_NAME", "OTP").strip()
+
+# ================= BYXOM DELHIVERY CONFIG =================
+
+DELHIVERY_API_TOKEN = os.getenv("DELHIVERY_API_TOKEN", "").strip()
+DELHIVERY_PICKUP_PIN = os.getenv("DELHIVERY_PICKUP_PIN", "229207").strip()
+

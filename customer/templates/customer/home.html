@@ -2091,6 +2091,211 @@
 
 </style>
 
+
+<style id="byxom-localfast-service-size">
+/* BYXOM-LOCALFAST-SERVICE-SIZE-V1 — Local Fast page only */
+.byxom-servicebar {
+    gap: 6px;
+    padding: 6px;
+}
+.byxom-servicebar .byxom-service-link {
+    min-height: 42px;
+    padding: 9px 12px;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 1.1;
+    box-sizing: border-box;
+}
+.byxom-servicebar .byxom-service-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    font-size: 16px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+@media (max-width: 760px) {
+    .byxom-servicebar {
+        gap: 4px;
+        padding: 5px;
+    }
+    .byxom-servicebar .byxom-service-link {
+        min-height: 38px;
+        padding: 8px 7px;
+        gap: 5px;
+        font-size: 10px;
+    }
+    .byxom-servicebar .byxom-service-icon {
+        width: 16px;
+        height: 16px;
+        font-size: 15px;
+    }
+}
+</style>
+
+    <style id="byxom-liquid-glass-refresh">
+
+    /* =========================================================
+       BYXOM LIQUID GLASS REFRESH — VISUAL LAYER ONLY
+       Keeps Django routes, template variables and JS untouched.
+    ========================================================= */
+    :root {
+        --bg: #050713;
+        --bg2: #090d20;
+        --card: rgba(15, 22, 43, .66);
+        --card2: rgba(23, 31, 58, .62);
+        --white: #f7f9ff;
+        --muted: #aab5cf;
+        --cyan: #55d9ff;
+        --blue: #398bff;
+        --purple: #9564ff;
+        --pink: #d66bff;
+        --green: #398bff;
+        --yellow: #8e7aff;
+        --border: rgba(190, 211, 255, .16);
+        color-scheme: dark;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+        background:
+            radial-gradient(ellipse at 8% 3%, rgba(38, 139, 255, .20), transparent 34%),
+            radial-gradient(ellipse at 92% 12%, rgba(139, 76, 255, .20), transparent 32%),
+            radial-gradient(ellipse at 50% 100%, rgba(40, 92, 190, .10), transparent 42%),
+            #050713 !important;
+        color: var(--white);
+    }
+    body::before { color: rgba(180, 204, 255, .025); }
+    .page { max-width: 1320px; }
+
+    .top, .welcome, .search, .slider,
+    .category-card, .product-card, .shop-card,
+    .monthly-card, .offer-card, .current-location-card,
+    .notification-panel, .wallet-chip, .byxom-servicebar-wrap,
+    .section-card, .empty-state, .nearby-shop-card {
+        backdrop-filter: blur(22px) saturate(145%);
+        -webkit-backdrop-filter: blur(22px) saturate(145%);
+    }
+    .top {
+        padding: 13px 16px;
+        border: 1px solid rgba(180, 207, 255, .13);
+        border-radius: 24px;
+        background: linear-gradient(135deg, rgba(19, 29, 57, .76), rgba(9, 14, 31, .62));
+        box-shadow: 0 18px 55px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.08);
+    }
+    .brand-icon {
+        border: 1px solid rgba(255,255,255,.25);
+        background: linear-gradient(135deg, #38cfff, #427bff 48%, #9857ff) !important;
+        box-shadow: 0 8px 30px rgba(66, 135, 255, .35), inset 0 1px rgba(255,255,255,.38);
+    }
+    .brand-name { letter-spacing: 1.3px; }
+    .brand-sub { color: #aebbd8; }
+
+    .notification-button, .profile-circle, .wallet-chip {
+        background: rgba(22, 32, 59, .70) !important;
+        border: 1px solid rgba(190, 211, 255, .20) !important;
+        box-shadow: inset 0 1px rgba(255,255,255,.10), 0 8px 24px rgba(0,0,0,.18);
+        transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .notification-button:hover, .profile-circle:hover, .wallet-chip:hover {
+        transform: translateY(-2px);
+        border-color: rgba(91, 183, 255, .55) !important;
+        box-shadow: 0 10px 28px rgba(48, 126, 255, .20);
+    }
+    .welcome h1 { letter-spacing: -1.8px; }
+    .welcome-text { color: #b7c2dc; }
+    .location, .delivery-chip {
+        color: #dbe9ff !important;
+        background: rgba(48, 123, 230, .13) !important;
+        border: 1px solid rgba(93, 164, 255, .24) !important;
+        box-shadow: inset 0 1px rgba(255,255,255,.06);
+    }
+
+    .search {
+        border: 1px solid rgba(170, 201, 255, .22) !important;
+        background: linear-gradient(120deg, rgba(24, 35, 66, .78), rgba(12, 19, 40, .78)) !important;
+        box-shadow: 0 18px 50px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.10) !important;
+    }
+    .search:focus-within { border-color: rgba(75, 169, 255, .65) !important; box-shadow: 0 0 0 4px rgba(58,139,255,.10), 0 18px 50px rgba(0,0,0,.25) !important; }
+    .search button, .primary-btn, .shop-now, .action-button {
+        background: linear-gradient(120deg, #268fff, #7655ff) !important;
+        border: 1px solid rgba(255,255,255,.20) !important;
+        box-shadow: 0 8px 24px rgba(69, 117, 255, .25), inset 0 1px rgba(255,255,255,.24);
+    }
+
+    .slider {
+        border: 1px solid rgba(190, 211, 255, .22) !important;
+        box-shadow: 0 28px 75px rgba(0,0,0,.34), inset 0 1px rgba(255,255,255,.18) !important;
+    }
+    .slide { background-blend-mode: screen, normal; }
+    .slider, .category-card, .product-card, .shop-card,
+    .monthly-card, .offer-card, .current-location-card,
+    .notification-panel, .section-card, .nearby-shop-card {
+        border-color: rgba(185, 208, 255, .16) !important;
+        box-shadow: 0 18px 48px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.08);
+    }
+
+    /* Replace legacy green/yellow accents with the BYXOM blue-violet palette. */
+    .delivery-chip, .success, .status-success, .available,
+    .stock-status, .in-stock, .gps-btn, .location-action {
+        color: #e3efff !important;
+        background: linear-gradient(120deg, rgba(43, 126, 235, .22), rgba(126, 83, 245, .18)) !important;
+        border-color: rgba(102, 164, 255, .28) !important;
+    }
+    .byxom-servicebar-wrap {
+        background: rgba(13, 21, 43, .78) !important;
+        border: 1px solid rgba(183, 207, 255, .17) !important;
+        border-radius: 18px !important;
+        box-shadow: inset 0 1px rgba(255,255,255,.08), 0 10px 30px rgba(0,0,0,.18);
+    }
+    .byxom-service-link {
+        color: #c8d4ed !important;
+        background: rgba(255,255,255,.035) !important;
+        border-color: rgba(190, 211, 255, .10) !important;
+        border-radius: 12px !important;
+        transition: .22s ease;
+    }
+    .byxom-service-link:hover { background: rgba(65, 139, 255, .13) !important; color: #fff !important; }
+    .byxom-service-link.active {
+        color: #fff !important;
+        border-color: rgba(133, 159, 255, .60) !important;
+        background: linear-gradient(110deg, #258fff, #8053f5) !important;
+        box-shadow: 0 6px 20px rgba(78, 112, 255, .25), inset 0 1px rgba(255,255,255,.25);
+    }
+
+    a, button { -webkit-tap-highlight-color: transparent; }
+    button, .category-card, .product-card, .shop-card, .offer-card, .monthly-card {
+        transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .category-card:hover, .product-card:hover, .shop-card:hover, .offer-card:hover, .monthly-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(99, 174, 255, .38) !important;
+        box-shadow: 0 18px 42px rgba(24, 93, 210, .15), inset 0 1px rgba(255,255,255,.10);
+    }
+    input, select, textarea {
+        color: #f7f9ff;
+        accent-color: #548fff;
+    }
+    input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: rgba(85, 164, 255, .65) !important;
+        box-shadow: 0 0 0 3px rgba(60, 135, 255, .12);
+    }
+
+    @media (max-width: 760px) {
+        .top { border-radius: 19px; padding: 11px 12px; }
+        .page { padding-top: 13px; }
+        .search { border-radius: 16px; }
+        .slider { border-radius: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+    </style>
+
 </head>
 
 <body>
@@ -2458,10 +2663,7 @@
                        style="display:inline-block;background:#d71920;color:#fff;padding:10px 15px;border-radius:8px;font-weight:700;margin:4px;">
                         Change Location
                     </a>
-                    <a href="{% url 'india_store:home' %}"
-                       style="display:inline-block;background:#171717;color:#fff;padding:10px 15px;border-radius:8px;font-weight:700;margin:4px;">
-                        Shop All India
-                    </a>
+
                 </div>
 
                 </div>
@@ -2477,18 +2679,14 @@
                 <span>Nearby delivery depends on active stores within 5 km. You can also browse the all-India collection.</span>
                 <div style="margin-top:12px;">
                     <a href="{% url 'location_picker' %}"
-                       style="display:inline-block;background:#d71920;color:#fff;padding:10px 15px;border-radius:8px;font-weight:700;margin:4px;">
                         Choose Delivery Location
                     </a>
-                    <a href="{% url 'india_store:home' %}"
-                       style="display:inline-block;background:#171717;color:#fff;padding:10px 15px;border-radius:8px;font-weight:700;margin:4px;">
-                        Shop All India
-                    </a>
+
                 </div>
 
                 <div style="margin-top:12px;">
 
-                    <button type="button" class="gps-btn" onclick="useCurrentLocation()">
+                    <button>
 
                         📍 Use Current Location
 

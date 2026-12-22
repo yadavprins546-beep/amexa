@@ -10,3 +10,17 @@ staticfiles/
 .github/agents/
 
 customer/templates/customer_BYXOM_BACKUP_14SEP/
+
+# BYXOM local backups and temporary files
+*.sqlite3
+*.sqlite3-*
+*.bak
+*.bak.*
+backups/
+byxom_backups/
+BYXOM_POLICY_BACKUP_*/
+file_cleanup_quarantine_*/
+*_audit_output.txt
+byxom_backups/
+**/byxom_backups/
+AMEXA - Copy/

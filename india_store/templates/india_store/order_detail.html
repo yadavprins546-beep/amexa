@@ -729,11 +729,134 @@ a:focus-visible, button:focus-visible {
 }
 </style>
 
+
+<style id="BYXOM-ORDER-DETAIL-BLUE">
+:root{
+ --db-bg:#080f20;--db-panel:#142440;--db-panel2:#192d4d;
+ --db-blue:#258bff;--db-cyan:#55d9ff;--db-purple:#7775ff;
+ --db-text:#f4f8ff;--db-muted:#aec1df;--db-line:#31517b;
+}
+html{background:var(--db-bg)!important}
+body{
+ background:radial-gradient(ellipse at 12% 0%,#193d70,transparent 38rem),
+ radial-gradient(ellipse at 95% 95%,#24205b,transparent 38rem),
+ var(--db-bg)!important;
+ color:var(--db-text)!important;
+ font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+}
+main{width:min(1000px,calc(100% - 30px))!important;margin:30px auto!important}
+main>h1{color:#f4f8ff!important;font-size:clamp(28px,4vw,38px)!important}
+main>h1::before{color:#67caff!important}
+main>.panel{
+ background:linear-gradient(145deg,#172b49,#111d34)!important;
+ color:var(--db-text)!important;border:1px solid var(--db-line)!important;
+ border-radius:19px!important;box-shadow:0 12px 35px #0003!important;
+}
+.panel h2,.panel h3{color:#f2f7ff!important}
+.panel p,.panel .line>span{color:var(--db-muted)}
+.panel .line{border-bottom-color:#ffffff18!important}
+.panel .line>strong{color:#f2f7ff!important}
+.panel>p:first-child{color:#a9c5e8!important}
+.panel>p:first-child+h2{
+ background:#19365c!important;border-color:#4386c5!important;
+ color:#bce6ff!important;
+}
+.panel>p:nth-of-type(2) strong{
+ background:#173d65!important;border-color:#3679b5!important;
+ color:#8bd7ff!important;
+}
+.supplier-flow-note{
+ background:linear-gradient(135deg,#18385e,#172746)!important;
+ border:1px solid #3973a9!important;border-left:4px solid #42c8ff!important;
+ color:#e3f3ff!important;
+}
+.supplier-flow-note strong,.supplier-flow-note p{color:#e3f3ff!important}
+.india-status-timeline{
+ background:linear-gradient(145deg,#192f50,#121f38)!important;
+ border:1px solid #31517b!important;
+}
+.tracking-step{color:#91a9c9!important}
+.tracking-step.is-done{color:#66d8c5!important}
+.tracking-step.is-current{color:#fff!important}
+.tracking-dot{background:#172b49!important;border-color:#58759d!important}
+.tracking-step.is-done .tracking-dot{
+ background:#1689bd!important;border-color:#55d9ff!important;
+}
+.tracking-step.is-current .tracking-dot{
+ outline:4px solid #254a75!important;
+}
+.payment-summary,.payment-note{
+ background:#192f50!important;border:1px solid #315b8d!important;
+ color:#d6eaff!important;
+}
+.payment-summary strong,.payment-note strong{color:#fff!important}
+.payment-note-success{
+ background:#123b43!important;border-color:#278c9a!important;color:#9af1dc!important;
+}
+.payment-note-warning{
+ background:#40272e!important;border-color:#a65b68!important;color:#ffd1d7!important;
+}
+.shipment-tracking{
+ background:linear-gradient(135deg,#19365b,#142641)!important;
+ border:1px solid #3672a8!important;color:#e1f2ff!important;
+}
+.shipment-tracking h3,.shipment-tracking strong{color:#fff!important}
+.tracking-note,.return-history-note,.return-window-note{color:#aebfda!important}
+.order-status-cancelled{
+ background:#40232e!important;border-color:#a95868!important;color:#ffdce1!important;
+}
+.cancel-form,.return-form{
+ background:#192c49!important;border-color:#39577c!important;color:#edf5ff!important;
+}
+.cancel-form p,.return-form p,.return-form label{color:#d1e2f8!important}
+.return-form input,.return-form textarea{
+ background:#0e1b30!important;color:#fff!important;
+ border:1px solid #42648e!important;
+}
+.cancel-form button,.return-form button{
+ background:linear-gradient(110deg,#176bd1,#5268ed)!important;
+ color:#fff!important;border:1px solid #559cff!important;
+}
+.byxom-rewards-panel{
+ background:linear-gradient(145deg,#1c3153,#182541)!important;
+ border-color:#5574a7!important;
+}
+.byxom-rewards-panel h2::before{color:#77caff!important}
+.return-history{
+ background:#142844!important;border-color:#345477!important;color:#eaf4ff!important;
+}
+.return-window-note{
+ background:#1a3152!important;border-radius:10px;padding:11px!important;
+}
+.notice{
+ background:#1b3456!important;border-color:#3976ae!important;color:#e5f3ff!important;
+}
+main>p a{
+ display:inline-flex;align-items:center;min-height:43px;
+ margin:5px 8px 5px 0;padding:10px 15px;
+ border:1px solid #4386c5;border-radius:11px;
+ background:linear-gradient(110deg,#176bd1,#5268ed);
+ color:#fff!important;text-decoration:none;font-size:13px;font-weight:850;
+}
+main>p a:hover{filter:brightness(1.15)}
+.panel hr{border-color:#345477!important}
+a:focus-visible,button:focus-visible{
+ outline:3px solid #55d9ff!important;outline-offset:3px;
+}
+@media(max-width:650px){
+ main{width:calc(100% - 22px)!important;margin:20px auto!important}
+ main>.panel{padding:16px!important;border-radius:15px!important}
+ .panel .line{gap:10px!important}
+ .panel .line>strong{max-width:58%;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important}
+}
+</style>
+
 </head>
 <body>
-<header><strong>BYXOM &#10022; Order Confirmation</strong><a href="{% url 'profile' %}" aria-label="Open BYXOM My Account" style="display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:8px;padding:9px 13px;border:1px solid #d8b45b;border-radius:999px;background:#fff6dc;color:#3b204e;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap;">&#128100; My Account</a>
-{% india_notifications_link %}
-</header>
+
 <main>
 <h1>Order details</h1>
 {% if order.status == "Pending" %}
@@ -805,11 +928,11 @@ a:focus-visible, button:focus-visible {
 <p class="payment-summary">Payment method: <strong>{{ order.get_payment_method_display }}</strong> <span aria-hidden="true">&#183;</span> Payment status: <strong>{{ order.get_payment_status_display }}</strong></p>
 {% endif %}
 
-{% if order.status == "Pending" and order.payment_method == "COD" and order.payment_status == "Pending" %}
+{% if can_cancel_whole_order %}
 <form method="post" action="{% url 'india_store:order_cancel' order.order_number %}" class="cancel-form">
     {% csrf_token %}
-    <p>This COD order is still pending. You can cancel it here.</p>
-    <button type="submit">Cancel Order</button>
+    <p>All active items in this unpaid COD order are eligible for cancellation.</p>
+    <button type="submit">Cancel Entire Order</button>
 </form>
 {% endif %}
 
@@ -835,7 +958,7 @@ a:focus-visible, button:focus-visible {
         </p>
     {% endif %}
     <div class="line">
-        <span>Diwali gift status</span>
+        <span>BYXOM Special Gift Status</span>
         <strong>{{ reward.get_gift_status_display }}</strong>
     </div>
     {% if reward.gift_name %}
@@ -881,6 +1004,21 @@ subject to order eligibility and BYXOM policy.</p>
     <span>{{ item.product_name|escape }} &times; {{ item.quantity }}</span>
     <strong>&#8377;{{ item.line_total|floatformat:2 }}</strong>
 </div>
+
+{% if row.can_cancel %}
+<form method="post"
+      action="{% url 'india_store:item_cancel' order.order_number item.id %}"
+      class="return-form">
+    {% csrf_token %}
+    <h3>Cancel this item</h3>
+    <label for="cancel-reason-{{ item.id }}">Reason (optional)</label>
+    <textarea id="cancel-reason-{{ item.id }}" name="reason" rows="2"
+              maxlength="1000" placeholder="Tell us why you are cancelling"></textarea>
+    <button type="submit">Cancel {{ item.product_name|escape }}</button>
+</form>
+{% elif row.cancel_message and item.item_status == "ACTIVE" and item.cancellation_enabled_snapshot %}
+<p class="return-window-note">{{ row.cancel_message }}</p>
+{% endif %}
 
 {% if row.requests %}
 <div class="return-history">
