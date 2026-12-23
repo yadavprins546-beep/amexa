@@ -1,8 +1,8 @@
-﻿import secrets
+import secrets
 import re
 from datetime import timedelta
 
-from django.contrib.auth import get_user_model
+from django.contrib.auth import get_user_model, login
 from django.conf import settings
 from django.utils import timezone
 
@@ -247,6 +247,11 @@ class VerifyOTPAPIView(APIView):
         otp.is_used = True
         otp.save(update_fields=["is_used"])
 
+        # Create Django session for Android WebView
+        user.backend = "django.contrib.auth.backends.ModelBackend"
+        login(request, user)
+
+        # Keep existing API token authentication
         token, _ = Token.objects.get_or_create(user=user)
 
         return Response(
