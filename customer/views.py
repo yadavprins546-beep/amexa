@@ -2222,8 +2222,7 @@ def login_view(request):
 
                 messages.success(
                     request,
-                    f"OTP sent to {phone}. "
-                    f"Demo OTP: {otp.code}"
+                    f"OTP sent to {phone}."
                 )
 
                 return redirect("login")
